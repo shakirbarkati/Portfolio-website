@@ -109,7 +109,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center justify-between border-t border-slate/10 pt-5">
-              <span className="text-xs font-semibold text-slate">SHakir BARKATI</span>
+              <span className="text-xs font-semibold text-slate">SHAKIR BARKATI</span>
               <span className="text-xs font-bold tracking-[0.16em] text-teal">THINK. DESIGN. DEVELOP.</span>
             </div>
           </div>
@@ -187,7 +187,7 @@ export default function Home() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Have a project in mind?</p>
             <div className="mt-4 flex flex-col justify-between gap-7 md:flex-row md:items-end">
               <h2 className="max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">Let&apos;s make your business work smarter.</h2>
-              <a href="mailto:hello@shakirbarkati.com" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-coral px-6 py-4 text-sm font-bold text-white transition hover:bg-teal hover:text-navy">
+              <a href="https://www.linkedin.com/in/shakir-barkati-27331427b" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-coral px-6 py-4 text-sm font-bold text-white transition hover:bg-teal hover:text-navy">
                 Start a conversation <ArrowUpRight size={18} />
               </a>
             </div>
