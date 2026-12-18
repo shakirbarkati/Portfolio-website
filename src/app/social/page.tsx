@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowUpRight,
   Facebook,
   Github,
@@ -13,47 +13,42 @@ const profiles = [
   {
     name: "LinkedIn",
     handle: "shakir-barkati-27331427b",
-    description: "Professional updates, business conversations and work experience.",
+    detail: "Professional network",
     href: "https://linkedin.com/in/shakir-barkati-27331427b",
     icon: Linkedin,
-    label: "Professional network",
-    accent: "bg-[#0A66C2]/10 text-[#0A66C2]",
+    color: "text-[#0A66C2]",
   },
   {
     name: "GitHub",
     handle: "@shakirbarkati",
-    description: "Explore repositories, development work and code experiments.",
+    detail: "Code & projects",
     href: "https://github.com/shakirbarkati",
     icon: Github,
-    label: "Code & projects",
-    accent: "bg-navy/10 text-navy",
+    color: "text-navy",
   },
   {
     name: "Instagram",
     handle: "@shakirbarkati.dev",
-    description: "Personal brand, development content and updates.",
+    detail: "Social updates",
     href: "https://www.instagram.com/shakirbarkati.dev/",
     icon: Instagram,
-    label: "Social updates",
-    accent: "bg-[#D9468D]/10 text-[#C13584]",
+    color: "text-[#C13584]",
   },
   {
     name: "Facebook",
     handle: "shakirbarkati.dev313",
-    description: "Connect and follow updates on Facebook.",
+    detail: "Community",
     href: "https://www.facebook.com/shakirbarkati.dev313",
     icon: Facebook,
-    label: "Community",
-    accent: "bg-[#1877F2]/10 text-[#1877F2]",
+    color: "text-[#1877F2]",
   },
   {
     name: "X",
     handle: "@sh69441",
-    description: "Short thoughts, conversations and industry discussions.",
+    detail: "Thoughts & conversations",
     href: "https://x.com/sh69441",
     icon: Twitter,
-    label: "Thoughts & conversations",
-    accent: "bg-navy/10 text-navy",
+    color: "text-navy",
   },
 ];
 
@@ -61,104 +56,283 @@ export const metadata = {
   title: "Social Media | Shakir Barkati",
   description:
     "Connect with Shakir Barkati across LinkedIn, GitHub, Instagram, Facebook and X.",
-  alternates: {
-    canonical: "/social",
-  },
+  alternates: { canonical: "/social" },
   openGraph: {
     title: "Connect with Shakir Barkati",
-    description:
-      "Find all official social profiles of Shakir Barkati in one place.",
+    description: "All official social profiles of Shakir Barkati in one place.",
     url: "/social",
     type: "profile",
+    images: [{ url: "/images/shakirbarkati.jpg", alt: "Shakir Barkati" }],
   },
 };
 
 export default function SocialPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-off-white px-5 py-10 text-navy sm:px-8 sm:py-16">
-      <div className="pointer-events-none absolute -right-40 -top-40 size-[460px] rounded-full bg-teal/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-48 -left-40 size-[420px] rounded-full bg-coral/10 blur-3xl" />
+    <main className="social-screen">
+      <div className="social-shell">
+        <header className="social-intro">
+          <Link href="/" className="social-back">
+            <span aria-hidden="true">←</span> Portfolio
+          </Link>
 
-      <div className="relative mx-auto max-w-3xl">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate transition-colors hover:text-navy"
-        >
-          <ArrowLeft className="size-4" />
-          Back to portfolio
-        </Link>
-
-        <header className="mt-12 text-center sm:mt-16">
-          <div className="mx-auto flex size-20 items-center justify-center rounded-[1.7rem] bg-navy text-2xl font-semibold tracking-tight text-white shadow-xl shadow-navy/15">
-            SB
+          <div className="social-identity">
+            <div className="social-photo">
+              <Image
+                src="/images/shakirbarkati.jpg"
+                alt="Shakir Barkati"
+                fill
+                priority
+                sizes="(max-width: 640px) 88px, 120px"
+                className="object-cover"
+              />
+            </div>
+            <div className="social-copy">
+              <p className="social-tagline">Think. Design. Develop.</p>
+              <h1>Shakir Barkati</h1>
+              <p className="social-role">
+                Software Developer <span>·</span> Business Technology Partner
+              </p>
+            </div>
           </div>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-teal">
-            Think. Design. Develop.
+
+          <p className="social-description">
+            Find me on these platforms. Follow my work, explore what I build,
+            or get in touch.
           </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.05em] sm:text-5xl">
-            Find me around the web.
-          </h1>
-          <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-slate sm:text-base">
-            I&apos;m Shakir Barkati — Software Developer &amp; Business Technology
-            Partner. These are the places where you can connect with me and
-            follow my work.
-          </p>
-          <p className="mt-5 text-sm font-semibold text-navy">
-            #ShakirBarkatiSocialMedia
-          </p>
+          <p className="social-hashtag">#ShakirBarkatiSocialMedia</p>
         </header>
 
-        <section aria-label="Social media profiles" className="mt-12 space-y-3">
-          {profiles.map((profile) => {
-            const Icon = profile.icon;
-            return (
-              <Link
-                key={profile.name}
-                href={profile.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-2xl border border-navy/10 bg-white/90 p-4 shadow-sm shadow-navy/[0.02] transition-all duration-200 hover:-translate-y-0.5 hover:border-teal/50 hover:shadow-lg hover:shadow-navy/5 sm:p-5"
-              >
-                <span
-                  className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${profile.accent}`}
-                >
-                  <Icon className="size-5" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold">{profile.name}</span>
-                    <span className="rounded-full bg-off-white px-2.5 py-1 text-[10px] font-medium text-slate">
-                      {profile.label}
-                    </span>
-                  </span>
-                  <span className="mt-1 block text-xs font-medium text-slate">
-                    {profile.handle}
-                  </span>
-                  <span className="mt-2 block text-xs leading-5 text-slate sm:text-sm">
-                    {profile.description}
-                  </span>
-                </span>
-                <ArrowUpRight className="size-5 shrink-0 text-slate/60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal" />
-              </Link>
-            );
-          })}
+        <section className="social-links" aria-label="Social media profiles">
+          {profiles.map(({ name, handle, detail, href, icon: Icon, color }) => (
+            <Link
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-link"
+            >
+              <span className={`social-icon ${color}`}>
+                <Icon size={21} strokeWidth={1.8} />
+              </span>
+              <span className="social-link-copy">
+                <span className="social-name">{name}</span>
+                <span className="social-handle">{handle}</span>
+              </span>
+              <span className="social-detail">{detail}</span>
+              <ArrowUpRight className="social-arrow" size={19} />
+            </Link>
+          ))}
         </section>
 
-        <footer className="mt-12 border-t border-navy/10 pt-6 text-center">
-          <p className="text-xs text-slate">
-            Have a project in mind?{" "}
-            <Link
-              href="/#contact"
-              className="font-semibold text-navy underline decoration-teal decoration-2 underline-offset-4 hover:text-teal"
-            >
-              Let&apos;s talk
-            </Link>
-          </p>
-          <p className="mt-5 text-[11px] text-slate/70">
-            © {new Date().getFullYear()} Shakir Barkati. Think. Design. Develop.
-          </p>
+        <footer className="social-footer">
+          <span>Have a project in mind?</span>
+          <Link href="/#contact">Let’s talk <span aria-hidden="true">↗</span></Link>
+          <span className="social-copyright">
+            © {new Date().getFullYear()} Shakir Barkati
+          </span>
         </footer>
       </div>
+
+      <style>{`
+        .social-screen {
+          min-height: 100svh;
+          height: 100dvh;
+          overflow: hidden;
+          background: #f5f7fa;
+          color: #14213d;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 28px 36px;
+        }
+        .social-shell {
+          width: min(100%, 1040px);
+          display: grid;
+          grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+          grid-template-rows: 1fr auto;
+          column-gap: clamp(36px, 7vw, 88px);
+          align-items: center;
+        }
+        .social-intro { min-width: 0; }
+        .social-back {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          color: #64748b;
+          font-size: 13px;
+          font-weight: 500;
+          text-decoration: none;
+          transition: color .18s ease;
+        }
+        .social-back:hover { color: #14213d; }
+        .social-back span { font-size: 18px; line-height: 1; }
+        .social-identity {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          margin-top: 38px;
+        }
+        .social-photo {
+          position: relative;
+          width: 116px;
+          height: 116px;
+          flex: 0 0 116px;
+          overflow: hidden;
+          border: 3px solid #fff;
+          outline: 1px solid rgba(20,33,61,.12);
+          background: #e2e8f0;
+        }
+        .social-copy { min-width: 0; }
+        .social-tagline {
+          margin: 0 0 8px;
+          color: #119d91;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: .16em;
+          text-transform: uppercase;
+        }
+        .social-copy h1 {
+          margin: 0;
+          font-size: clamp(27px, 3.2vw, 39px);
+          line-height: 1.08;
+          letter-spacing: -.055em;
+          font-weight: 650;
+        }
+        .social-role {
+          margin: 9px 0 0;
+          color: #64748b;
+          font-size: 12px;
+          line-height: 1.6;
+        }
+        .social-role span { color: #ff6b4a; padding: 0 3px; }
+        .social-description {
+          max-width: 390px;
+          margin: 28px 0 0;
+          color: #64748b;
+          font-size: 14px;
+          line-height: 1.8;
+        }
+        .social-hashtag {
+          margin: 17px 0 0;
+          color: #14213d;
+          font-size: 12px;
+          font-weight: 650;
+          letter-spacing: .01em;
+        }
+        .social-links {
+          display: flex;
+          flex-direction: column;
+          border-top: 1px solid rgba(20,33,61,.13);
+        }
+        .social-link {
+          min-height: 72px;
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          padding: 10px 3px;
+          border-bottom: 1px solid rgba(20,33,61,.13);
+          color: inherit;
+          text-decoration: none;
+          transition: background .18s ease, padding .18s ease;
+        }
+        .social-link:hover {
+          padding-left: 10px;
+          background: rgba(32,199,183,.055);
+        }
+        .social-icon {
+          width: 38px;
+          height: 38px;
+          display: grid;
+          place-items: center;
+          flex: 0 0 38px;
+          background: #fff;
+          border: 1px solid rgba(20,33,61,.09);
+        }
+        .social-link-copy {
+          display: flex;
+          flex: 1;
+          min-width: 0;
+          flex-direction: column;
+          gap: 4px;
+        }
+        .social-name { font-size: 14px; font-weight: 650; }
+        .social-handle {
+          overflow: hidden;
+          color: #64748b;
+          font-size: 11px;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .social-detail {
+          color: #64748b;
+          font-size: 11px;
+          text-align: right;
+        }
+        .social-arrow { flex: 0 0 auto; color: #94a3b8; }
+        .social-link:hover .social-arrow { color: #119d91; }
+        .social-footer {
+          grid-column: 1 / -1;
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          margin-top: 34px;
+          padding-top: 16px;
+          border-top: 1px solid rgba(20,33,61,.13);
+          color: #64748b;
+          font-size: 12px;
+        }
+        .social-footer a {
+          color: #14213d;
+          font-weight: 650;
+          text-decoration-color: #20c7b7;
+          text-underline-offset: 4px;
+        }
+        .social-copyright { margin-left: auto; font-size: 11px; }
+        @media (max-width: 700px) {
+          .social-screen {
+            padding: 18px 22px 16px;
+            align-items: center;
+          }
+          .social-shell {
+            width: min(100%, 440px);
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 20px;
+          }
+          .social-identity { gap: 15px; margin-top: 20px; }
+          .social-photo { width: 82px; height: 82px; flex-basis: 82px; }
+          .social-tagline { font-size: 9px; margin-bottom: 6px; }
+          .social-copy h1 { font-size: clamp(25px, 7vw, 32px); }
+          .social-role { font-size: 10px; margin-top: 6px; }
+          .social-description { margin-top: 15px; font-size: 12px; line-height: 1.55; }
+          .social-hashtag { margin-top: 8px; font-size: 11px; }
+          .social-links { margin-top: 0; }
+          .social-link { min-height: 61px; gap: 12px; padding: 7px 2px; }
+          .social-icon { width: 34px; height: 34px; flex-basis: 34px; }
+          .social-icon svg { width: 19px; height: 19px; }
+          .social-name { font-size: 13px; }
+          .social-handle { font-size: 10px; }
+          .social-detail { display: none; }
+          .social-footer { margin-top: 0; padding-top: 12px; font-size: 11px; }
+          .social-copyright { font-size: 10px; }
+        }
+        @media (max-height: 720px) and (min-width: 701px) {
+          .social-screen { padding-top: 16px; padding-bottom: 16px; }
+          .social-identity { margin-top: 22px; }
+          .social-photo { width: 94px; height: 94px; flex-basis: 94px; }
+          .social-description { margin-top: 18px; }
+          .social-link { min-height: 62px; }
+          .social-footer { margin-top: 18px; }
+        }
+        @media (max-width: 380px) {
+          .social-screen { padding-left: 16px; padding-right: 16px; }
+          .social-identity { gap: 12px; }
+          .social-photo { width: 72px; height: 72px; flex-basis: 72px; }
+          .social-role { max-width: 220px; }
+          .social-footer { flex-wrap: wrap; }
+        }
+      `}</style>
     </main>
   );
 }
