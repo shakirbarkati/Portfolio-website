@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowDown,
   ArrowUpRight,
   Facebook,
   Github,
@@ -8,6 +9,7 @@ import {
   Linkedin,
   Twitter,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const profiles = [
   {
@@ -16,7 +18,7 @@ const profiles = [
     detail: "Professional network",
     href: "https://linkedin.com/in/shakir-barkati-27331427b",
     icon: Linkedin,
-    color: "text-[#0A66C2]",
+    accent: "bg-[#0A66C2]/10 text-[#0A66C2]",
   },
   {
     name: "GitHub",
@@ -24,7 +26,7 @@ const profiles = [
     detail: "Code & projects",
     href: "https://github.com/shakirbarkati",
     icon: Github,
-    color: "text-navy",
+    accent: "bg-navy/5 text-navy",
   },
   {
     name: "Instagram",
@@ -32,7 +34,7 @@ const profiles = [
     detail: "Social updates",
     href: "https://www.instagram.com/shakirbarkati.dev/",
     icon: Instagram,
-    color: "text-[#C13584]",
+    accent: "bg-[#C13584]/10 text-[#C13584]",
   },
   {
     name: "Facebook",
@@ -40,7 +42,7 @@ const profiles = [
     detail: "Community",
     href: "https://www.facebook.com/shakirbarkati.dev313",
     icon: Facebook,
-    color: "text-[#1877F2]",
+    accent: "bg-[#1877F2]/10 text-[#1877F2]",
   },
   {
     name: "X",
@@ -48,7 +50,7 @@ const profiles = [
     detail: "Thoughts & conversations",
     href: "https://x.com/sh69441",
     icon: Twitter,
-    color: "text-navy",
+    accent: "bg-navy/5 text-navy",
   },
 ];
 
@@ -68,271 +70,104 @@ export const metadata = {
 
 export default function SocialPage() {
   return (
-    <main className="social-screen">
-      <div className="social-shell">
-        <header className="social-intro">
-          <Link href="/" className="social-back">
-            <span aria-hidden="true">←</span> Portfolio
+    <main className="flex h-[100dvh] min-h-[560px] flex-col overflow-hidden bg-off-white text-navy">
+      <header className="relative z-10 shrink-0 border-b border-navy/10 bg-off-white/95">
+        <div className="mx-auto flex min-h-[68px] w-full max-w-7xl items-center justify-between gap-5 px-5 sm:px-8 lg:px-10">
+          <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Shakir Barkati home">
+            <span className="relative size-10 overflow-hidden rounded-xl bg-white ring-1 ring-navy/10">
+              <Image src="/images/shakirbarkati.jpg" alt="Shakir Barkati" fill priority sizes="40px" className="object-cover" />
+            </span>
+            <span className="leading-tight">
+              <span className="block text-sm font-bold tracking-tight">Shakir Barkati</span>
+              <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.16em] text-slate">Software Developer</span>
+            </span>
           </Link>
+          <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
+            <Link className="text-sm text-slate transition-colors hover:text-navy" href="/#services">Services</Link>
+            <Link className="text-sm text-slate transition-colors hover:text-navy" href="/#approach">How I work</Link>
+            <Link className="text-sm text-slate transition-colors hover:text-navy" href="/#about">About</Link>
+          </nav>
+          <Button asChild size="sm" className="rounded-full px-5">
+            <Link href="/#contact">Let&apos;s talk <ArrowUpRight className="size-4" /></Link>
+          </Button>
+        </div>
+      </header>
 
-          <div className="social-identity">
-            <div className="social-photo">
-              <Image
-                src="/images/shakirbarkati.jpg"
-                alt="Shakir Barkati"
-                fill
-                priority
-                sizes="(max-width: 640px) 88px, 120px"
-                className="object-cover"
-              />
+      <section className="relative flex min-h-0 flex-1 items-center">
+        <div className="pointer-events-none absolute -right-40 top-0 size-[420px] rounded-full bg-teal/10 blur-3xl" />
+        <div className="relative mx-auto grid h-full w-full max-w-7xl items-center gap-8 overflow-hidden px-5 py-5 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:px-10 lg:py-8">
+          <div className="relative z-10 flex min-h-0 flex-col justify-center">
+            <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-teal/40 bg-white/70 px-4 py-2 text-xs font-semibold text-navy shadow-sm shadow-navy/5">
+              <span className="size-2 rounded-full bg-teal" />
+              Find me online
             </div>
-            <div className="social-copy">
-              <p className="social-tagline">Think. Design. Develop.</p>
-              <h1>Shakir Barkati</h1>
-              <p className="social-role">
-                Software Developer <span>·</span> Business Technology Partner
-              </p>
+            <div className="flex items-center gap-5 sm:gap-6">
+              <div className="relative size-24 shrink-0 overflow-hidden rounded-2xl border-4 border-white shadow-lg shadow-navy/10 sm:size-32 lg:size-36">
+                <Image src="/images/shakirbarkati.jpg" alt="Shakir Barkati" fill priority sizes="(max-width: 640px) 96px, 144px" className="object-cover" />
+              </div>
+              <div className="min-w-0">
+                <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-teal sm:text-xs">Think. Design. Develop.</p>
+                <h1 className="text-3xl font-semibold leading-[1.05] tracking-[-0.05em] sm:text-4xl lg:text-[clamp(2.3rem,4vw,3.5rem)]">Shakir Barkati</h1>
+                <p className="mt-2 text-xs leading-5 text-slate sm:text-sm">Software Developer <span className="text-coral">·</span> Business Technology Partner</p>
+              </div>
+            </div>
+            <p className="mt-6 max-w-md text-sm leading-7 text-slate sm:mt-8 sm:text-base">
+              Follow my work, explore the things I build, and connect with me on your preferred platform.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-navy/10 pt-5 text-xs font-medium text-slate sm:mt-8">
+              <span>Software & business solutions</span>
+              <span className="text-coral">#ShakirBarkati</span>
             </div>
           </div>
 
-          <p className="social-description">
-            Find me on these platforms. Follow my work, explore what I build,
-            or get in touch.
-          </p>
-          <p className="social-hashtag">#ShakirBarkatiSocialMedia</p>
-        </header>
+          <div className="relative min-w-0 rounded-3xl border border-navy/10 bg-white p-3 shadow-[0_30px_90px_-55px_rgba(20,33,61,0.4)] sm:p-5">
+            <div className="flex items-center justify-between border-b border-navy/10 px-2 pb-3 sm:px-3 sm:pb-4">
+              <div>
+                <p className="text-sm font-semibold">Let&apos;s connect</p>
+                <p className="mt-1 text-[10px] text-slate sm:text-xs">My official social profiles</p>
+              </div>
+              <span className="rounded-full bg-teal/10 px-3 py-1.5 text-[10px] font-semibold text-teal">Social links</span>
+            </div>
+            <div className="pt-1">
+              {profiles.map(({ name, handle, detail, href, icon: Icon, accent }, index) => (
+                <Link
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-[66px] items-center gap-3 border-b border-navy/8 px-2 py-2 transition-colors last:border-b-0 hover:bg-teal/5 sm:min-h-[75px] sm:gap-4 sm:px-3"
+                >
+                  <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${accent}`}>
+                    <Icon className="size-5" strokeWidth={1.8} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold">{name}</span>
+                    <span className="mt-1 block truncate text-[10px] text-slate sm:text-xs">{handle}</span>
+                  </span>
+                  <span className="hidden text-xs text-slate sm:block">{detail}</span>
+                  <ArrowUpRight className="size-4 shrink-0 text-slate/60 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal" />
+                </Link>
+              ))}
+            </div>
+            <div className="mt-3 flex items-center justify-between rounded-2xl bg-navy px-4 py-3 text-white sm:px-5">
+              <div>
+                <p className="text-xs font-semibold">Have a project in mind?</p>
+                <p className="mt-1 text-[10px] text-white/60">Let&apos;s discuss what you need.</p>
+              </div>
+              <Link href="/#contact" className="inline-flex items-center gap-2 text-xs font-semibold text-teal hover:text-white">
+                Let&apos;s talk <ArrowUpRight className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <section className="social-links" aria-label="Social media profiles">
-          {profiles.map(({ name, handle, detail, href, icon: Icon, color }) => (
-            <Link
-              key={name}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link"
-            >
-              <span className={`social-icon ${color}`}>
-                <Icon size={21} strokeWidth={1.8} />
-              </span>
-              <span className="social-link-copy">
-                <span className="social-name">{name}</span>
-                <span className="social-handle">{handle}</span>
-              </span>
-              <span className="social-detail">{detail}</span>
-              <ArrowUpRight className="social-arrow" size={19} />
-            </Link>
-          ))}
-        </section>
-
-        <footer className="social-footer">
-          <span>Have a project in mind?</span>
-          <Link href="/#contact">Let’s talk <span aria-hidden="true">↗</span></Link>
-          <span className="social-copyright">
-            © {new Date().getFullYear()} Shakir Barkati
-          </span>
-        </footer>
-      </div>
-
-      <style>{`
-        .social-screen {
-          min-height: 100svh;
-          height: 100dvh;
-          overflow: hidden;
-          background: #f5f7fa;
-          color: #14213d;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 28px 36px;
-        }
-        .social-shell {
-          width: min(100%, 1040px);
-          display: grid;
-          grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-          grid-template-rows: 1fr auto;
-          column-gap: clamp(36px, 7vw, 88px);
-          align-items: center;
-        }
-        .social-intro { min-width: 0; }
-        .social-back {
-          display: inline-flex;
-          align-items: center;
-          gap: 9px;
-          color: #64748b;
-          font-size: 13px;
-          font-weight: 500;
-          text-decoration: none;
-          transition: color .18s ease;
-        }
-        .social-back:hover { color: #14213d; }
-        .social-back span { font-size: 18px; line-height: 1; }
-        .social-identity {
-          display: flex;
-          align-items: center;
-          gap: 20px;
-          margin-top: 38px;
-        }
-        .social-photo {
-          position: relative;
-          width: 116px;
-          height: 116px;
-          flex: 0 0 116px;
-          overflow: hidden;
-          border: 3px solid #fff;
-          outline: 1px solid rgba(20,33,61,.12);
-          background: #e2e8f0;
-        }
-        .social-copy { min-width: 0; }
-        .social-tagline {
-          margin: 0 0 8px;
-          color: #119d91;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: .16em;
-          text-transform: uppercase;
-        }
-        .social-copy h1 {
-          margin: 0;
-          font-size: clamp(27px, 3.2vw, 39px);
-          line-height: 1.08;
-          letter-spacing: -.055em;
-          font-weight: 650;
-        }
-        .social-role {
-          margin: 9px 0 0;
-          color: #64748b;
-          font-size: 12px;
-          line-height: 1.6;
-        }
-        .social-role span { color: #ff6b4a; padding: 0 3px; }
-        .social-description {
-          max-width: 390px;
-          margin: 28px 0 0;
-          color: #64748b;
-          font-size: 14px;
-          line-height: 1.8;
-        }
-        .social-hashtag {
-          margin: 17px 0 0;
-          color: #14213d;
-          font-size: 12px;
-          font-weight: 650;
-          letter-spacing: .01em;
-        }
-        .social-links {
-          display: flex;
-          flex-direction: column;
-          border-top: 1px solid rgba(20,33,61,.13);
-        }
-        .social-link {
-          min-height: 72px;
-          display: flex;
-          align-items: center;
-          gap: 15px;
-          padding: 10px 3px;
-          border-bottom: 1px solid rgba(20,33,61,.13);
-          color: inherit;
-          text-decoration: none;
-          transition: background .18s ease, padding .18s ease;
-        }
-        .social-link:hover {
-          padding-left: 10px;
-          background: rgba(32,199,183,.055);
-        }
-        .social-icon {
-          width: 38px;
-          height: 38px;
-          display: grid;
-          place-items: center;
-          flex: 0 0 38px;
-          background: #fff;
-          border: 1px solid rgba(20,33,61,.09);
-        }
-        .social-link-copy {
-          display: flex;
-          flex: 1;
-          min-width: 0;
-          flex-direction: column;
-          gap: 4px;
-        }
-        .social-name { font-size: 14px; font-weight: 650; }
-        .social-handle {
-          overflow: hidden;
-          color: #64748b;
-          font-size: 11px;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-        }
-        .social-detail {
-          color: #64748b;
-          font-size: 11px;
-          text-align: right;
-        }
-        .social-arrow { flex: 0 0 auto; color: #94a3b8; }
-        .social-link:hover .social-arrow { color: #119d91; }
-        .social-footer {
-          grid-column: 1 / -1;
-          display: flex;
-          align-items: center;
-          gap: 7px;
-          margin-top: 34px;
-          padding-top: 16px;
-          border-top: 1px solid rgba(20,33,61,.13);
-          color: #64748b;
-          font-size: 12px;
-        }
-        .social-footer a {
-          color: #14213d;
-          font-weight: 650;
-          text-decoration-color: #20c7b7;
-          text-underline-offset: 4px;
-        }
-        .social-copyright { margin-left: auto; font-size: 11px; }
-        @media (max-width: 700px) {
-          .social-screen {
-            padding: 18px 22px 16px;
-            align-items: center;
-          }
-          .social-shell {
-            width: min(100%, 440px);
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 20px;
-          }
-          .social-identity { gap: 15px; margin-top: 20px; }
-          .social-photo { width: 82px; height: 82px; flex-basis: 82px; }
-          .social-tagline { font-size: 9px; margin-bottom: 6px; }
-          .social-copy h1 { font-size: clamp(25px, 7vw, 32px); }
-          .social-role { font-size: 10px; margin-top: 6px; }
-          .social-description { margin-top: 15px; font-size: 12px; line-height: 1.55; }
-          .social-hashtag { margin-top: 8px; font-size: 11px; }
-          .social-links { margin-top: 0; }
-          .social-link { min-height: 61px; gap: 12px; padding: 7px 2px; }
-          .social-icon { width: 34px; height: 34px; flex-basis: 34px; }
-          .social-icon svg { width: 19px; height: 19px; }
-          .social-name { font-size: 13px; }
-          .social-handle { font-size: 10px; }
-          .social-detail { display: none; }
-          .social-footer { margin-top: 0; padding-top: 12px; font-size: 11px; }
-          .social-copyright { font-size: 10px; }
-        }
-        @media (max-height: 720px) and (min-width: 701px) {
-          .social-screen { padding-top: 16px; padding-bottom: 16px; }
-          .social-identity { margin-top: 22px; }
-          .social-photo { width: 94px; height: 94px; flex-basis: 94px; }
-          .social-description { margin-top: 18px; }
-          .social-link { min-height: 62px; }
-          .social-footer { margin-top: 18px; }
-        }
-        @media (max-width: 380px) {
-          .social-screen { padding-left: 16px; padding-right: 16px; }
-          .social-identity { gap: 12px; }
-          .social-photo { width: 72px; height: 72px; flex-basis: 72px; }
-          .social-role { max-width: 220px; }
-          .social-footer { flex-wrap: wrap; }
-        }
-      `}</style>
+      <footer className="shrink-0 border-t border-navy/10 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-3 text-[10px] text-slate sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+          <span className="font-medium text-navy">Shakir Barkati <span className="px-1 text-coral">·</span> Think. Design. Develop.</span>
+          <span>© {new Date().getFullYear()} Shakir Barkati. All rights reserved.</span>
+        </div>
+      </footer>
     </main>
   );
 }
