@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import {
   ArrowDown,
@@ -10,7 +8,6 @@ import {
   Code2,
   Layers3,
   Mail,
-  MessageCircle,
   ShoppingBag,
   Workflow,
 } from "lucide-react";
