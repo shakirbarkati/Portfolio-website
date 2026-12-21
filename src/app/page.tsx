@@ -8,128 +8,15 @@ import {
   Code2,
   Database,
   Github,
-  Layers3,
   Linkedin,
   MessageCircle,
   MonitorSmartphone,
   PackageCheck,
-  ShoppingCart,
   Workflow,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
-
-const services = [
-  {
-    number: "01",
-    icon: Workflow,
-    title: "Custom CRM Systems",
-    description:
-      "Bring customer records, sales activity and team workflows into one system built around the way your business operates.",
-    outcomes: ["Customer and lead management", "Role-based access", "Follow-ups and workflow tracking"],
-  },
-  {
-    number: "02",
-    icon: BarChart3,
-    title: "Business Dashboards",
-    description:
-      "Make important business information easier to understand with focused dashboards, reports and operational insights.",
-    outcomes: ["Operational overviews", "Reports and summaries", "Clear performance indicators"],
-  },
-  {
-    number: "03",
-    icon: MonitorSmartphone,
-    title: "Custom Web Applications",
-    description:
-      "Replace repetitive manual work with practical web applications that help your people get things done.",
-    outcomes: ["Purpose-built features", "Responsive interfaces", "Connected business workflows"],
-  },
-  {
-    number: "04",
-    icon: Database,
-    title: "Business Management Systems",
-    description:
-      "Organise products, stock, orders, records and everyday processes in a system that fits your requirements.",
-    outcomes: ["Centralised records", "Inventory and order workflows", "Structured access and data"],
-  },
-  {
-    number: "05",
-    icon: ShoppingCart,
-    title: "E-commerce Websites",
-    description:
-      "Create a straightforward online shopping experience and a manageable foundation for your online store.",
-    outcomes: ["Product catalogues", "Shopping and order flows", "Store management features"],
-  },
-  {
-    number: "06",
-    icon: Layers3,
-    title: "WordPress Development",
-    description:
-      "Build and improve WordPress websites with custom themes, plugins and business-focused functionality.",
-    outcomes: ["Business websites", "Custom plugins and themes", "Website improvements"],
-  },
-];
-
-const process = [
-  {
-    number: "01",
-    title: "Discovery",
-    description: "Understand your business, current workflow, users and the problem that needs solving.",
-  },
-  {
-    number: "02",
-    title: "Planning",
-    description: "Agree on scope, priorities and a practical plan before development begins.",
-  },
-  {
-    number: "03",
-    title: "UI/UX design",
-    description: "Shape a clear, accessible interface around the people who will use the solution.",
-  },
-  {
-    number: "04",
-    title: "Development",
-    description: "Build the agreed functionality in manageable steps and keep communication clear.",
-  },
-  {
-    number: "05",
-    title: "Testing",
-    description: "Review workflows, fix issues and check the experience across screen sizes.",
-  },
-  {
-    number: "06",
-    title: "Launch & support",
-    description: "Prepare the handover and discuss ongoing maintenance or future improvements if needed.",
-  },
-];
-
-const faqs = [
-  {
-    question: "What kind of businesses do you work with?",
-    answer:
-      "I work with small and medium businesses, startups, entrepreneurs, e-commerce businesses and agencies that need a development partner. The best starting point is the business problem and the scope of the work.",
-  },
-  {
-    question: "Can you build a system around our existing workflow?",
-    answer:
-      "Yes. The discovery stage is used to understand how your team currently works. The proposed solution is then planned around the real workflow rather than forcing an unrelated process onto your business.",
-  },
-  {
-    question: "Do you work with clients outside Pakistan?",
-    answer:
-      "Yes, I am open to working with local and international clients. We can agree on communication, project milestones and working arrangements before the project starts.",
-  },
-  {
-    question: "How do you decide the project cost and timeline?",
-    answer:
-      "Cost and timeline depend on the requirements, complexity, integrations and agreed scope. After understanding the project, I can discuss a realistic estimate. I do not publish fixed prices for work that has not been scoped.",
-  },
-  {
-    question: "Will I be able to request changes or support after launch?",
-    answer:
-      "Project feedback and revisions are agreed as part of the scope. After handover, further improvements or ongoing support can be discussed separately according to your needs.",
-  },
-];
+import { faqs, process, projects, serviceHighlights, services, technologies, workingPrinciples } from "@/data/portfolio";
 
 function SectionEyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -221,7 +108,7 @@ export default function Home() {
 
       <section className="border-y border-navy/8 bg-white py-7">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-5 text-center sm:px-8 lg:justify-between lg:px-10">
-          {["Custom CRM", "Business Dashboards", "Web Applications", "Business Management", "WordPress"].map((item) => (
+          {serviceHighlights.map((item) => (
             <span key={item} className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate">{item}</span>
           ))}
         </div>
@@ -254,46 +141,50 @@ export default function Home() {
       <section id="projects" className="scroll-mt-24 bg-off-white py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl"><SectionEyebrow>Featured work</SectionEyebrow><h2 className="text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">A practical solution, built around a real workflow.</h2></div>
-            <p className="max-w-sm text-sm leading-7 text-slate">A selected project that demonstrates how I approach business software and operational challenges.</p>
+            <div className="max-w-2xl"><SectionEyebrow>Featured work</SectionEyebrow><h2 className="text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">Selected work across business systems and websites.</h2></div>
+            <p className="max-w-sm text-sm leading-7 text-slate">A selection of websites and business software projects. Some client dashboards are shown through screenshots because their live systems are private.</p>
           </div>
-          <article className="mt-12 overflow-hidden rounded-[2rem] border border-navy/10 bg-white shadow-[0_25px_80px_-55px_rgba(20,33,61,0.35)]">
-            <div className="grid lg:grid-cols-[1.02fr_0.98fr]">
-              <div className="relative flex min-h-[300px] flex-col justify-between overflow-hidden bg-navy p-7 text-white sm:min-h-[390px] sm:p-10">
-                <div className="absolute -right-16 -top-20 size-72 rounded-full border border-teal/20" />
-                <div className="absolute -bottom-28 -left-20 size-80 rounded-full bg-teal/10 blur-2xl" />
-                <div className="relative flex items-center justify-between"><span className="rounded-full border border-teal/30 bg-teal/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-teal">Featured project</span><span className="text-xs text-white/50">01 / 01</span></div>
-                <div className="relative mt-12">
-                  <div className="mb-5 flex size-14 items-center justify-center rounded-2xl bg-teal text-navy"><Workflow className="size-7" /></div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal">Pharmacy operations platform</p>
-                  <h3 className="mt-3 text-4xl font-semibold tracking-[-0.05em] sm:text-5xl">RxPilot</h3>
-                  <p className="mt-4 max-w-md text-sm leading-7 text-white/65">A pharmacy CRM and distribution management application focused on bringing key operational workflows into one place.</p>
-                </div>
-                <div className="relative mt-10 flex flex-wrap gap-2">
-                  {["Next.js", "TypeScript", "MongoDB", "MUI"].map((tag) => <span key={tag} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] text-white/75">{tag}</span>)}
-                </div>
-              </div>
-              <div className="p-7 sm:p-10">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">The business challenge</p>
-                <h4 className="mt-3 text-2xl font-semibold leading-tight tracking-tight">Keep pharmacy records and daily operations organised.</h4>
-                <p className="mt-4 text-sm leading-7 text-slate">Pharmacy and distribution workflows involve connected information about products, customers, vendors, purchasing, sales and stock. RxPilot brings these areas into a single application.</p>
-                <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                  {[
-                    ["Product & stock", "Product records, inventory visibility and stock workflows."],
-                    ["Customers & vendors", "Centralised business records and customer-specific pricing."],
-                    ["Orders & invoices", "Purchase and sale order workflows with invoice tracking."],
-                    ["Access control", "Custom roles and permission-based access for team members."],
-                  ].map(([title, description]) => <div key={title} className="border-l-2 border-teal pl-4"><p className="text-sm font-semibold">{title}</p><p className="mt-1 text-xs leading-6 text-slate">{description}</p></div>)}
-                </div>
-                <div className="mt-8 flex flex-wrap gap-3 border-t border-navy/10 pt-7">
-                  <Button asChild className="rounded-full px-5"><Link href="https://rxpilot-ochre.vercel.app/authentication/sign-in" target="_blank" rel="noopener noreferrer">View live application <ArrowUpRight className="size-4" /></Link></Button>
-                  <Button asChild variant="outline" className="rounded-full px-5"><Link href="https://github.com/edeveloper313/pharmacy-nextjs" target="_blank" rel="noopener noreferrer">Source repository <Github className="size-4" /></Link></Button>
-                </div>
-                <p className="mt-4 text-[10px] leading-5 text-slate">Project overview describes implemented application areas; no performance or business-result claims are implied.</p>
-              </div>
-            </div>
-          </article>
-          <p className="mt-5 text-xs text-slate">More project case studies can be added as their details, screenshots and public links are verified.</p>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {projects.map((project) => {
+              const Icon = project.icon;
+              return (
+                <article key={project.id} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/5">
+                  <div className="relative flex min-h-52 items-center justify-center overflow-hidden bg-navy p-6 text-white">
+                    {project.images?.length ? (
+                      <div className="grid w-full grid-cols-2 gap-2">
+                        {project.images.slice(0, 2).map((imagePath) => (
+                          <div key={imagePath} className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white/10">
+                            <Image src={imagePath} alt={`${project.title} dashboard screenshot`} fill sizes="(max-width: 768px) 90vw, 30vw" className="object-cover" />
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-center gap-4 text-center">
+                        <span className="flex size-16 items-center justify-center rounded-2xl bg-teal text-navy"><Icon className="size-8" /></span>
+                        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">{project.category}</span>
+                        {project.previewNote ? <span className="max-w-xs text-xs leading-5 text-white/55">{project.previewNote}</span> : null}
+                      </div>
+                    )}
+                    <span className="absolute right-4 top-4 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-semibold text-white/80">{project.category}</span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
+                    <p className="mt-3 flex-1 text-sm leading-7 text-slate">{project.description}</p>
+                    {project.technologies?.length ? (
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {project.technologies.map((technology) => <span key={technology} className="rounded-full bg-off-white px-3 py-1.5 text-[10px] font-medium text-slate">{technology}</span>)}
+                      </div>
+                    ) : null}
+                    <div className="mt-6 flex flex-wrap gap-3 border-t border-navy/10 pt-5">
+                      {project.url ? <Link href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors hover:text-teal">Visit project <ArrowUpRight className="size-3.5" /></Link> : null}
+                      {project.sourceUrl ? <Link href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate transition-colors hover:text-teal"><Github className="size-3.5" /> Source code</Link> : null}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <p className="mt-6 text-xs leading-6 text-slate">Dashboard screenshots can be added in <code>public/images/projects/</code>, then their paths can be entered in <code>src/data/portfolio.ts</code>. Do not add confidential client information to public screenshots.</p>
         </div>
       </section>
 
@@ -326,12 +217,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl"><SectionEyebrow>Why work with me</SectionEyebrow><h2 className="text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">A thoughtful approach to your business needs.</h2><p className="mt-5 text-sm leading-7 text-white/60">The goal is not to add more technology. It is to make the right work easier to manage.</p></div>
           <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["Understand before building", "Start with your business process and the problem you want to solve."],
-              ["Solutions shaped to fit", "Choose features and workflows around your actual requirements."],
-              ["Communication that is clear", "Discuss scope, progress and decisions without unnecessary complexity."],
-              ["A focus on handover", "Build with maintainability and a clear handover in mind."],
-            ].map(([title, description], index) => <div key={title} className="border-t border-white/20 pt-6"><span className="text-xs font-bold tracking-[0.18em] text-teal">0{index + 1}</span><h3 className="mt-6 text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-7 text-white/60">{description}</p></div>)}
+            {workingPrinciples.map((principle, index) => <div key={principle.title} className="border-t border-white/20 pt-6"><span className="text-xs font-bold tracking-[0.18em] text-teal">0{index + 1}</span><h3 className="mt-6 text-lg font-semibold">{principle.title}</h3><p className="mt-3 text-sm leading-7 text-white/60">{principle.description}</p></div>)}
           </div>
         </div>
       </section>
