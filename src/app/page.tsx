@@ -10,7 +10,6 @@ import {
   Github,
   Linkedin,
   MessageCircle,
-  MonitorSmartphone,
   PackageCheck,
   Workflow,
 } from "lucide-react";
