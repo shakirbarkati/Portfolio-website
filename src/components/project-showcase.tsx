@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, X, ZoomIn } from "lucide-react";
-import { projects } from "@/data/portfolio";
+import { useEffect, useState, type FormEvent } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, ExternalLink, MessageSquareText, X, ZoomIn } from "lucide-react";
+import { projects, type InquiryField } from "@/data/portfolio";
 
 const DEFAULT_PROJECT_IMAGE = "/images/projects/project-placeholder.svg";
 
@@ -12,8 +12,58 @@ function getProjectImages(project: (typeof projects)[number]) {
 }
 
 type Project = (typeof projects)[number];
+type InquiryMode = "meeting" | "contact";
 
-function ProjectCard({ project, onZoom }: { project: Project; onZoom: () => void }) {
+function InquiryForm({ fields, submitLabel }: { fields: InquiryField[]; submitLabel: string }) {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    event.currentTarget.reset();
+  };
+
+  const renderField = (field: InquiryField) => {
+    const common = {
+      id: field.name,
+      name: field.name,
+      required: field.required,
+      placeholder: field.placeholder,
+      className: "mt-2 w-full rounded-xl border border-navy/15 bg-white px-3.5 py-3 text-sm text-navy outline-none transition placeholder:text-slate/60 focus:border-teal focus:ring-2 focus:ring-teal/20",
+    };
+
+    if (field.type === "textarea") {
+      return <textarea {...common} rows={3} />;
+    }
+    if (field.type === "select") {
+      return (
+        <select {...common} defaultValue="">
+          <option value="" disabled>Select an option</option>
+          {field.options?.map((option) => <option key={option} value={option}>{option}</option>)}
+        </select>
+      );
+    }
+    return <input {...common} type={field.type} />;
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        {fields.map((field) => (
+          <div key={field.name} className={field.type === "textarea" ? "sm:col-span-2" : ""}>
+            <label htmlFor={field.name} className="text-xs font-semibold text-navy">
+              {field.label}{field.required ? <span className="ml-1 text-coral">*</span> : null}
+            </label>
+            {renderField(field)}
+          </div>
+        ))}
+      </div>
+      <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-teal hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal sm:w-auto">
+        {submitLabel} <ArrowUpRight className="size-4" />
+      </button>
+      <p className="text-[11px] leading-5 text-slate">Frontend preview only. Your details are not sent or stored.</p>
+    </form>
+  );
+}
+
+function ProjectCard({ project, onZoom, onInquiry }: { project: Project; onZoom: () => void; onInquiry: () => void }) {
   const images = getProjectImages(project);
   const [imageIndex, setImageIndex] = useState(0);
   const hasMultipleImages = images.length > 1;
@@ -23,7 +73,7 @@ function ProjectCard({ project, onZoom }: { project: Project; onZoom: () => void
 
   useEffect(() => {
     if (!hasMultipleImages) return;
-    const interval = window.setInterval(nextImage, 4000);
+    const interval = window.setInterval(() => setImageIndex((current) => (current + 1) % images.length), 4000);
     return () => window.clearInterval(interval);
   }, [hasMultipleImages, images.length]);
 
@@ -74,7 +124,11 @@ function ProjectCard({ project, onZoom }: { project: Project; onZoom: () => void
           </div>
         ) : null}
         <div className="mt-6 flex flex-wrap gap-3 border-t border-navy/10 pt-5">
-          {project.url ? <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors hover:text-teal">Visit project <ArrowUpRight className="size-3.5" /></a> : null}
+          {project.inquiry ? (
+            <button type="button" onClick={onInquiry} className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors hover:text-teal">Discuss this project <ArrowUpRight className="size-3.5" /></button>
+          ) : project.url ? (
+            <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors hover:text-teal">Visit project <ArrowUpRight className="size-3.5" /></a>
+          ) : null}
           {project.sourceUrl ? <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate transition-colors hover:text-teal">Source code <ArrowUpRight className="size-3.5" /></a> : null}
         </div>
       </div>
@@ -85,12 +139,26 @@ function ProjectCard({ project, onZoom }: { project: Project; onZoom: () => void
 export function ProjectShowcase() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [inquiryMode, setInquiryMode] = useState<InquiryMode | null>(null);
   const activeProject = activeIndex === null ? null : projects[activeIndex];
   const activeImages = activeProject ? getProjectImages(activeProject) : [];
+  const inquiry = activeProject?.inquiry;
 
   const openPreview = (projectIndex: number) => {
     setActiveIndex(projectIndex);
     setActiveImageIndex(0);
+    setInquiryMode(null);
+  };
+
+  const openInquiry = (projectIndex: number) => {
+    setActiveIndex(projectIndex);
+    setActiveImageIndex(0);
+    setInquiryMode(null);
+  };
+
+  const closeDialog = () => {
+    setActiveIndex(null);
+    setInquiryMode(null);
   };
 
   const showPreviousImage = () => setActiveImageIndex((current) => (current - 1 + activeImages.length) % activeImages.length);
@@ -99,7 +167,7 @@ export function ProjectShowcase() {
   useEffect(() => {
     if (activeIndex === null) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActiveIndex(null);
+      if (event.key === "Escape") closeDialog();
       if (activeImages.length > 1 && event.key === "ArrowRight") showNextImage();
       if (activeImages.length > 1 && event.key === "ArrowLeft") showPreviousImage();
     };
@@ -115,25 +183,25 @@ export function ProjectShowcase() {
     <>
       <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} onZoom={() => openPreview(index)} />
+          <ProjectCard key={project.id} project={project} onZoom={() => openPreview(index)} onInquiry={() => openInquiry(index)} />
         ))}
       </div>
 
       {activeProject && activeIndex !== null ? (
         <div
           role="presentation"
-          onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveIndex(null); }}
+          onMouseDown={(event) => { if (event.target === event.currentTarget) closeDialog(); }}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-navy/75 p-3 backdrop-blur-sm sm:p-6"
         >
           <section role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/20 bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-navy/10 px-5 py-4 sm:px-7">
-              <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal">Project preview</p><h2 id="project-dialog-title" className="mt-1 text-lg font-semibold text-navy">{activeProject.title}</h2></div>
-              <button type="button" onClick={() => setActiveIndex(null)} aria-label="Close project preview" className="flex size-10 items-center justify-center rounded-full bg-off-white text-navy transition-colors hover:bg-teal/15 focus-visible:outline-2 focus-visible:outline-teal"><X className="size-5" /></button>
+              <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal">{inquiry ? "Project inquiry" : "Project preview"}</p><h2 id="project-dialog-title" className="mt-1 text-lg font-semibold text-navy">{inquiry?.title ?? activeProject.title}</h2></div>
+              <button type="button" onClick={closeDialog} aria-label="Close project dialog" className="flex size-10 items-center justify-center rounded-full bg-off-white text-navy transition-colors hover:bg-teal/15 focus-visible:outline-2 focus-visible:outline-teal"><X className="size-5" /></button>
             </div>
             <div className="overflow-y-auto">
               <div className="relative bg-[#E9EEF3] p-4 sm:p-7">
-                <div className="flex min-h-[220px] items-center justify-center sm:min-h-[360px]">
-                  <img key={activeImages[activeImageIndex]} src={activeImages[activeImageIndex]} alt={`${activeProject.title} screenshot ${activeImageIndex + 1}`} className="max-h-[52vh] w-full object-contain" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = DEFAULT_PROJECT_IMAGE; }} />
+                <div className="flex min-h-[180px] items-center justify-center sm:min-h-[300px]">
+                  <img key={activeImages[activeImageIndex]} src={activeImages[activeImageIndex]} alt={`${activeProject.title} screenshot ${activeImageIndex + 1}`} className="max-h-[42vh] w-full object-contain" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = DEFAULT_PROJECT_IMAGE; }} />
                 </div>
                 {activeImages.length > 1 ? (
                   <>
@@ -156,9 +224,40 @@ export function ProjectShowcase() {
                 <p className="mt-4 text-sm leading-7 text-slate">{activeProject.description}</p>
                 {activeProject.technologies?.length ? <div className="mt-5 flex flex-wrap gap-2">{activeProject.technologies.map((technology) => <span key={technology} className="rounded-full bg-off-white px-3 py-1.5 text-[10px] font-medium text-slate">{technology}</span>)}</div> : null}
                 <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-navy/10 pt-5">
-                  {activeProject.url ? <a href={activeProject.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-navy hover:text-teal">Visit project <ArrowUpRight className="size-4" /></a> : null}
+                  {activeProject.url ? <a href={activeProject.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-navy hover:text-teal">View live project <ArrowUpRight className="size-4" /></a> : null}
                   {activeProject.sourceUrl ? <a href={activeProject.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-slate hover:text-teal">Source code <ArrowUpRight className="size-4" /></a> : null}
                 </div>
+
+                {inquiry ? (
+                  <div className="mt-8 border-t border-navy/10 pt-7">
+                    <h3 className="text-xl font-semibold tracking-tight text-navy">{inquiry.title}</h3>
+                    <p className="mt-2 max-w-2xl text-sm leading-6 text-slate">{inquiry.description}</p>
+                    <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                      <button type="button" onClick={() => setInquiryMode(inquiryMode === "meeting" ? null : "meeting")} aria-expanded={inquiryMode === "meeting"} className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${inquiryMode === "meeting" ? "border-teal bg-teal/10" : "border-navy/10 bg-white hover:border-teal/60 hover:bg-off-white"}`}>
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-navy text-white"><CalendarDays className="size-5" /></span>
+                        <span><span className="block text-sm font-semibold text-navy">Schedule a Meeting</span><span className="mt-1 block text-xs leading-5 text-slate">Choose a preferred date and time.</span></span>
+                      </button>
+                      <button type="button" onClick={() => setInquiryMode(inquiryMode === "contact" ? null : "contact")} aria-expanded={inquiryMode === "contact"} className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${inquiryMode === "contact" ? "border-teal bg-teal/10" : "border-navy/10 bg-white hover:border-teal/60 hover:bg-off-white"}`}>
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-navy text-white"><MessageSquareText className="size-5" /></span>
+                        <span><span className="block text-sm font-semibold text-navy">Contact Us</span><span className="mt-1 block text-xs leading-5 text-slate">Share a few details about your business.</span></span>
+                      </button>
+                    </div>
+                    {inquiryMode === "meeting" ? (
+                      <div className="mt-5 rounded-2xl border border-navy/10 bg-off-white/70 p-4 sm:p-5">
+                        <h4 className="font-semibold text-navy">{inquiry.scheduleMeeting.title}</h4>
+                        <p className="mt-1 text-xs leading-5 text-slate">{inquiry.scheduleMeeting.description}</p>
+                        <InquiryForm fields={inquiry.scheduleMeeting.fields} submitLabel={inquiry.scheduleMeeting.submitLabel} />
+                      </div>
+                    ) : null}
+                    {inquiryMode === "contact" ? (
+                      <div className="mt-5 rounded-2xl border border-navy/10 bg-off-white/70 p-4 sm:p-5">
+                        <h4 className="font-semibold text-navy">{inquiry.contactUs.title}</h4>
+                        <p className="mt-1 text-xs leading-5 text-slate">{inquiry.contactUs.description}</p>
+                        <InquiryForm fields={inquiry.contactUs.fields} submitLabel={inquiry.contactUs.submitLabel} />
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
             </div>
           </section>
