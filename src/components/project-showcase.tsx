@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, MessageSquareText, X, ZoomIn } from "lucide-react";
 import { projects, type InquiryField } from "@/data/portfolio";
 
@@ -14,6 +14,113 @@ function getProjectImages(project: (typeof projects)[number]) {
 type Project = (typeof projects)[number];
 type InquiryMode = "meeting" | "contact";
 
+function DateTimeField({ field }: { field: InquiryField }) {
+  const isDate = field.type === "date";
+  const formatHint = isDate ? "DD/MM/YYYY" : "HH:MM (24-hour)";
+  const placeholder = isDate ? "DD/MM/YYYY" : "HH:MM";
+  const pickerRef = useRef<HTMLInputElement>(null);
+  const [value, setValue] = useState("");
+  const [focused, setFocused] = useState(false);
+
+  const openPicker = () => {
+    const picker = pickerRef.current;
+    if (!picker) return;
+    try {
+      picker.showPicker?.();
+    } catch {
+      picker.focus();
+    }
+  };
+
+  const handlePickerChange = (nextValue: string) => {
+    if (!nextValue) {
+      setValue("");
+      return;
+    }
+    if (isDate) {
+      const [year, month, day] = nextValue.split("-");
+      setValue(\`\${day}/\${month}/\${year}\`);
+    } else {
+      setValue(nextValue);
+    }
+  };
+
+  const handleTextChange = (nextValue: string) => {
+    setValue(nextValue);
+    if (isDate) {
+      const match = nextValue.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (match) {
+        const [, day, month, year] = match;
+        const candidate = new Date(Number(year), Number(month) - 1, Number(day));
+        if (candidate.getFullYear() === Number(year) && candidate.getMonth() === Number(month) - 1 && candidate.getDate() === Number(day)) {
+          if (pickerRef.current) pickerRef.current.value = \`\${year}-\${month}-\${day}\`;
+        }
+      } else if (pickerRef.current) {
+        pickerRef.current.value = "";
+      }
+    } else {
+      const match = nextValue.match(/^([01]\d|2[0-3]):([0-5]\d)$/);
+      if (pickerRef.current) pickerRef.current.value = match ? nextValue : "";
+    }
+  };
+
+  const active = focused || value.length > 0;
+
+  return (
+    <div className="relative mt-2">
+      <input
+        id={field.name}
+        name={field.name}
+        type="text"
+        inputMode={isDate ? "numeric" : "decimal"}
+        autoComplete="off"
+        required={field.required}
+        value={value}
+        placeholder={placeholder}
+        onChange={(event) => handleTextChange(event.target.value)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        onClick={openPicker}
+        aria-describedby={\`\${field.name}-format-hint\`}
+        className="h-12 w-full rounded-xl border border-navy/15 bg-white px-4 pr-12 text-sm font-medium text-navy shadow-sm outline-none transition-all placeholder:text-slate/55 hover:border-navy/30 focus:border-teal focus:ring-4 focus:ring-teal/10"
+      />
+      <label
+        htmlFor={field.name}
+        className={\`pointer-events-none absolute left-3 z-10 bg-white px-1 text-xs font-semibold text-navy transition-all \${active ? "-top-2.5" : "top-3.5"}\`}
+      >
+        {field.label}
+        {field.required ? <span className="ml-1 text-coral">*</span> : null}
+        {active ? <span className="ml-2 font-medium text-teal">{formatHint} · type or select</span> : null}
+      </label>
+      <button
+        type="button"
+        onClick={openPicker}
+        aria-label={isDate ? "Open date picker" : "Open time picker"}
+        className="absolute right-2 top-1/2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate transition hover:bg-teal/10 hover:text-navy focus-visible:outline-2 focus-visible:outline-teal"
+      >
+        {isDate ? <CalendarDays className="size-4" /> : <span className="text-xs font-semibold">24h</span>}
+      </button>
+      <input
+        ref={pickerRef}
+        type={field.type}
+        tabIndex={-1}
+        aria-hidden="true"
+        value={isDate
+          ? (() => {
+              const match = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+              return match ? \`\${match[3]}-\${match[2]}-\${match[1]}\` : "";
+            })()
+          : /^([01]\d|2[0-3]):([0-5]\d)$/.test(value) ? value : ""}
+        onChange={(event) => handlePickerChange(event.target.value)}
+        className="pointer-events-none absolute size-px opacity-0"
+      />
+      <span id={\`\${field.name}-format-hint\`} className="sr-only">
+        Enter {isDate ? "a date as day, month, year" : "a time in 24-hour hours and minutes"} or use the picker.
+      </span>
+    </div>
+  );
+}
+
 function InquiryForm({ fields, submitLabel }: { fields: InquiryField[]; submitLabel: string }) {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -21,6 +128,8 @@ function InquiryForm({ fields, submitLabel }: { fields: InquiryField[]; submitLa
   };
 
   const renderField = (field: InquiryField) => {
+    if (field.type === "date" || field.type === "time") return <DateTimeField field={field} />;
+
     const common = {
       id: field.name,
       name: field.name,
@@ -40,7 +149,7 @@ function InquiryForm({ fields, submitLabel }: { fields: InquiryField[]; submitLa
         </select>
       );
     }
-    return <input {...common} type={field.type} onClick={(event) => { if (field.type === "date" || field.type === "time") event.currentTarget.showPicker?.(); }} />;
+    return <input {...common} type={field.type} />;
   };
 
   return (
@@ -48,10 +157,7 @@ function InquiryForm({ fields, submitLabel }: { fields: InquiryField[]; submitLa
       <div className="grid gap-4 sm:grid-cols-2">
         {fields.map((field) => (
           <div key={field.name} className={field.type === "textarea" ? "sm:col-span-2" : ""}>
-            <label htmlFor={field.name} className="text-xs font-semibold text-navy">
-              {field.label}{field.required ? <span className="ml-1 text-coral">*</span> : null}
-            </label>
-            {renderField(field)}
+            {field.type === "date" || field.type === "time" ? renderField(field) : <><label htmlFor={field.name} className="text-xs font-semibold text-navy">{field.label}{field.required ? <span className="ml-1 text-coral">*</span> : null}</label>{renderField(field)}</>}
           </div>
         ))}
       </div>
