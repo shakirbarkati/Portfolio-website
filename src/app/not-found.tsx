@@ -41,6 +41,9 @@ export default function NotFound() {
       <section className="relative z-10 flex flex-1 items-center py-16 sm:py-24">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:gap-16 lg:px-10">
           <div className="max-w-2xl">
+            <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.2em] text-slate sm:text-xs">
+              Shakir Barkati <span className="mx-2 text-teal">/</span> Personal Portfolio
+            </p>
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-coral/25 bg-coral/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-navy">
               <Compass className="size-4 text-coral" />
               Page not found
@@ -49,10 +52,10 @@ export default function NotFound() {
               404<span className="text-teal">.</span>
             </p>
             <h1 className="mt-8 max-w-xl text-3xl font-semibold leading-tight tracking-[-0.05em] sm:text-5xl">
-              Looks like this page took a different route.
+              This page isn&apos;t available.
             </h1>
             <p className="mt-5 max-w-lg text-sm leading-7 text-slate sm:text-base sm:leading-8">
-              The page you are looking for may have moved, the link may be incorrect, or the page may no longer be available.
+              The link may be incorrect, or the page may have been moved or removed. You can head back to the homepage to explore my work and services.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-12 rounded-full px-6">
@@ -83,7 +86,7 @@ export default function NotFound() {
               <div className="flex items-center justify-between border-b border-navy/10 pb-5">
                 <div>
                   <p className="text-xs font-bold">Navigation check</p>
-                  <p className="mt-1 text-[10px] text-slate">Let&apos;s get you back on track</p>
+                  <p className="mt-1 text-[10px] text-slate">A quick way back to the right place</p>
                 </div>
                 <span className="rounded-full bg-teal/10 px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide text-teal">
                   Route unavailable
@@ -101,11 +104,11 @@ export default function NotFound() {
                 </div>
                 <div className="mt-6 rounded-2xl bg-off-white p-5">
                   <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate">
-                    Suggested next step
+                    Where to next?
                   </p>
-                  <p className="mt-2 text-lg font-semibold">Start from the homepage.</p>
+                  <p className="mt-2 text-lg font-semibold">Explore Shakir Barkati&apos;s work.</p>
                   <p className="mt-2 text-xs leading-6 text-slate">
-                    Browse services, explore selected work, or learn more about how I approach projects.
+                    Discover business solutions, selected projects, and services from the homepage.
                   </p>
                 </div>
               </div>
