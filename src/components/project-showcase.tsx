@@ -61,7 +61,7 @@ function DateTimeField({ field }: { field: InquiryField }) {
       </button>
       <label
         htmlFor={field.name}
-        className={`pointer-events-none absolute left-3 z-10 bg-white px-1 text-xs font-semibold text-navy ${value ? "-top-2.5" : "top-3.5"}`}
+        className="pointer-events-none absolute -top-2.5 left-3 z-10 bg-white px-1 text-xs font-semibold text-navy"
       >
         {field.label}
         {field.required ? <span className="ml-1 text-coral">*</span> : null}
