@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, X, ZoomIn } from "lucide-react";
 import { projects } from "@/data/portfolio";
 
