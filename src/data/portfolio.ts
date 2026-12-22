@@ -12,7 +12,11 @@ import {
 export type PortfolioProject = {
   id: string;
   title: string;
-  category: "Custom CRM" | "Custom Website" | "E-commerce" | "Business Dashboard";
+  category:
+    | "Custom CRM"
+    | "Custom Website"
+    | "E-commerce"
+    | "Business Dashboard";
   description: string;
   url?: string;
   sourceUrl?: string;
@@ -30,7 +34,11 @@ export const services = [
     title: "Custom CRM Systems",
     description:
       "Bring customer records, sales activity and team workflows into one system built around the way your business operates.",
-    outcomes: ["Customer and lead management", "Role-based access", "Follow-ups and workflow tracking"],
+    outcomes: [
+      "Customer and lead management",
+      "Role-based access",
+      "Follow-ups and workflow tracking",
+    ],
   },
   {
     number: "02",
@@ -38,7 +46,11 @@ export const services = [
     title: "Business Dashboards",
     description:
       "Make important business information easier to understand with focused dashboards, reports and operational insights.",
-    outcomes: ["Operational overviews", "Reports and summaries", "Clear performance indicators"],
+    outcomes: [
+      "Operational overviews",
+      "Reports and summaries",
+      "Clear performance indicators",
+    ],
   },
   {
     number: "03",
@@ -46,7 +58,11 @@ export const services = [
     title: "Custom Web Applications",
     description:
       "Replace repetitive manual work with practical web applications that help your people get things done.",
-    outcomes: ["Purpose-built features", "Responsive interfaces", "Connected business workflows"],
+    outcomes: [
+      "Purpose-built features",
+      "Responsive interfaces",
+      "Connected business workflows",
+    ],
   },
   {
     number: "04",
@@ -54,7 +70,11 @@ export const services = [
     title: "Business Management Systems",
     description:
       "Organise products, stock, orders, records and everyday processes in a system that fits your requirements.",
-    outcomes: ["Centralised records", "Inventory and order workflows", "Structured access and data"],
+    outcomes: [
+      "Centralised records",
+      "Inventory and order workflows",
+      "Structured access and data",
+    ],
   },
   {
     number: "05",
@@ -62,7 +82,11 @@ export const services = [
     title: "E-commerce Websites",
     description:
       "Create a straightforward online shopping experience and a manageable foundation for your online store.",
-    outcomes: ["Product catalogues", "Shopping and order flows", "Store management features"],
+    outcomes: [
+      "Product catalogues",
+      "Shopping and order flows",
+      "Store management features",
+    ],
   },
   {
     number: "06",
@@ -70,7 +94,11 @@ export const services = [
     title: "WordPress Development",
     description:
       "Build and improve WordPress websites with custom themes, plugins and business-focused functionality.",
-    outcomes: ["Business websites", "Custom plugins and themes", "Website improvements"],
+    outcomes: [
+      "Business websites",
+      "Custom plugins and themes",
+      "Website improvements",
+    ],
   },
 ];
 
@@ -82,7 +110,7 @@ export const projects: PortfolioProject[] = [
     description:
       "A pharmacy CRM and distribution management application covering product and stock records, customers, vendors, purchasing, sales, invoices and custom access permissions.",
     url: "https://rxpilot-ochre.vercel.app/",
-    sourceUrl: "https://github.com/edeveloper313/pharmacy-nextjs",
+    sourceUrl: "/images/rxpilot.png",
     technologies: ["Next.js", "TypeScript", "MongoDB", "MUI"],
     icon: Workflow,
   },
@@ -134,32 +162,38 @@ export const process = [
   {
     number: "01",
     title: "Discovery",
-    description: "Understand your business, current workflow, users and the problem that needs solving.",
+    description:
+      "Understand your business, current workflow, users and the problem that needs solving.",
   },
   {
     number: "02",
     title: "Planning",
-    description: "Agree on scope, priorities and a practical plan before development begins.",
+    description:
+      "Agree on scope, priorities and a practical plan before development begins.",
   },
   {
     number: "03",
     title: "UI/UX design",
-    description: "Shape a clear, accessible interface around the people who will use the solution.",
+    description:
+      "Shape a clear, accessible interface around the people who will use the solution.",
   },
   {
     number: "04",
     title: "Development",
-    description: "Build the agreed functionality in manageable steps and keep communication clear.",
+    description:
+      "Build the agreed functionality in manageable steps and keep communication clear.",
   },
   {
     number: "05",
     title: "Testing",
-    description: "Review workflows, fix issues and check the experience across screen sizes.",
+    description:
+      "Review workflows, fix issues and check the experience across screen sizes.",
   },
   {
     number: "06",
     title: "Launch & support",
-    description: "Prepare the handover and discuss ongoing maintenance or future improvements if needed.",
+    description:
+      "Prepare the handover and discuss ongoing maintenance or future improvements if needed.",
   },
 ];
 
@@ -206,15 +240,18 @@ export const technologies = [
 export const workingPrinciples = [
   {
     title: "Understand before building",
-    description: "Start with your business process and the problem you want to solve.",
+    description:
+      "Start with your business process and the problem you want to solve.",
   },
   {
     title: "Solutions shaped to fit",
-    description: "Choose features and workflows around your actual requirements.",
+    description:
+      "Choose features and workflows around your actual requirements.",
   },
   {
     title: "Communication that is clear",
-    description: "Discuss scope, progress and decisions without unnecessary complexity.",
+    description:
+      "Discuss scope, progress and decisions without unnecessary complexity.",
   },
   {
     title: "A focus on handover",
