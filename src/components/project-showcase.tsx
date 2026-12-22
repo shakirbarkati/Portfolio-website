@@ -7,7 +7,7 @@ import { projects } from "@/data/portfolio";
 const DEFAULT_PROJECT_IMAGE = "/images/projects/project-placeholder.svg";
 
 function getProjectImage(project: (typeof projects)[number]) {
-  return project.images?.[0] || DEFAULT_PROJECT_IMAGE;
+  return project.image || project.images?.[0] || DEFAULT_PROJECT_IMAGE;
 }
 
 export function ProjectShowcase() {
@@ -40,6 +40,7 @@ export function ProjectShowcase() {
                 alt={`${project.title} project preview`}
                 className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.02]"
                 loading="lazy"
+                onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = DEFAULT_PROJECT_IMAGE; }}
               />
               <span className="absolute right-4 top-4 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-semibold text-navy shadow-sm">{project.category}</span>
               <div className="absolute inset-0 flex items-center justify-center gap-3 bg-navy/65 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
@@ -83,7 +84,7 @@ export function ProjectShowcase() {
             </div>
             <div className="overflow-y-auto">
               <div className="flex min-h-[220px] items-center justify-center bg-[#E9EEF3] p-4 sm:min-h-[360px] sm:p-7">
-                <img src={getProjectImage(activeProject)} alt={`${activeProject.title} full project preview`} className="max-h-[52vh] w-full object-contain" />
+                <img src={getProjectImage(activeProject)} alt={`${activeProject.title} full project preview`} className="max-h-[52vh] w-full object-contain" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = DEFAULT_PROJECT_IMAGE; }} />
               </div>
               <div className="p-5 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-3"><span className="rounded-full bg-teal/10 px-3 py-1.5 text-[10px] font-bold text-teal">{activeProject.category}</span><span className="text-xs text-slate">{activeIndex + 1} / {projects.length}</span></div>
