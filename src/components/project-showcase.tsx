@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, ExternalLink, MessageSquareText, X, ZoomIn } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, MessageSquareText, X, ZoomIn } from "lucide-react";
 import { projects, type InquiryField } from "@/data/portfolio";
 
 const DEFAULT_PROJECT_IMAGE = "/images/projects/project-placeholder.svg";
@@ -93,10 +93,10 @@ function ProjectCard({ project, onZoom, onInquiry }: { project: Project; onZoom:
           <button type="button" onClick={onZoom} aria-label={`Zoom ${project.title} preview`} className="inline-flex size-11 items-center justify-center rounded-full bg-white text-navy shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal">
             <ZoomIn className="size-5" />
           </button>
-          {project.url ? (
-            <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} in a new tab`} className="inline-flex size-11 items-center justify-center rounded-full bg-teal text-navy shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              <ExternalLink className="size-5" />
-            </a>
+          {project.inquiry ? (
+            <button type="button" onClick={onInquiry} aria-label={`Discuss ${project.title}`} className="inline-flex size-11 items-center justify-center rounded-full bg-teal text-navy shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <ArrowUpRight className="size-5" />
+            </button>
           ) : null}
         </div>
         {hasMultipleImages ? (
