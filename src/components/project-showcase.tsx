@@ -26,7 +26,7 @@ function InquiryForm({ fields, submitLabel }: { fields: InquiryField[]; submitLa
       name: field.name,
       required: field.required,
       placeholder: field.placeholder,
-      className: "mt-2 w-full rounded-xl border border-navy/15 bg-white px-3.5 py-3 text-sm text-navy outline-none transition placeholder:text-slate/60 focus:border-teal focus:ring-2 focus:ring-teal/20",
+      className: `mt-2 h-12 w-full min-w-0 rounded-xl border border-navy/15 bg-white px-4 text-sm text-navy shadow-sm outline-none transition-all placeholder:text-slate/55 hover:border-navy/30 focus:border-teal focus:ring-4 focus:ring-teal/10 ${field.type === "date" || field.type === "time" ? "cursor-pointer font-medium [color-scheme:light] [&::-webkit-calendar-picker-indicator]:ml-2 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:rounded-md [&::-webkit-calendar-picker-indicator]:p-1 [&::-webkit-calendar-picker-indicator]:transition [&::-webkit-calendar-picker-indicator]:hover:bg-teal/10" : ""}`,
     };
 
     if (field.type === "textarea") {
@@ -40,7 +40,7 @@ function InquiryForm({ fields, submitLabel }: { fields: InquiryField[]; submitLa
         </select>
       );
     }
-    return <input {...common} type={field.type} />;
+    return <input {...common} type={field.type} onClick={(event) => { if (field.type === "date" || field.type === "time") event.currentTarget.showPicker?.(); }} />;
   };
 
   return (
@@ -140,7 +140,7 @@ export function ProjectShowcase() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [activeDialog, setActiveDialog] = useState<"preview" | "inquiry" | null>(null);
-  const [inquiryMode, setInquiryMode] = useState<InquiryMode | null>(null);
+  const [inquiryMode, setInquiryMode] = useState<InquiryMode>("meeting");
   const activeProject = activeIndex === null ? null : projects[activeIndex];
   const activeImages = activeProject ? getProjectImages(activeProject) : [];
   const inquiry = activeProject?.inquiry;
@@ -154,7 +154,7 @@ export function ProjectShowcase() {
 
   const openInquiry = (projectIndex: number) => {
     setActiveIndex(projectIndex);
-    setInquiryMode(null);
+    setInquiryMode("meeting");
     setActiveDialog("inquiry");
   };
 
@@ -165,7 +165,7 @@ export function ProjectShowcase() {
 
   const switchToInquiry = () => {
     setActiveDialog("inquiry");
-    setInquiryMode(null);
+    setInquiryMode("meeting");
   };
 
   const showPreviousImage = () => setActiveImageIndex((current) => (current - 1 + activeImages.length) % activeImages.length);
@@ -256,13 +256,13 @@ export function ProjectShowcase() {
             </div>
             <div className="overflow-y-auto p-5 sm:p-8">
               <div className="grid gap-3 sm:grid-cols-2">
-                <button type="button" onClick={() => setInquiryMode(inquiryMode === "meeting" ? null : "meeting")} aria-expanded={inquiryMode === "meeting"} className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${inquiryMode === "meeting" ? "border-teal bg-teal/10 shadow-md shadow-teal/10" : "border-navy/10 bg-white hover:border-teal/60"}`}>
+                <button type="button" onClick={() => setInquiryMode("meeting")} aria-expanded={inquiryMode === "meeting"} className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${inquiryMode === "meeting" ? "border-teal bg-teal/10 shadow-md shadow-teal/10" : "border-navy/10 bg-white hover:border-teal/60"}`}>
                   <span className="flex size-11 items-center justify-center rounded-xl bg-navy text-teal transition group-hover:bg-teal group-hover:text-navy"><CalendarDays className="size-5" /></span>
                   <span className="mt-4 flex items-center justify-between gap-2 text-sm font-semibold text-navy">Schedule a Meeting <ArrowUpRight className="size-4 text-teal" /></span>
                   <span className="mt-1 block text-xs leading-5 text-slate">Choose a preferred date and time.</span>
                   {inquiryMode === "meeting" ? <span className="absolute right-3 top-3 size-2 rounded-full bg-teal ring-4 ring-teal/15" /> : null}
                 </button>
-                <button type="button" onClick={() => setInquiryMode(inquiryMode === "contact" ? null : "contact")} aria-expanded={inquiryMode === "contact"} className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${inquiryMode === "contact" ? "border-teal bg-teal/10 shadow-md shadow-teal/10" : "border-navy/10 bg-white hover:border-teal/60"}`}>
+                <button type="button" onClick={() => setInquiryMode("contact")} aria-expanded={inquiryMode === "contact"} className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${inquiryMode === "contact" ? "border-teal bg-teal/10 shadow-md shadow-teal/10" : "border-navy/10 bg-white hover:border-teal/60"}`}>
                   <span className="flex size-11 items-center justify-center rounded-xl bg-navy text-coral transition group-hover:bg-coral group-hover:text-navy"><MessageSquareText className="size-5" /></span>
                   <span className="mt-4 flex items-center justify-between gap-2 text-sm font-semibold text-navy">Contact Us <ArrowUpRight className="size-4 text-coral" /></span>
                   <span className="mt-1 block text-xs leading-5 text-slate">Tell me about your business requirements.</span>
@@ -274,7 +274,7 @@ export function ProjectShowcase() {
                   <div className="flex items-start justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.15em] text-teal">{inquiryMode === "meeting" ? "Meeting request" : "Project inquiry"}</p><h3 className="mt-1 text-lg font-semibold text-navy">{inquiryMode === "meeting" ? inquiry.scheduleMeeting.title : inquiry.contactUs.title}</h3><p className="mt-1 text-xs leading-5 text-slate">{inquiryMode === "meeting" ? inquiry.scheduleMeeting.description : inquiry.contactUs.description}</p></div><span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate">{activeProject.title}</span></div>
                   {inquiryMode === "meeting" ? <InquiryForm fields={inquiry.scheduleMeeting.fields} submitLabel={inquiry.scheduleMeeting.submitLabel} /> : <InquiryForm fields={inquiry.contactUs.fields} submitLabel={inquiry.contactUs.submitLabel} />}
                 </div>
-              ) : <p className="mt-5 text-center text-xs text-slate">Select an option above to continue.</p>}
+              ) : null}
             </div>
           </section>
         </div>
