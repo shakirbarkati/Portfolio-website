@@ -6,20 +6,36 @@ import { projects } from "@/data/portfolio";
 
 const DEFAULT_PROJECT_IMAGE = "/images/projects/project-placeholder.svg";
 
-function getProjectImage(project: (typeof projects)[number]) {
-  return project.image || project.images?.[0] || DEFAULT_PROJECT_IMAGE;
+function getProjectImages(project: (typeof projects)[number]) {
+  const images = project.images?.length ? project.images : project.image ? [project.image] : [];
+  return images.length ? images : [DEFAULT_PROJECT_IMAGE];
 }
 
 export function ProjectShowcase() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
   const activeProject = activeIndex === null ? null : projects[activeIndex];
+  const activeImages = activeProject ? getProjectImages(activeProject) : [];
+
+  const openPreview = (projectIndex: number) => {
+    setActiveIndex(projectIndex);
+    setActiveImageIndex(0);
+  };
+
+  const showPreviousImage = () => {
+    setActiveImageIndex((current) => (current - 1 + activeImages.length) % activeImages.length);
+  };
+
+  const showNextImage = () => {
+    setActiveImageIndex((current) => (current + 1) % activeImages.length);
+  };
 
   useEffect(() => {
     if (activeIndex === null) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActiveIndex(null);
-      if (event.key === "ArrowRight") setActiveIndex((current) => current === null ? null : (current + 1) % projects.length);
-      if (event.key === "ArrowLeft") setActiveIndex((current) => current === null ? null : (current - 1 + projects.length) % projects.length);
+      if (activeImages.length > 1 && event.key === "ArrowRight") showNextImage();
+      if (activeImages.length > 1 && event.key === "ArrowLeft") showPreviousImage();
     };
     document.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
@@ -27,7 +43,7 @@ export function ProjectShowcase() {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
     };
-  }, [activeIndex]);
+  }, [activeIndex, activeImageIndex, activeImages.length]);
 
   return (
     <>
@@ -36,7 +52,7 @@ export function ProjectShowcase() {
           <article key={project.id} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/5">
             <div className="relative aspect-[16/10] overflow-hidden bg-[#E9EEF3]">
               <img
-                src={getProjectImage(project)}
+                src={getProjectImages(project)[0]}
                 alt={`${project.title} project preview`}
                 className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.02]"
                 loading="lazy"
@@ -44,7 +60,7 @@ export function ProjectShowcase() {
               />
               <span className="absolute right-4 top-4 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-semibold text-navy shadow-sm">{project.category}</span>
               <div className="absolute inset-0 flex items-center justify-center gap-3 bg-navy/65 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
-                <button type="button" onClick={() => setActiveIndex(index)} aria-label={`Zoom ${project.title} preview`} className="inline-flex size-11 items-center justify-center rounded-full bg-white text-navy shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal">
+                <button type="button" onClick={() => openPreview(index)} aria-label={`Zoom ${project.title} preview`} className="inline-flex size-11 items-center justify-center rounded-full bg-white text-navy shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal">
                   <ZoomIn className="size-5" />
                 </button>
                 {project.url ? (
@@ -83,11 +99,34 @@ export function ProjectShowcase() {
               <button type="button" onClick={() => setActiveIndex(null)} aria-label="Close project preview" className="flex size-10 items-center justify-center rounded-full bg-off-white text-navy transition-colors hover:bg-teal/15 focus-visible:outline-2 focus-visible:outline-teal"><X className="size-5" /></button>
             </div>
             <div className="overflow-y-auto">
-              <div className="flex min-h-[220px] items-center justify-center bg-[#E9EEF3] p-4 sm:min-h-[360px] sm:p-7">
-                <img src={getProjectImage(activeProject)} alt={`${activeProject.title} full project preview`} className="max-h-[52vh] w-full object-contain" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = DEFAULT_PROJECT_IMAGE; }} />
+              <div className="relative bg-[#E9EEF3] p-4 sm:p-7">
+                <div className="flex min-h-[220px] items-center justify-center sm:min-h-[360px]">
+                  <img
+                    key={activeImages[activeImageIndex]}
+                    src={activeImages[activeImageIndex]}
+                    alt={`${activeProject.title} screenshot ${activeImageIndex + 1}`}
+                    className="max-h-[52vh] w-full object-contain"
+                    onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = DEFAULT_PROJECT_IMAGE; }}
+                  />
+                </div>
+                {activeImages.length > 1 ? (
+                  <>
+                    <button type="button" onClick={showPreviousImage} aria-label="Previous image" className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-navy shadow-md transition hover:bg-teal focus-visible:outline-2 focus-visible:outline-teal sm:left-5"><ArrowLeft className="size-5" /></button>
+                    <button type="button" onClick={showNextImage} aria-label="Next image" className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-navy shadow-md transition hover:bg-teal focus-visible:outline-2 focus-visible:outline-teal sm:right-5"><ArrowRight className="size-5" /></button>
+                  </>
+                ) : null}
               </div>
+              {activeImages.length > 1 ? (
+                <div className="flex gap-3 overflow-x-auto border-b border-navy/10 px-5 py-3 sm:px-7" aria-label="Project image thumbnails">
+                  {activeImages.map((image, index) => (
+                    <button key={image + index} type="button" onClick={() => setActiveImageIndex(index)} aria-label={`Show image ${index + 1}`} aria-current={activeImageIndex === index ? "true" : undefined} className={`h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 bg-[#E9EEF3] p-1 transition ${activeImageIndex === index ? "border-teal" : "border-transparent opacity-70 hover:opacity-100"}`}>
+                      <img src={image} alt="" className="h-full w-full object-contain" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = DEFAULT_PROJECT_IMAGE; }} />
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <div className="p-5 sm:p-7">
-                <div className="flex flex-wrap items-center justify-between gap-3"><span className="rounded-full bg-teal/10 px-3 py-1.5 text-[10px] font-bold text-teal">{activeProject.category}</span><span className="text-xs text-slate">{activeIndex + 1} / {projects.length}</span></div>
+                <div className="flex flex-wrap items-center justify-between gap-3"><span className="rounded-full bg-teal/10 px-3 py-1.5 text-[10px] font-bold text-teal">{activeProject.category}</span>{activeImages.length > 1 ? <span className="text-xs text-slate">{activeImageIndex + 1} / {activeImages.length} images</span> : null}</div>
                 <p className="mt-4 text-sm leading-7 text-slate">{activeProject.description}</p>
                 {activeProject.technologies?.length ? <div className="mt-5 flex flex-wrap gap-2">{activeProject.technologies.map((technology) => <span key={technology} className="rounded-full bg-off-white px-3 py-1.5 text-[10px] font-medium text-slate">{technology}</span>)}</div> : null}
                 <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-navy/10 pt-5">
@@ -95,10 +134,6 @@ export function ProjectShowcase() {
                   {activeProject.sourceUrl ? <a href={activeProject.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-slate hover:text-teal">Source code <ArrowUpRight className="size-4" /></a> : null}
                 </div>
               </div>
-            </div>
-            <div className="flex items-center justify-between border-t border-navy/10 bg-white px-4 py-3 sm:px-7">
-              <button type="button" onClick={() => setActiveIndex((activeIndex - 1 + projects.length) % projects.length)} className="inline-flex items-center gap-2 rounded-full border border-navy/10 px-4 py-2.5 text-xs font-semibold text-navy hover:border-teal hover:bg-teal/5"><ArrowLeft className="size-4" /> Previous</button>
-              <button type="button" onClick={() => setActiveIndex((activeIndex + 1) % projects.length)} className="inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2.5 text-xs font-semibold text-white hover:bg-navy/90">Next <ArrowRight className="size-4" /></button>
             </div>
           </section>
         </div>
