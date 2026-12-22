@@ -16,11 +16,8 @@ type InquiryMode = "meeting" | "contact";
 
 function DateTimeField({ field }: { field: InquiryField }) {
   const isDate = field.type === "date";
-  const formatHint = isDate ? "DD/MM/YYYY" : "HH:MM (24-hour)";
-  const placeholder = isDate ? "DD/MM/YYYY" : "HH:MM";
   const pickerRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState("");
-  const [focused, setFocused] = useState(false);
 
   const openPicker = () => {
     const picker = pickerRef.current;
@@ -32,94 +29,55 @@ function DateTimeField({ field }: { field: InquiryField }) {
     }
   };
 
-  const handlePickerChange = (nextValue: string) => {
-    if (!nextValue) {
-      setValue("");
-      return;
-    }
+  const displayValue = (() => {
+    if (!value) return "";
     if (isDate) {
-      const [year, month, day] = nextValue.split("-");
-      setValue(`${day}/${month}/${year}`);
-    } else {
-      setValue(nextValue);
+      const [year, month, day] = value.split("-");
+      return `${day}/${month}/${year}`;
     }
-  };
-
-  const handleTextChange = (nextValue: string) => {
-    setValue(nextValue);
-    if (isDate) {
-      const match = nextValue.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-      if (match) {
-        const [, day, month, year] = match;
-        const candidate = new Date(Number(year), Number(month) - 1, Number(day));
-        if (candidate.getFullYear() === Number(year) && candidate.getMonth() === Number(month) - 1 && candidate.getDate() === Number(day)) {
-          if (pickerRef.current) pickerRef.current.value = `${year}-${month}-${day}`;
-        }
-      } else if (pickerRef.current) {
-        pickerRef.current.value = "";
-      }
-    } else {
-      const match = nextValue.match(/^([01]\d|2[0-3]):([0-5]\d)$/);
-      if (pickerRef.current) pickerRef.current.value = match ? nextValue : "";
-    }
-  };
-
-  const active = focused || value.length > 0;
+    const [hours, minutes] = value.split(":").map(Number);
+    const date = new Date(2000, 0, 1, hours, minutes);
+    return new Intl.DateTimeFormat("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    }).format(date);
+  })();
 
   return (
     <div className="relative mt-2">
-      <input
+      <button
         id={field.name}
-        name={field.name}
-        type="text"
-        inputMode={isDate ? "numeric" : "decimal"}
-        autoComplete="off"
-        required={field.required}
-        value={value}
-        placeholder={active ? placeholder : ""}
-        maxLength={isDate ? 10 : 5}
-        pattern={isDate ? "(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" : "([01][0-9]|2[0-3]):[0-5][0-9]"}
-        title={isDate ? "Use DD/MM/YYYY format" : "Use 24-hour HH:MM format"}
-        onChange={(event) => handleTextChange(event.target.value)}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
+        type="button"
         onClick={openPicker}
-        aria-describedby={`${field.name}-format-hint`}
-        className="h-12 w-full rounded-xl border border-navy/15 bg-white px-4 pr-12 text-sm font-medium text-navy shadow-sm outline-none transition-all placeholder:text-slate/55 hover:border-navy/30 focus:border-teal focus:ring-4 focus:ring-teal/10"
-      />
+        aria-label={isDate ? "Choose date" : "Choose time"}
+        aria-haspopup="dialog"
+        className="flex h-12 w-full items-center justify-between rounded-xl border border-navy/15 bg-white px-4 text-left text-sm font-medium text-navy shadow-sm outline-none transition-all hover:border-navy/30 focus-visible:border-teal focus-visible:ring-4 focus-visible:ring-teal/10"
+      >
+        <span className={value ? "text-navy" : "text-slate/60"}>
+          {displayValue || (isDate ? "Select date" : "Select time")}
+        </span>
+        {isDate ? <CalendarDays className="size-4 shrink-0 text-slate" /> : <span className="shrink-0 rounded-md bg-off-white px-2 py-1 text-[10px] font-semibold tracking-wide text-slate">AM / PM</span>}
+      </button>
       <label
         htmlFor={field.name}
-        className={`pointer-events-none absolute left-3 z-10 bg-white px-1 text-xs font-semibold text-navy transition-all ${active ? "-top-2.5" : "top-3.5"}`}
+        className={`pointer-events-none absolute left-3 z-10 bg-white px-1 text-xs font-semibold text-navy ${value ? "-top-2.5" : "top-3.5"}`}
       >
         {field.label}
         {field.required ? <span className="ml-1 text-coral">*</span> : null}
-        {active ? <span className="ml-2 font-medium text-teal">{formatHint} · type or select</span> : null}
       </label>
-      <button
-        type="button"
-        onClick={openPicker}
-        aria-label={isDate ? "Open date picker" : "Open time picker"}
-        className="absolute right-2 top-1/2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate transition hover:bg-teal/10 hover:text-navy focus-visible:outline-2 focus-visible:outline-teal"
-      >
-        {isDate ? <CalendarDays className="size-4" /> : <span className="text-xs font-semibold">24h</span>}
-      </button>
       <input
         ref={pickerRef}
+        id={`${field.name}-picker`}
+        name={field.name}
         type={field.type}
+        required={field.required}
         tabIndex={-1}
         aria-hidden="true"
-        value={isDate
-          ? (() => {
-              const match = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-              return match ? `${match[3]}-${match[2]}-${match[1]}` : "";
-            })()
-          : /^([01]\d|2[0-3]):([0-5]\d)$/.test(value) ? value : ""}
-        onChange={(event) => handlePickerChange(event.target.value)}
-        className="pointer-events-none absolute size-px opacity-0"
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        className="pointer-events-none absolute left-1/2 top-1/2 size-px opacity-0"
       />
-      <span id={`${field.name}-format-hint`} className="sr-only">
-        Enter {isDate ? "a date as day, month, year" : "a time in 24-hour hours and minutes"} or use the picker.
-      </span>
     </div>
   );
 }
