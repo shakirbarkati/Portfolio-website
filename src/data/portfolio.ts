@@ -9,6 +9,32 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+export type InquiryField = {
+  name: string;
+  label: string;
+  type: "text" | "email" | "tel" | "date" | "time" | "textarea" | "select";
+  placeholder?: string;
+  required?: boolean;
+  options?: string[];
+};
+
+export type ProjectInquiry = {
+  title: string;
+  description: string;
+  scheduleMeeting: {
+    title: string;
+    description: string;
+    fields: InquiryField[];
+    submitLabel: string;
+  };
+  contactUs: {
+    title: string;
+    description: string;
+    fields: InquiryField[];
+    submitLabel: string;
+  };
+};
+
 export type PortfolioProject = {
   id: string;
   title: string;
@@ -27,6 +53,8 @@ export type PortfolioProject = {
   /** Optional additional screenshots; the first is used as the card preview. */
   images?: string[];
   previewNote?: string;
+  /** Add this object to enable the reusable inquiry dialog for this project. */
+  inquiry?: ProjectInquiry;
 };
 
 export const services = [
@@ -120,6 +148,37 @@ export const projects: PortfolioProject[] = [
     ],
     technologies: ["Next.js", "TypeScript", "MongoDB", "MUI"],
     icon: Workflow,
+    inquiry: {
+      title: "Let's discuss your project",
+      description:
+        "Interested in a business system like RxPilot? Choose how you would like to get started.",
+      scheduleMeeting: {
+        title: "Schedule a Meeting",
+        description:
+          "Share a suitable date and time, and your preferred contact detail.",
+        submitLabel: "Request a meeting",
+        fields: [
+          { name: "name", label: "Your name", type: "text", placeholder: "Enter your name", required: true },
+          { name: "contact", label: "Email or phone number", type: "text", placeholder: "you@example.com or +1 234 567 890", required: true },
+          { name: "date", label: "Preferred date", type: "date", required: true },
+          { name: "time", label: "Preferred time", type: "time", required: true },
+        ],
+      },
+      contactUs: {
+        title: "Contact Us",
+        description:
+          "Tell me a little about yourself, your business and what you need.",
+        submitLabel: "Send inquiry",
+        fields: [
+          { name: "name", label: "Your name", type: "text", placeholder: "Enter your name", required: true },
+          { name: "contact", label: "Email or phone number", type: "text", placeholder: "Email address or phone number", required: true },
+          { name: "business", label: "Business name", type: "text", placeholder: "Your business name" },
+          { name: "businessType", label: "Business type", type: "select", required: true, options: ["Pharmacy", "Retail business", "Wholesale / Distribution", "Startup", "Other"] },
+          { name: "service", label: "What do you need?", type: "select", required: true, options: ["Custom CRM system", "Business dashboard", "Web application", "Business management system", "Other"] },
+          { name: "details", label: "Brief project details", type: "textarea", placeholder: "What would you like to improve or build?", required: true },
+        ],
+      },
+    },
   },
   {
     id: "flashai",
