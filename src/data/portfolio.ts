@@ -113,7 +113,11 @@ export const projects: PortfolioProject[] = [
       "A pharmacy CRM and distribution management application covering product and stock records, customers, vendors, purchasing, sales, invoices and custom access permissions.",
     url: "https://rxpilot-ochre.vercel.app/",
     sourceUrl: "https://github.com/edeveloper313/pharmacy-nextjs",
-    image: "/images/rxpilot.png",
+    images: [
+      "/images/rxpilot.png",
+      "/images/rxpilot-vendorpage.png",
+      "/images/rxpilot-masterdatapage.png",
+    ],
     technologies: ["Next.js", "TypeScript", "MongoDB", "MUI"],
     icon: Workflow,
   },
