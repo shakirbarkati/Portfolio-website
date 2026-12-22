@@ -139,6 +139,7 @@ function ProjectCard({ project, onZoom, onInquiry }: { project: Project; onZoom:
 export function ProjectShowcase() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [activeDialog, setActiveDialog] = useState<"preview" | "inquiry" | null>(null);
   const [inquiryMode, setInquiryMode] = useState<InquiryMode | null>(null);
   const activeProject = activeIndex === null ? null : projects[activeIndex];
   const activeImages = activeProject ? getProjectImages(activeProject) : [];
@@ -148,16 +149,22 @@ export function ProjectShowcase() {
     setActiveIndex(projectIndex);
     setActiveImageIndex(0);
     setInquiryMode(null);
+    setActiveDialog("preview");
   };
 
   const openInquiry = (projectIndex: number) => {
     setActiveIndex(projectIndex);
-    setActiveImageIndex(0);
     setInquiryMode(null);
+    setActiveDialog("inquiry");
   };
 
   const closeDialog = () => {
-    setActiveIndex(null);
+    setActiveDialog(null);
+    setInquiryMode(null);
+  };
+
+  const switchToInquiry = () => {
+    setActiveDialog("inquiry");
     setInquiryMode(null);
   };
 
@@ -165,11 +172,11 @@ export function ProjectShowcase() {
   const showNextImage = () => setActiveImageIndex((current) => (current + 1) % activeImages.length);
 
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (activeDialog === null) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeDialog();
-      if (activeImages.length > 1 && event.key === "ArrowRight") showNextImage();
-      if (activeImages.length > 1 && event.key === "ArrowLeft") showPreviousImage();
+      if (activeDialog === "preview" && activeImages.length > 1 && event.key === "ArrowRight") showNextImage();
+      if (activeDialog === "preview" && activeImages.length > 1 && event.key === "ArrowLeft") showPreviousImage();
     };
     document.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
@@ -177,7 +184,7 @@ export function ProjectShowcase() {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
     };
-  }, [activeIndex, activeImageIndex, activeImages.length]);
+  }, [activeDialog, activeIndex, activeImageIndex, activeImages.length]);
 
   return (
     <>
@@ -187,16 +194,12 @@ export function ProjectShowcase() {
         ))}
       </div>
 
-      {activeProject && activeIndex !== null ? (
-        <div
-          role="presentation"
-          onMouseDown={(event) => { if (event.target === event.currentTarget) closeDialog(); }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-navy/75 p-3 backdrop-blur-sm sm:p-6"
-        >
-          <section role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/20 bg-white shadow-2xl">
+      {activeDialog === "preview" && activeProject && activeIndex !== null ? (
+        <div role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeDialog(); }} className="fixed inset-0 z-[100] flex items-center justify-center bg-navy/75 p-3 backdrop-blur-sm sm:p-6">
+          <section role="dialog" aria-modal="true" aria-labelledby="project-preview-title" className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/20 bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-navy/10 px-5 py-4 sm:px-7">
-              <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal">{inquiry ? "Project inquiry" : "Project preview"}</p><h2 id="project-dialog-title" className="mt-1 text-lg font-semibold text-navy">{inquiry?.title ?? activeProject.title}</h2></div>
-              <button type="button" onClick={closeDialog} aria-label="Close project dialog" className="flex size-10 items-center justify-center rounded-full bg-off-white text-navy transition-colors hover:bg-teal/15 focus-visible:outline-2 focus-visible:outline-teal"><X className="size-5" /></button>
+              <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal">Project preview</p><h2 id="project-preview-title" className="mt-1 text-lg font-semibold text-navy">{activeProject.title}</h2></div>
+              <button type="button" onClick={closeDialog} aria-label="Close project preview" className="flex size-10 items-center justify-center rounded-full bg-off-white text-navy transition-colors hover:bg-teal/15 focus-visible:outline-2 focus-visible:outline-teal"><X className="size-5" /></button>
             </div>
             <div className="overflow-y-auto">
               <div className="relative bg-[#E9EEF3] p-4 sm:p-7">
@@ -227,38 +230,51 @@ export function ProjectShowcase() {
                   {activeProject.url ? <a href={activeProject.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-navy hover:text-teal">View live project <ArrowUpRight className="size-4" /></a> : null}
                   {activeProject.sourceUrl ? <a href={activeProject.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-slate hover:text-teal">Source code <ArrowUpRight className="size-4" /></a> : null}
                 </div>
-
                 {inquiry ? (
-                  <div className="mt-8 border-t border-navy/10 pt-7">
-                    <h3 className="text-xl font-semibold tracking-tight text-navy">{inquiry.title}</h3>
-                    <p className="mt-2 max-w-2xl text-sm leading-6 text-slate">{inquiry.description}</p>
-                    <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                      <button type="button" onClick={() => setInquiryMode(inquiryMode === "meeting" ? null : "meeting")} aria-expanded={inquiryMode === "meeting"} className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${inquiryMode === "meeting" ? "border-teal bg-teal/10" : "border-navy/10 bg-white hover:border-teal/60 hover:bg-off-white"}`}>
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-navy text-white"><CalendarDays className="size-5" /></span>
-                        <span><span className="block text-sm font-semibold text-navy">Schedule a Meeting</span><span className="mt-1 block text-xs leading-5 text-slate">Choose a preferred date and time.</span></span>
-                      </button>
-                      <button type="button" onClick={() => setInquiryMode(inquiryMode === "contact" ? null : "contact")} aria-expanded={inquiryMode === "contact"} className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${inquiryMode === "contact" ? "border-teal bg-teal/10" : "border-navy/10 bg-white hover:border-teal/60 hover:bg-off-white"}`}>
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-navy text-white"><MessageSquareText className="size-5" /></span>
-                        <span><span className="block text-sm font-semibold text-navy">Contact Us</span><span className="mt-1 block text-xs leading-5 text-slate">Share a few details about your business.</span></span>
-                      </button>
-                    </div>
-                    {inquiryMode === "meeting" ? (
-                      <div className="mt-5 rounded-2xl border border-navy/10 bg-off-white/70 p-4 sm:p-5">
-                        <h4 className="font-semibold text-navy">{inquiry.scheduleMeeting.title}</h4>
-                        <p className="mt-1 text-xs leading-5 text-slate">{inquiry.scheduleMeeting.description}</p>
-                        <InquiryForm fields={inquiry.scheduleMeeting.fields} submitLabel={inquiry.scheduleMeeting.submitLabel} />
-                      </div>
-                    ) : null}
-                    {inquiryMode === "contact" ? (
-                      <div className="mt-5 rounded-2xl border border-navy/10 bg-off-white/70 p-4 sm:p-5">
-                        <h4 className="font-semibold text-navy">{inquiry.contactUs.title}</h4>
-                        <p className="mt-1 text-xs leading-5 text-slate">{inquiry.contactUs.description}</p>
-                        <InquiryForm fields={inquiry.contactUs.fields} submitLabel={inquiry.contactUs.submitLabel} />
-                      </div>
-                    ) : null}
+                  <div className="mt-7 flex flex-col gap-3 rounded-2xl border border-teal/20 bg-off-white p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                    <div><p className="text-sm font-semibold text-navy">Have a project in mind?</p><p className="mt-1 text-xs leading-5 text-slate">Let’s discuss how a solution like this could support your business.</p></div>
+                    <button type="button" onClick={switchToInquiry} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-navy px-4 py-3 text-xs font-semibold text-white transition hover:bg-teal hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal">Discuss a project <ArrowUpRight className="size-4" /></button>
                   </div>
                 ) : null}
               </div>
+            </div>
+          </section>
+        </div>
+      ) : null}
+
+      {activeDialog === "inquiry" && activeProject && inquiry ? (
+        <div role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeDialog(); }} className="fixed inset-0 z-[110] flex items-center justify-center bg-navy/80 p-3 backdrop-blur-md sm:p-6">
+          <section role="dialog" aria-modal="true" aria-labelledby="project-inquiry-title" className="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[1.75rem] border border-white/20 bg-white shadow-2xl">
+            <div className="relative overflow-hidden bg-navy px-5 py-6 text-white sm:px-8 sm:py-8">
+              <div className="pointer-events-none absolute -right-12 -top-16 size-48 rounded-full border-[24px] border-teal/15" />
+              <div className="pointer-events-none absolute -bottom-24 right-24 size-44 rounded-full bg-coral/15 blur-2xl" />
+              <div className="relative flex items-start justify-between gap-4">
+                <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-teal">Start a conversation · {activeProject.title}</p><h2 id="project-inquiry-title" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{inquiry.title}</h2><p className="mt-2 max-w-lg text-sm leading-6 text-white/70">{inquiry.description}</p></div>
+                <button type="button" onClick={closeDialog} aria-label="Close inquiry dialog" className="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-teal"><X className="size-5" /></button>
+              </div>
+              <div className="relative mt-5 h-1 w-16 rounded-full bg-coral" />
+            </div>
+            <div className="overflow-y-auto p-5 sm:p-8">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <button type="button" onClick={() => setInquiryMode(inquiryMode === "meeting" ? null : "meeting")} aria-expanded={inquiryMode === "meeting"} className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${inquiryMode === "meeting" ? "border-teal bg-teal/10 shadow-md shadow-teal/10" : "border-navy/10 bg-white hover:border-teal/60"}`}>
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-navy text-teal transition group-hover:bg-teal group-hover:text-navy"><CalendarDays className="size-5" /></span>
+                  <span className="mt-4 flex items-center justify-between gap-2 text-sm font-semibold text-navy">Schedule a Meeting <ArrowUpRight className="size-4 text-teal" /></span>
+                  <span className="mt-1 block text-xs leading-5 text-slate">Choose a preferred date and time.</span>
+                  {inquiryMode === "meeting" ? <span className="absolute right-3 top-3 size-2 rounded-full bg-teal ring-4 ring-teal/15" /> : null}
+                </button>
+                <button type="button" onClick={() => setInquiryMode(inquiryMode === "contact" ? null : "contact")} aria-expanded={inquiryMode === "contact"} className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${inquiryMode === "contact" ? "border-teal bg-teal/10 shadow-md shadow-teal/10" : "border-navy/10 bg-white hover:border-teal/60"}`}>
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-navy text-coral transition group-hover:bg-coral group-hover:text-navy"><MessageSquareText className="size-5" /></span>
+                  <span className="mt-4 flex items-center justify-between gap-2 text-sm font-semibold text-navy">Contact Us <ArrowUpRight className="size-4 text-coral" /></span>
+                  <span className="mt-1 block text-xs leading-5 text-slate">Tell me about your business requirements.</span>
+                  {inquiryMode === "contact" ? <span className="absolute right-3 top-3 size-2 rounded-full bg-teal ring-4 ring-teal/15" /> : null}
+                </button>
+              </div>
+              {inquiryMode ? (
+                <div className="mt-5 rounded-2xl border border-navy/10 bg-off-white/70 p-4 sm:p-5">
+                  <div className="flex items-start justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.15em] text-teal">{inquiryMode === "meeting" ? "Meeting request" : "Project inquiry"}</p><h3 className="mt-1 text-lg font-semibold text-navy">{inquiryMode === "meeting" ? inquiry.scheduleMeeting.title : inquiry.contactUs.title}</h3><p className="mt-1 text-xs leading-5 text-slate">{inquiryMode === "meeting" ? inquiry.scheduleMeeting.description : inquiry.contactUs.description}</p></div><span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate">RxPilot</span></div>
+                  {inquiryMode === "meeting" ? <InquiryForm fields={inquiry.scheduleMeeting.fields} submitLabel={inquiry.scheduleMeeting.submitLabel} /> : <InquiryForm fields={inquiry.contactUs.fields} submitLabel={inquiry.contactUs.submitLabel} />}
+                </div>
+              ) : <p className="mt-5 text-center text-xs text-slate">Select an option above to continue.</p>}
             </div>
           </section>
         </div>
