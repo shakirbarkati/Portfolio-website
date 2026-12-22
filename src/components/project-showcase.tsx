@@ -76,7 +76,10 @@ function DateTimeField({ field }: { field: InquiryField }) {
         autoComplete="off"
         required={field.required}
         value={value}
-        placeholder={placeholder}
+        placeholder={active ? placeholder : ""}
+        maxLength={isDate ? 10 : 5}
+        pattern={isDate ? "(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" : "([01][0-9]|2[0-3]):[0-5][0-9]"}
+        title={isDate ? "Use DD/MM/YYYY format" : "Use 24-hour HH:MM format"}
         onChange={(event) => handleTextChange(event.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
