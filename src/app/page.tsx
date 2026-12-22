@@ -17,7 +17,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
-import { faqs, process, projects, serviceHighlights, services, technologies, workingPrinciples } from "@/data/portfolio";
+import { ProjectShowcase } from "@/components/project-showcase";
+import { faqs, process, serviceHighlights, services, technologies, workingPrinciples } from "@/data/portfolio";
 
 function SectionEyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -145,47 +146,7 @@ export default function Home() {
             <div className="max-w-2xl"><SectionEyebrow>Featured work</SectionEyebrow><h2 className="text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">Selected work across business systems and websites.</h2></div>
             <p className="max-w-sm text-sm leading-7 text-slate">A selection of websites and business software projects. Some client dashboards are shown through screenshots because their live systems are private.</p>
           </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {projects.map((project) => {
-              const Icon = project.icon;
-              return (
-                <article key={project.id} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/5">
-                  <div className="relative flex min-h-52 items-center justify-center overflow-hidden bg-navy p-6 text-white">
-                    {project.images?.length ? (
-                      <div className="grid w-full grid-cols-2 gap-2">
-                        {project.images.slice(0, 2).map((imagePath) => (
-                          <div key={imagePath} className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white/10">
-                            <Image src={imagePath} alt={`${project.title} dashboard screenshot`} fill sizes="(max-width: 768px) 90vw, 30vw" className="object-cover" />
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center gap-4 text-center">
-                        <span className="flex size-16 items-center justify-center rounded-2xl bg-teal text-navy"><Icon className="size-8" /></span>
-                        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">{project.category}</span>
-                        {project.previewNote ? <span className="max-w-xs text-xs leading-5 text-white/55">{project.previewNote}</span> : null}
-                      </div>
-                    )}
-                    <span className="absolute right-4 top-4 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-semibold text-white/80">{project.category}</span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
-                    <p className="mt-3 flex-1 text-sm leading-7 text-slate">{project.description}</p>
-                    {project.technologies?.length ? (
-                      <div className="mt-5 flex flex-wrap gap-2">
-                        {project.technologies.map((technology) => <span key={technology} className="rounded-full bg-off-white px-3 py-1.5 text-[10px] font-medium text-slate">{technology}</span>)}
-                      </div>
-                    ) : null}
-                    <div className="mt-6 flex flex-wrap gap-3 border-t border-navy/10 pt-5">
-                      {project.url ? <Link href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors hover:text-teal">Visit project <ArrowUpRight className="size-3.5" /></Link> : null}
-                      {project.sourceUrl ? <Link href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate transition-colors hover:text-teal"><Github className="size-3.5" /> Source code</Link> : null}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-          <p className="mt-6 text-xs leading-6 text-slate">Dashboard screenshots can be added in <code>public/images/projects/</code>, then their paths can be entered in <code>src/data/portfolio.ts</code>. Do not add confidential client information to public screenshots.</p>
+          <ProjectShowcase />
         </div>
       </section>
 
