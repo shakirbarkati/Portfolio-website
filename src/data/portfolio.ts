@@ -22,7 +22,9 @@ export type PortfolioProject = {
   sourceUrl?: string;
   technologies?: string[];
   icon: LucideIcon;
-  /** Add public paths such as /images/projects/dashboard-name.webp when screenshots are ready. */
+  /** Single image URL or public path for the project preview. */
+  image?: string;
+  /** Optional additional screenshots; the first is used as the card preview. */
   images?: string[];
   previewNote?: string;
 };
@@ -110,7 +112,8 @@ export const projects: PortfolioProject[] = [
     description:
       "A pharmacy CRM and distribution management application covering product and stock records, customers, vendors, purchasing, sales, invoices and custom access permissions.",
     url: "https://rxpilot-ochre.vercel.app/",
-    sourceUrl: "/images/rxpilot.png",
+    sourceUrl: "https://github.com/edeveloper313/pharmacy-nextjs",
+    image: "/images/rxpilot.png",
     technologies: ["Next.js", "TypeScript", "MongoDB", "MUI"],
     icon: Workflow,
   },
