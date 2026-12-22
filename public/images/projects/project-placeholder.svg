@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" rx="28" fill="#E9EEF3"/>
+  <rect x="390" y="150" width="420" height="340" rx="24" fill="#14213D"/>
+  <rect x="430" y="195" width="340" height="22" rx="11" fill="#20C7B7"/>
+  <rect x="430" y="245" width="150" height="95" rx="12" fill="#F5F7FA"/>
+  <rect x="600" y="245" width="170" height="95" rx="12" fill="#F5F7FA"/>
+  <rect x="430" y="365" width="340" height="82" rx="12" fill="#FFFFFF" fill-opacity=".12"/>
+  <path d="M455 420L505 390L550 405L600 370L645 390L700 350L745 365" stroke="#20C7B7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="560" text-anchor="middle" fill="#14213D" font-family="Arial,sans-serif" font-size="34" font-weight="700">PROJECT PREVIEW</text>
+  <text x="600" y="602" text-anchor="middle" fill="#64748B" font-family="Arial,sans-serif" font-size="22">Add your project screenshot here</text>
+</svg>
