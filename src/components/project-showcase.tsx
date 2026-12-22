@@ -39,7 +39,7 @@ function DateTimeField({ field }: { field: InquiryField }) {
     }
     if (isDate) {
       const [year, month, day] = nextValue.split("-");
-      setValue(\`\${day}/\${month}/\${year}\`);
+      setValue(`${day}/${month}/${year}`);
     } else {
       setValue(nextValue);
     }
@@ -53,7 +53,7 @@ function DateTimeField({ field }: { field: InquiryField }) {
         const [, day, month, year] = match;
         const candidate = new Date(Number(year), Number(month) - 1, Number(day));
         if (candidate.getFullYear() === Number(year) && candidate.getMonth() === Number(month) - 1 && candidate.getDate() === Number(day)) {
-          if (pickerRef.current) pickerRef.current.value = \`\${year}-\${month}-\${day}\`;
+          if (pickerRef.current) pickerRef.current.value = `${year}-${month}-${day}`;
         }
       } else if (pickerRef.current) {
         pickerRef.current.value = "";
@@ -84,12 +84,12 @@ function DateTimeField({ field }: { field: InquiryField }) {
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         onClick={openPicker}
-        aria-describedby={\`\${field.name}-format-hint\`}
+        aria-describedby={`${field.name}-format-hint`}
         className="h-12 w-full rounded-xl border border-navy/15 bg-white px-4 pr-12 text-sm font-medium text-navy shadow-sm outline-none transition-all placeholder:text-slate/55 hover:border-navy/30 focus:border-teal focus:ring-4 focus:ring-teal/10"
       />
       <label
         htmlFor={field.name}
-        className={\`pointer-events-none absolute left-3 z-10 bg-white px-1 text-xs font-semibold text-navy transition-all \${active ? "-top-2.5" : "top-3.5"}\`}
+        className={`pointer-events-none absolute left-3 z-10 bg-white px-1 text-xs font-semibold text-navy transition-all ${active ? "-top-2.5" : "top-3.5"}`}
       >
         {field.label}
         {field.required ? <span className="ml-1 text-coral">*</span> : null}
@@ -111,13 +111,13 @@ function DateTimeField({ field }: { field: InquiryField }) {
         value={isDate
           ? (() => {
               const match = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-              return match ? \`\${match[3]}-\${match[2]}-\${match[1]}\` : "";
+              return match ? `${match[3]}-${match[2]}-${match[1]}` : "";
             })()
           : /^([01]\d|2[0-3]):([0-5]\d)$/.test(value) ? value : ""}
         onChange={(event) => handlePickerChange(event.target.value)}
         className="pointer-events-none absolute size-px opacity-0"
       />
-      <span id={\`\${field.name}-format-hint\`} className="sr-only">
+      <span id={`${field.name}-format-hint`} className="sr-only">
         Enter {isDate ? "a date as day, month, year" : "a time in 24-hour hours and minutes"} or use the picker.
       </span>
     </div>
