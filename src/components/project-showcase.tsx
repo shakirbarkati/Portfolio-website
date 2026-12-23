@@ -83,9 +83,12 @@ function DateTimeField({ field }: { field: InquiryField }) {
 }
 
 function InquiryForm({ fields, submitLabel }: { fields: InquiryField[]; submitLabel: string }) {
+  const [resetKey, setResetKey] = useState(0);
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     event.currentTarget.reset();
+    setResetKey((current) => current + 1);
   };
 
   const renderField = (field: InquiryField) => {
@@ -117,7 +120,7 @@ function InquiryForm({ fields, submitLabel }: { fields: InquiryField[]; submitLa
     <form onSubmit={handleSubmit} className="mt-5 space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         {fields.map((field) => (
-          <div key={field.name} className={field.type === "textarea" ? "sm:col-span-2" : ""}>
+          <div key={`${field.name}-${resetKey}`} className={field.type === "textarea" ? "sm:col-span-2" : ""}>
             {field.type === "date" || field.type === "time" ? renderField(field) : <><label htmlFor={field.name} className="text-xs font-semibold text-navy">{field.label}{field.required ? <span className="ml-1 text-coral">*</span> : null}</label>{renderField(field)}</>}
           </div>
         ))}
