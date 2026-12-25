@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { ImageCarousel } from "@/src/components/image-carousel";
 import {
   FaFacebookF,
   FaGithub,
@@ -199,16 +200,11 @@ export function ProjectShowcase() {
                 <p className="eyebrow">PROJECT CASE STUDY · DRAFT CONTENT</p>
                 <h2 id="project-dialog-title">{active.name}</h2>
                 <p className="project-dialog-summary">{active.description}</p>
-                <div className="project-dialog-image">
-                  {active.images.map((image, index) => (
-                    <img
-                      key={image}
-                      src={image}
-                      alt={`Screenshot ${index + 1} of ${active.name}`}
-                    />
-                  ))}
-                  <span>Project screenshots · {active.images.length} image(s)</span>
-                </div>
+                <ImageCarousel
+                  images={active.images}
+                  alt={"Screenshot of " + active.name}
+                  className="project-dialog-image"
+                />
                 <div className="project-dialog-section">
                   <p className="project-dialog-label">PROJECT OVERVIEW</p>
                   <p>{active.overview}</p>
