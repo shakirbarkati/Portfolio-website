@@ -84,12 +84,12 @@ export default function Home() {
               work clearer, easier, and more efficient.
             </p>
             <ul className="service-list">
-              <li>Custom CRM Systems</li>
-              <li>Business Dashboards</li>
-              <li>Custom Web Applications</li>
-              <li>Business Management Systems</li>
-              <li>E-commerce Websites</li>
-              <li>WordPress Development, Plugins & Themes</li>
+              <li><span className="service-number">01</span><span className="service-name">Custom CRM Systems</span></li>
+              <li><span className="service-number">02</span><span className="service-name">Business Dashboards</span></li>
+              <li><span className="service-number">03</span><span className="service-name">Custom Web Applications</span></li>
+              <li><span className="service-number">04</span><span className="service-name">Business Management Systems</span></li>
+              <li><span className="service-number">05</span><span className="service-name">E-commerce Websites</span></li>
+              <li><span className="service-number">06</span><span className="service-name">WordPress Development, Plugins & Themes</span></li>
             </ul>
           </section>
         </div>
