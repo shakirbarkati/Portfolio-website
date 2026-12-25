@@ -131,6 +131,37 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .18em;
   text-transform: uppercase;
 }
+.about-services-link { margin-top: 26px; }
+.content-section-services {
+  min-height: 82svh;
+  justify-content: center;
+  background: #F5F7FA;
+}
+.content-section-services h2 {
+  max-width: 560px;
+  margin: 0;
+  color: #14213D;
+  font-size: clamp(30px, 4vw, 50px);
+  font-weight: 650;
+  letter-spacing: -.055em;
+  line-height: 1.12;
+}
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  max-width: 560px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.service-list li {
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(20,33,61,.13);
+  color: #14213D;
+  font-size: 13px;
+  line-height: 1.5;
+}
 .visual-panel {
   position: sticky;
   top: 0;
@@ -171,6 +202,10 @@ a { color: inherit; text-decoration: none; }
   .content-section-about { min-height: 75svh; }
   .content-section-about h2 { font-size: clamp(30px, 8vw, 42px); }
   .about-copy { font-size: 13px; }
+  .content-section-services { min-height: 75svh; }
+  .content-section-services h2 { font-size: clamp(30px, 8vw, 42px); }
+  .service-list { grid-template-columns: 1fr; gap: 0; margin-top: 20px; }
+  .service-list li { padding: 11px 0; }
   .hero-about-link { margin-top: 28px; }
   .social-rail { right: 14px; gap: 5px; padding: 7px; }
   .social-rail a { width: 31px; height: 31px; }
