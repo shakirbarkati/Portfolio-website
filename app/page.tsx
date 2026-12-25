@@ -71,6 +71,26 @@ export default function Home() {
               the right digital solution around its goals, workflows, and people.
             </p>
             <p className="about-signature">Think. Design. Develop.</p>
+            <a className="hero-about-link about-services-link" href="#what-i-do">
+              Explore What I Do <span aria-hidden="true">↘</span>
+            </a>
+          </section>
+
+          <section id="what-i-do" className="content-section content-section-services">
+            <p className="eyebrow">WHAT I DO</p>
+            <h2>Digital solutions built around your business needs.</h2>
+            <p className="about-copy">
+              Practical tools and websites designed to make everyday business
+              work clearer, easier, and more efficient.
+            </p>
+            <ul className="service-list">
+              <li>Custom CRM Systems</li>
+              <li>Business Dashboards</li>
+              <li>Custom Web Applications</li>
+              <li>Business Management Systems</li>
+              <li>E-commerce Websites</li>
+              <li>WordPress Development, Plugins & Themes</li>
+            </ul>
           </section>
         </div>
       </section>
