@@ -10,26 +10,137 @@ import {
   FaLinkedinIn,
 } from "react-icons/fa6";
 
-const projects = [
+type Project = {
+  name: string;
+  description: string;
+  category: string[];
+  href: string;
+  images: string[];
+  overview: string;
+  challenge: string;
+  solution: string;
+  features: string[];
+  role: string;
+  stack: string[];
+  constraints?: string[];
+  architecture?: string[];
+  implementation?: { title: string; details: string[] }[];
+  results?: string[];
+  testimonial?: { quote: string; name: string };
+};
+
+const projects: Project[] = [
   {
     name: "RxPilot CRM",
-    description: "Pharmacy CRM system",
-    category: ["CRM", "Pharmacy Management", "Business Software"],
+    description: "Pharmacy CRM & Management System",
+    category: ["CRM", "Pharmacy Management", "Inventory", "Procurement"],
     href: "https://rxpilot-ochre.vercel.app/",
     images: ["/projects/rxpilot1.png", "/projects/rxpilot2.png"],
     overview:
-      "A pharmacy-focused CRM concept for bringing everyday customer, product, inventory and order workflows into one organized workspace.",
+      "RxPilot is a centralized pharmacy CRM built to digitize and coordinate product management, inventory control, vendor management, procurement, sales processing, and taxation. The goal was to bring interconnected pharmacy operations into one maintainable platform.",
     challenge:
-      "Pharmacy operations can involve several connected workflows. Keeping customer, product and stock information organized is an important day-to-day challenge.",
+      "Traditional pharmacy workflows can become fragmented across product records, vendor pricing, purchasing, stock receiving, and sales. The system needed to support multiple vendors for the same product, prevent duplicate associations, maintain accurate pricing within Trade Price (TP) and Maximum Retail Price (MRP) limits, and make product-level tax visible during sales processing.",
     solution:
-      "A centralized management interface designed to make key pharmacy workflows easier to access and manage.",
+      "Developed a modular pharmacy management platform that connects product, vendor, inventory, purchase, sales, and tax workflows. Master product information is kept distinct from vendor-specific purchase pricing, while validations help maintain consistency as records move through the system.",
     features: [
-      "Centralized dashboard",
-      "Customer and product management",
-      "Inventory and order workflow",
+      "Centralized product and pharmacy operations management",
+      "Multiple vendor associations for a single product",
+      "Vendor-specific purchase price management",
+      "Duplicate vendor-product assignment validation",
+      "Purchase order and purchase invoice workflows",
+      "Sales order processing with product-level tax visibility",
+      "Purchase price validation against TP and MRP",
+      "Inventory updates connected to purchasing and sales",
     ],
-    role: "Developer",
-    stack: ["Technology stack to be confirmed"],
+    role: "Full-Stack Developer",
+    stack: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Material UI",
+      "MongoDB",
+      "Mongoose",
+      "REST API Integration",
+      "Node.js",
+      "Git & GitHub",
+    ],
+    constraints: [
+      "Maintain data consistency across interconnected modules.",
+      "Prevent duplicate vendor-product associations.",
+      "Keep stock and financial calculations accurate.",
+      "Preserve existing pharmacy workflows while introducing automation.",
+      "Keep the architecture modular, scalable, and maintainable.",
+    ],
+    architecture: [
+      "Product Management",
+      "Vendor Management",
+      "Inventory Management",
+      "Purchase Order Management",
+      "Purchase Invoice Management",
+      "Sales Order Management",
+      "Tax Management",
+    ],
+    implementation: [
+      {
+        title: "Multi-vendor product association",
+        details: [
+          "Enabled one product to be associated with multiple vendors.",
+          "Stored separate purchase prices for each vendor.",
+          "Added validation to prevent duplicate vendor-product assignments.",
+        ],
+      },
+      {
+        title: "Product and pricing validation",
+        details: [
+          "Validated purchase prices against Trade Price (TP) and Maximum Retail Price (MRP).",
+          "Improved product selection and unit management.",
+          "Maintained consistency between master products and vendor-specific records.",
+        ],
+      },
+      {
+        title: "Purchase workflow management",
+        details: [
+          "Developed structured purchase order management.",
+          "Connected purchase orders with purchase invoices.",
+          "Improved visibility into completed and pending procurement activities.",
+        ],
+      },
+      {
+        title: "Sales order and tax handling",
+        details: [
+          "Implemented product selection and sales order processing.",
+          "Integrated product-level sales tax information.",
+          "Displayed tax details in the order summary for clearer customer-facing pricing.",
+        ],
+      },
+      {
+        title: "Inventory and data consistency",
+        details: [
+          "Connected purchasing and sales operations with inventory records.",
+          "Improved stock tracking and transaction consistency.",
+          "Added workflow validations to reduce incorrect records.",
+        ],
+      },
+    ],
+    results: [
+      "Centralized pharmacy operations within one system.",
+      "Improved visibility into product and vendor information.",
+      "More organized procurement and purchasing workflows.",
+      "Better control over vendor-specific purchase pricing.",
+      "Improved data accuracy through pricing and workflow validations.",
+      "Greater transparency in customer-facing sales tax calculations.",
+      "Reduced dependency on disconnected manual processes.",
+      "More consistent coordination across purchasing, inventory, and sales.",
+    ],
+    testimonial: {
+      quote:
+        "This turned out really well. As a businessman, I didn't have much idea about tech, yet you did a great job, guided me thoroughly, and didn't just try to take money for finishing a task—you understood the business problems first and then delivered the right solution. Thanks, brother.",
+      name: "Umair Raza",
+    },
   },
   {
     name: "FlashAI",
@@ -221,6 +332,52 @@ export function ProjectShowcase() {
                   <p className="project-dialog-label">THE APPROACH</p>
                   <p>{active.solution}</p>
                 </div>
+                {active.constraints && (
+                  <div className="project-dialog-section">
+                    <p className="project-dialog-label">KEY CONSTRAINTS</p>
+                    <ul className="project-feature-list">
+                      {active.constraints.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                )}
+                {active.architecture && (
+                  <div className="project-dialog-section">
+                    <p className="project-dialog-label">SYSTEM ARCHITECTURE</p>
+                    <div className="project-tags">
+                      {active.architecture.map((item) => <span key={item}>{item}</span>)}
+                    </div>
+                  </div>
+                )}
+                {active.implementation && (
+                  <div className="project-dialog-section">
+                    <p className="project-dialog-label">IMPLEMENTATION & CHALLENGES</p>
+                    {active.implementation.map((item) => (
+                      <div className="project-dialog-role" key={item.title}>
+                        <p><strong>{item.title}</strong></p>
+                        <ul className="project-feature-list">
+                          {item.details.map((detail) => <li key={detail}>{detail}</li>)}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {active.results && (
+                  <div className="project-dialog-section">
+                    <p className="project-dialog-label">RESULTS & BUSINESS IMPACT</p>
+                    <ul className="project-feature-list">
+                      {active.results.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                )}
+                {active.testimonial && (
+                  <div className="project-dialog-section">
+                    <p className="project-dialog-label">CLIENT TESTIMONIAL</p>
+                    <blockquote className="project-dialog-testimonial">
+                      “{active.testimonial.quote}”
+                      <footer>— {active.testimonial.name}</footer>
+                    </blockquote>
+                  </div>
+                )}
                 <div className="project-dialog-section">
                   <p className="project-dialog-label">KEY FEATURES</p>
                   <ul className="project-feature-list">
