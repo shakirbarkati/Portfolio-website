@@ -33,16 +33,14 @@ export default function Home() {
         <SiteHeader />
         <div className="content-scroll">
           <section id="home" className="content-section">
-            <p className="eyebrow">THINK. DESIGN. DEVELOP.</p>
             <h1>Muhammad Shakir Barkati</h1>
-            <p className="intro-role">
-              Independent Web Developer &amp; Business Solutions Partner
-            </p>
-            <div
-              className="section-placeholder"
-              aria-label="Content area reserved for future sections"
-            >
-              <span>Content sections will be added here.</span>
+            <p className="hero-tagline">Think. Design. Develop.</p>
+            <div className="hero-divider" aria-hidden="true" />
+            <div className="technology-list" aria-label="Technologies I work with">
+              <p className="eyebrow">TECHNOLOGIES I WORK WITH</p>
+              <p className="technology-names">
+                HTML · CSS · JavaScript · TypeScript · React · Next.js · Tailwind CSS · PHP · WordPress · MongoDB
+              </p>
             </div>
           </section>
           <section
