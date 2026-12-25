@@ -128,6 +128,10 @@ export function ProjectShowcase() {
             <div className="project-dialog-section">
               <p className="project-dialog-label">PROJECT OVERVIEW</p>
               <p>{active.overview}</p>
+              <div className="project-dialog-role">
+                <p className="project-dialog-label">MY ROLE</p>
+                <p>{active.role}</p>
+              </div>
             </div>
             <div className="project-dialog-section">
               <p className="project-dialog-label">THE CHALLENGE</p>
@@ -144,10 +148,6 @@ export function ProjectShowcase() {
             <div className="project-dialog-section">
               <p className="project-dialog-label">CATEGORY & TAGS</p>
               <div className="project-tags">{active.category.map((tag) => <span key={tag}>{tag}</span>)}</div>
-            </div>
-            <div className="project-dialog-section">
-              <p className="project-dialog-label">MY ROLE</p>
-              <p>{active.role}</p>
             </div>
             <div className="project-dialog-section">
               <p className="project-dialog-label">TECHNOLOGIES</p>
