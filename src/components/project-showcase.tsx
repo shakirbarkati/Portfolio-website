@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 const projects = [
   {
@@ -75,11 +76,24 @@ export function ProjectShowcase() {
 
   useEffect(() => {
     if (!active) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const contentScroll = document.querySelector<HTMLElement>(".content-scroll");
+    const previousContentOverflow = contentScroll?.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    if (contentScroll) contentScroll.style.overflow = "hidden";
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActive(null);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      if (contentScroll) contentScroll.style.overflow = previousContentOverflow ?? "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [active]);
 
   return (
@@ -98,7 +112,7 @@ export function ProjectShowcase() {
           </article>
         ))}
       </div>
-      {active && (
+      {active && typeof document !== "undefined" && createPortal(
         <div className="project-dialog-backdrop" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setActive(null);
         }}>
@@ -141,7 +155,8 @@ export function ProjectShowcase() {
             </div>
             <a className="project-dialog-live-link" href={active.href} target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
