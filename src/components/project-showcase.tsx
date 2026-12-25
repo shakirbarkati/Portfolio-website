@@ -3,11 +3,71 @@
 import { useEffect, useState } from "react";
 
 const projects = [
-  { name: "RxPilot CRM", description: "Pharmacy CRM system", category: "CRM · Pharmacy", href: "https://rxpilot-ochre.vercel.app/" },
-  { name: "FlashAI", description: "Web application", category: "Web Application", href: "https://flashai-vert.vercel.app/" },
-  { name: "NLC", description: "Website project", category: "Website", href: "https://nlc-website.vercel.app/" },
-  { name: "Bin Zahra", description: "Website project", category: "Website", href: "https://binzahra.pk/" },
-  { name: "Get Smart", description: "E-commerce website · Mobile phones & accessories", category: "E-commerce · Retail", href: "https://getsmart.com.pk/" },
+  {
+    name: "RxPilot CRM",
+    description: "Pharmacy CRM system",
+    category: ["CRM", "Pharmacy Management", "Business Software"],
+    href: "https://rxpilot-ochre.vercel.app/",
+    image: "/projects/rxpilot-placeholder.svg",
+    overview: "A pharmacy-focused CRM concept for bringing everyday customer, product, inventory and order workflows into one organized workspace.",
+    challenge: "Pharmacy operations can involve several connected workflows. Keeping customer, product and stock information organized is an important day-to-day challenge.",
+    solution: "A centralized management interface designed to make key pharmacy workflows easier to access and manage.",
+    features: ["Centralized dashboard", "Customer and product management", "Inventory and order workflow"],
+    role: "Project contribution details to be added.",
+    stack: ["Technology stack to be confirmed"],
+  },
+  {
+    name: "FlashAI",
+    description: "Web application",
+    category: ["Web Application", "AI Tools"],
+    href: "https://flashai-vert.vercel.app/",
+    image: "/projects/flashai-placeholder.svg",
+    overview: "A web application concept focused on providing users with a clear interface for working with AI-powered functionality.",
+    challenge: "A useful AI product needs to make its main workflow understandable, accessible and straightforward to use.",
+    solution: "A focused web interface that gives users a clear starting point and an organized workspace for the application experience.",
+    features: ["Focused application interface", "Clear user workflow", "Responsive web experience"],
+    role: "Project contribution details to be added.",
+    stack: ["Technology stack to be confirmed"],
+  },
+  {
+    name: "NLC",
+    description: "Website project",
+    category: ["Website", "Business Website"],
+    href: "https://nlc-website.vercel.app/",
+    image: "/projects/nlc-placeholder.svg",
+    overview: "A business website concept that presents an organization, its information and its services through a structured online presence.",
+    challenge: "Visitors need to understand an organization and find relevant information without navigating a confusing website.",
+    solution: "A clear website structure with organized content and straightforward navigation.",
+    features: ["Structured content sections", "Clear navigation", "Responsive page layout"],
+    role: "Project contribution details to be added.",
+    stack: ["Technology stack to be confirmed"],
+  },
+  {
+    name: "Bin Zahra",
+    description: "Website project",
+    category: ["Website", "Brand Presence"],
+    href: "https://binzahra.pk/",
+    image: "/projects/bin-zahra-placeholder.svg",
+    overview: "A brand website concept designed to introduce the business, present its identity and make important information easy to explore.",
+    challenge: "A brand website should communicate its identity clearly while helping visitors find the information they need.",
+    solution: "A clean presentation with a consistent visual direction and accessible content structure.",
+    features: ["Brand-focused presentation", "Organized information", "Responsive layout"],
+    role: "Project contribution details to be added.",
+    stack: ["Technology stack to be confirmed"],
+  },
+  {
+    name: "Get Smart",
+    description: "E-commerce website · Mobile phones & accessories",
+    category: ["E-commerce", "Retail", "Mobile Phones & Accessories"],
+    href: "https://getsmart.com.pk/",
+    image: "/projects/get-smart-placeholder.svg",
+    overview: "An e-commerce storefront concept for presenting mobile phones and accessories in an organized online shopping experience.",
+    challenge: "Online shoppers need to browse products easily and understand the available product information before making a purchase decision.",
+    solution: "A storefront structure that gives product categories and product discovery a clear place in the shopping journey.",
+    features: ["Product-focused storefront", "Category-based browsing", "Responsive shopping experience"],
+    role: "Project contribution details to be added.",
+    stack: ["Technology stack to be confirmed"],
+  },
 ];
 
 export function ProjectShowcase() {
@@ -44,16 +104,40 @@ export function ProjectShowcase() {
         }}>
           <section className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
             <button className="project-dialog-close" type="button" onClick={() => setActive(null)} aria-label="Close project details">×</button>
-            <p className="eyebrow">PROJECT CASE STUDY</p>
+            <p className="eyebrow">PROJECT CASE STUDY · DRAFT CONTENT</p>
             <h2 id="project-dialog-title">{active.name}</h2>
             <p className="project-dialog-summary">{active.description}</p>
-            <div className="project-dialog-section">
-              <p className="project-dialog-label">PROJECT OVERVIEW</p>
-              <p>{active.description}</p>
+            <div className="project-dialog-image">
+              <img src={active.image} alt={`Placeholder preview for ${active.name}`} />
+              <span>Placeholder image · Replace with actual project screenshot</span>
             </div>
             <div className="project-dialog-section">
-              <p className="project-dialog-label">PROJECT CATEGORY</p>
-              <div className="project-tags"><span>{active.category}</span></div>
+              <p className="project-dialog-label">PROJECT OVERVIEW</p>
+              <p>{active.overview}</p>
+            </div>
+            <div className="project-dialog-section">
+              <p className="project-dialog-label">THE CHALLENGE</p>
+              <p>{active.challenge}</p>
+            </div>
+            <div className="project-dialog-section">
+              <p className="project-dialog-label">THE APPROACH</p>
+              <p>{active.solution}</p>
+            </div>
+            <div className="project-dialog-section">
+              <p className="project-dialog-label">KEY FEATURES</p>
+              <ul className="project-feature-list">{active.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+            </div>
+            <div className="project-dialog-section">
+              <p className="project-dialog-label">CATEGORY & TAGS</p>
+              <div className="project-tags">{active.category.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            </div>
+            <div className="project-dialog-section">
+              <p className="project-dialog-label">MY ROLE</p>
+              <p>{active.role}</p>
+            </div>
+            <div className="project-dialog-section">
+              <p className="project-dialog-label">TECHNOLOGIES</p>
+              <div className="project-tags">{active.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </div>
             <a className="project-dialog-live-link" href={active.href} target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
           </section>
