@@ -492,21 +492,19 @@ a {
   transition:
     background 0.28s ease,
     border-color 0.28s ease,
-    transform 0.18s ease;
+    box-shadow 0.28s ease,
+    transform 0.28s ease;
 }
 .project-dialog-sticky-link:hover {
-  border-color: #dce3ea;
-  background: #f5f7fa;
+  border-color: #20c7b7;
+  background: #ffffff;
   color: #14213d;
-  transform: translateY(-1px);
 }
-.project-dialog-sticky-link.is-category-visible,
-.project-dialog-sticky-link.is-category-visible:hover {
+.project-dialog-sticky-link.is-category-visible {
   border-color: #20c7b7;
   background: #20c7b7;
   color: #14213d;
   box-shadow: 0 5px 16px rgba(32, 199, 183, 0.24);
-  transform: translateY(-1px);
   animation: category-button-arrive 680ms ease-out both;
 }
 @keyframes category-button-arrive {
