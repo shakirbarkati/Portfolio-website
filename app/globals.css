@@ -291,9 +291,21 @@ a { color: inherit; text-decoration: none; }
 .project-dialog > .eyebrow, .project-dialog > h2, .project-dialog > .project-dialog-summary { text-align: center; }
 .project-dialog h2 { margin: 0; color: #14213D; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.05em; line-height: 1.1; }
 .project-dialog-summary { margin: 12px 0 0; color: #64748B; font-size: 14px; line-height: 1.7; }
-.project-dialog-image { position: relative; margin: 24px auto 0; overflow: hidden; background: #F5F7FA; }
-.project-dialog-image img { display: block; width: 100%; height: auto; }
-.project-dialog-image > span { display: block; padding: 9px 12px; background: #F5F7FA; color: #64748B; font-size: 10px; }
+.image-carousel { position: relative; min-width: 0; overflow: hidden; background: #F5F7FA; }
+.image-carousel-viewport { display: flex; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.image-carousel-viewport::-webkit-scrollbar { display: none; }
+.image-carousel-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.image-carousel-slide img { display: block; width: 100%; height: auto; }
+.image-carousel-control { position: absolute; z-index: 2; top: 50%; display: grid; width: 36px; height: 36px; place-items: center; padding: 0 0 3px; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(20,33,61,.72); color: #FFFFFF; font-size: 27px; line-height: 1; cursor: pointer; transform: translateY(-50%); transition: background .18s ease; }
+.image-carousel-control:hover { background: #20AFA3; }
+.image-carousel-control:focus-visible { outline: 2px solid #20C7B7; outline-offset: 3px; }
+.image-carousel-previous { left: 12px; }
+.image-carousel-next { right: 12px; }
+.image-carousel-counter { position: absolute; right: 12px; bottom: 12px; padding: 5px 9px; border-radius: 2px; background: rgba(20,33,61,.72); color: #FFFFFF; font-size: 10px; font-weight: 700; }
+.project-dialog-image { margin: 24px auto 0; }
+@media (max-width: 767px) {
+  .image-carousel-control { width: 32px; height: 32px; font-size: 24px; }
+}
 .project-feature-list { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: #64748B; font-size: 13px; line-height: 1.6; text-align: left; }
 .project-feature-list li::marker { color: #FF6B4A; }
 .project-dialog-section { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(20,33,61,.12); }
