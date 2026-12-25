@@ -318,7 +318,7 @@ a { color: inherit; text-decoration: none; }
   .about-copy { font-size: 13px; }
   .content-section-services { min-height: 75svh; }
   .content-section-services h2 { font-size: clamp(30px, 8vw, 42px); }
-  .content-section-projects { min-height: auto; padding: 54px 26px; }
+  .content-section-projects { height: auto; min-height: auto; padding: 54px 26px; }
   .content-section-projects h2 { font-size: clamp(28px, 8vw, 40px); }
   .project-list { margin-top: 20px; }
   .project-item { gap: 12px; padding: 14px 2px; }
