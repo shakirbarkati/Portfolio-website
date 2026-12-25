@@ -261,7 +261,12 @@ a { color: inherit; text-decoration: none; }
 .project-dialog-backdrop { position: fixed; z-index: 100; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(20,33,61,.58); }
 .project-dialog { position: relative; display: flex; width: min(100%, 680px); max-height: calc(100% - 24px); flex-direction: column; overflow: hidden; background: #FFFFFF; box-shadow: 0 18px 60px rgba(20,33,61,.18); text-align: left; }
 .project-dialog-content { min-height: 0; overflow-y: auto; padding: clamp(26px, 4vw, 42px); scrollbar-width: thin; scrollbar-color: #20C7B7 transparent; }
-.project-dialog-footer { position: relative; z-index: 5; display: flex; flex: 0 0 auto; justify-content: flex-end; padding: 12px clamp(22px, 4vw, 42px); border-top: 1px solid rgba(20,33,61,.1); background: #FFFFFF; }
+.project-dialog-footer { position: relative; z-index: 5; display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(22px, 4vw, 42px); border-top: 1px solid rgba(20,33,61,.1); background: #FFFFFF; }
+.project-dialog-socials { display: flex; align-items: center; gap: 9px; }
+.project-dialog-socials a { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid rgba(20,33,61,.16); border-radius: 50%; color: #14213D; font-size: 11px; font-weight: 800; transition: color .18s ease, background .18s ease, border-color .18s ease; }
+.project-dialog-socials a:hover, .project-dialog-socials a:focus-visible { border-color: #20C7B7; background: #20C7B7; color: #14213D; outline: none; }
+.project-dialog-socials a[aria-label="Instagram"] { font-size: 20px; font-weight: 500; }
+.project-dialog-socials a[aria-label="Facebook"] { font-family: Arial, sans-serif; font-size: 18px; }
 .project-dialog-close { position: absolute; top: 14px; right: 18px; width: 34px; height: 34px; border: 0; background: transparent; color: #14213D; font-size: 28px; line-height: 1; cursor: pointer; }
 .project-dialog-sticky-link {
   display: inline-flex;
@@ -355,7 +360,9 @@ a { color: inherit; text-decoration: none; }
   .project-dialog-backdrop { padding: 12px; }
   .project-dialog { max-height: calc(100% - 12px); }
   .project-dialog-content { padding: 28px 22px; }
-  .project-dialog-footer { padding: 10px 22px; }
+  .project-dialog-footer { padding: 10px 16px; gap: 10px; }
+  .project-dialog-socials { gap: 6px; }
+  .project-dialog-socials a { width: 29px; height: 29px; }
   .project-dialog-sticky-link { min-height: 36px; padding: 0 11px; font-size: 10px; }
   .service-list { grid-template-columns: 1fr; gap: 0; margin-top: 20px; }
   .service-list li { padding: 11px 0; }
