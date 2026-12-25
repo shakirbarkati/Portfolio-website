@@ -394,7 +394,7 @@ export function ProjectShowcase() {
                     ))}
                   </ul>
                 </div>
-                <div className="project-dialog-section">
+                <div className="project-dialog-section project-category-section">
                   <p className="project-dialog-label">CATEGORY & TAGS</p>
                   <div className="project-tags">
                     {active.category.map((tag) => (
