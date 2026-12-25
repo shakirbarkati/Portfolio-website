@@ -33,8 +33,12 @@ export default function Home() {
         <SiteHeader />
         <div className="content-scroll">
           <section id="home" className="content-section">
+            <p className="eyebrow hero-eyebrow">THINK. DESIGN. DEVELOP.</p>
             <h1>Muhammad Shakir Barkati</h1>
-            <p className="hero-tagline">Think. Design. Develop.</p>
+            <p className="hero-tagline">
+              Your digital partner — understanding business workflows and
+              turning them into practical digital solutions.
+            </p>
             <div className="hero-divider" aria-hidden="true" />
             <div className="technology-list" aria-label="Technologies I work with">
               <p className="eyebrow">TECHNOLOGIES I WORK WITH</p>
