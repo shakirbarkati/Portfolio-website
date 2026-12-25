@@ -514,7 +514,9 @@ a {
     box-shadow: 0 4px 14px rgba(20, 33, 61, 0.12);
   }
   45% {
-    box-shadow: 0 0 0 5px rgba(32, 199, 183, 0.14), 0 5px 16px rgba(32, 199, 183, 0.22);
+    box-shadow:
+      0 0 0 5px rgba(32, 199, 183, 0.14),
+      0 5px 16px rgba(32, 199, 183, 0.22);
   }
   100% {
     box-shadow: 0 5px 16px rgba(32, 199, 183, 0.2);
@@ -983,7 +985,6 @@ a {
   }
 }
 
-
 /* Skills section — restrained styling aligned with the portfolio system. */
 .content-section-skills {
   min-height: calc(100svh - 88px);
@@ -1073,6 +1074,7 @@ a {
   border-color: #20c7b7;
   background: #ffffff;
   color: #14213d;
+  cursor: default;
 }
 
 @media (max-width: 767px) {
