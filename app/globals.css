@@ -262,6 +262,11 @@ a { color: inherit; text-decoration: none; }
 .project-dialog-close { position: absolute; top: 14px; right: 18px; width: 34px; height: 34px; border: 0; background: transparent; color: #14213D; font-size: 28px; line-height: 1; cursor: pointer; }
 .project-dialog h2 { margin: 0; color: #14213D; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.05em; line-height: 1.1; }
 .project-dialog-summary { margin: 12px 0 0; color: #64748B; font-size: 14px; line-height: 1.7; }
+.project-dialog-image { position: relative; margin-top: 24px; overflow: hidden; background: #F5F7FA; }
+.project-dialog-image img { display: block; width: 100%; height: auto; }
+.project-dialog-image > span { display: block; padding: 9px 12px; background: #F5F7FA; color: #64748B; font-size: 10px; }
+.project-feature-list { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: #64748B; font-size: 13px; line-height: 1.6; }
+.project-feature-list li::marker { color: #FF6B4A; }
 .project-dialog-section { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(20,33,61,.12); }
 .project-dialog-label { margin: 0 0 10px; color: #20AFA3; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
 .project-dialog-section > p:last-child { margin: 0; color: #64748B; font-size: 13px; line-height: 1.7; }
