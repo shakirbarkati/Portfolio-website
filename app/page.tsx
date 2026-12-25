@@ -6,6 +6,7 @@ import {
   FaLinkedinIn,
 } from "react-icons/fa6";
 import { SiteHeader } from "@/src/components/site-header";
+import { ProjectShowcase } from "@/src/components/project-showcase";
 
 const socialLinks = [
   {
@@ -102,43 +103,7 @@ export default function Home() {
             <p className="about-copy">
               A selection of websites and applications I have worked on. Explore the live projects below.
             </p>
-            <div className="project-list">
-              <article className="project-item">
-                <div className="project-details">
-                  <span className="project-number">01</span>
-                  <div><h3>RxPilot CRM</h3><p>Pharmacy CRM system</p></div>
-                </div>
-                <a href="https://rxpilot-ochre.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
-              </article>
-              <article className="project-item">
-                <div className="project-details">
-                  <span className="project-number">02</span>
-                  <div><h3>FlashAI</h3><p>Web application</p></div>
-                </div>
-                <a href="https://flashai-vert.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
-              </article>
-              <article className="project-item">
-                <div className="project-details">
-                  <span className="project-number">03</span>
-                  <div><h3>NLC</h3><p>Website project</p></div>
-                </div>
-                <a href="https://nlc-website.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
-              </article>
-              <article className="project-item">
-                <div className="project-details">
-                  <span className="project-number">04</span>
-                  <div><h3>Bin Zahra</h3><p>Website project</p></div>
-                </div>
-                <a href="https://binzahra.pk/" target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
-              </article>
-              <article className="project-item">
-                <div className="project-details">
-                  <span className="project-number">05</span>
-                  <div><h3>Get Smart</h3><p>E-commerce website · Mobile phones & accessories</p></div>
-                </div>
-                <a href="https://getsmart.com.pk/" target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
-              </article>
-            </div>
+            <ProjectShowcase />
           </section>
         </div>
       </section>
