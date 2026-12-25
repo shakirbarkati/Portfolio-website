@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ImageCarousel } from "@/src/components/image-carousel";
 import {
@@ -241,6 +241,9 @@ const projects: Project[] = [
 export function ProjectShowcase() {
   const [active, setActive] = useState<(typeof projects)[number] | null>(null);
   const [categoryVisible, setCategoryVisible] = useState(false);
+  const [categoryPulse, setCategoryPulse] = useState(false);
+  const dialogContentRef = useRef<HTMLDivElement>(null);
+  const categorySectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!active) return;
@@ -267,15 +270,26 @@ export function ProjectShowcase() {
   }, [active]);
 
   useEffect(() => {
-    if (!active) return;
+    const dialogContent = dialogContentRef.current;
+    const categorySection = categorySectionRef.current;
 
-    const dialogContent = document.querySelector<HTMLElement>(".project-dialog-content");
-    const categorySection = dialogContent?.querySelector<HTMLElement>(".project-category-section");
-    if (!dialogContent || !categorySection) return;
+    if (!active || !dialogContent || !categorySection) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setCategoryVisible(entry.isIntersecting),
-      { root: dialogContent, threshold: 0.01 },
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setCategoryVisible(true);
+          setCategoryPulse(true);
+        } else {
+          setCategoryVisible(false);
+          setCategoryPulse(false);
+        }
+      },
+      {
+        root: dialogContent,
+        rootMargin: "0px",
+        threshold: 0,
+      },
     );
 
     observer.observe(categorySection);
@@ -304,6 +318,7 @@ export function ProjectShowcase() {
                 type="button"
                 onClick={() => {
                   setCategoryVisible(false);
+                  setCategoryPulse(false);
                   setActive(project);
                 }}
               >
@@ -336,7 +351,7 @@ export function ProjectShowcase() {
               >
                 ×
               </button>
-              <div className="project-dialog-content">
+              <div className="project-dialog-content" ref={dialogContentRef}>
                 <p className="eyebrow">PROJECT CASE STUDY · DRAFT CONTENT</p>
                 <h2 id="project-dialog-title">{active.name}</h2>
                 <p className="project-dialog-summary">{active.description}</p>
@@ -417,7 +432,7 @@ export function ProjectShowcase() {
                     ))}
                   </ul>
                 </div>
-                <div className="project-dialog-section project-category-section">
+                <div className="project-dialog-section project-category-section" ref={categorySectionRef}>
                   <p className="project-dialog-label">CATEGORY & TAGS</p>
                   <div className="project-tags">
                     {active.category.map((tag) => (
@@ -477,7 +492,12 @@ export function ProjectShowcase() {
                   </a>
                 </nav>
                 <a
-                  className={`project-dialog-sticky-link${categoryVisible ? " is-category-visible" : ""}`}
+                  className={`project-dialog-sticky-link${categoryVisible ? " is-category-visible" : ""}${categoryPulse ? " is-category-entering" : ""}`}
+                  onAnimationEnd={(event) => {
+                    if (event.animationName === "category-button-arrive") {
+                      setCategoryPulse(false);
+                    }
+                  }}
                   href={active.href}
                   target="_blank"
                   rel="noopener noreferrer"
