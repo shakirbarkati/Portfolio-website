@@ -47,7 +47,7 @@ export default function Home() {
               </p>
             </div>
             <a className="hero-about-link" href="#about">
-              Get to Know Me <span aria-hidden="true">↗</span>
+              Get to Know Me <span aria-hidden="true">↓</span>
             </a>
           </section>
 
