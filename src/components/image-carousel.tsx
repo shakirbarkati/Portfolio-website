@@ -87,7 +87,11 @@ export function ImageCarousel({
       <div className="image-carousel-viewport" ref={viewportRef} onScroll={syncCurrentIndex} aria-live="off">
         {images.map((image, index) => (
           <div className="image-carousel-slide" key={image + index}>
-            <img src={image} alt={alt + " — image " + (index + 1)} />
+            <img
+              className={index === currentIndex ? "image-carousel-image is-active" : "image-carousel-image"}
+              src={image}
+              alt={alt + " — image " + (index + 1)}
+            />
           </div>
         ))}
       </div>
