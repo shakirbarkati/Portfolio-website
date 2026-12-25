@@ -651,6 +651,28 @@ a {
   margin: 24px auto 0;
 }
 @media (max-width: 767px) {
+  .content-section-skills {
+    min-height: 75svh;
+  }
+  .content-section-skills h2 {
+    font-size: clamp(29px, 8vw, 40px);
+  }
+  .skills-grid {
+    gap: 19px 16px;
+    margin-top: 24px;
+  }
+  .skill-group h3 {
+    font-size: 12px;
+  }
+  .skill-tags {
+    gap: 6px;
+  }
+  .skill-tags span {
+    min-height: 26px;
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
   .image-carousel-control {
     width: 32px;
     height: 32px;
