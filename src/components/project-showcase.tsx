@@ -267,7 +267,6 @@ export function ProjectShowcase() {
   }, [active]);
 
   useEffect(() => {
-    setCategoryVisible(false);
     if (!active) return;
 
     const dialogContent = document.querySelector<HTMLElement>(".project-dialog-content");
@@ -301,7 +300,13 @@ export function ProjectShowcase() {
               <a href={project.href} target="_blank" rel="noopener noreferrer">
                 Visit Live Site <span aria-hidden="true">↗</span>
               </a>
-              <button type="button" onClick={() => setActive(project)}>
+              <button
+                type="button"
+                onClick={() => {
+                  setCategoryVisible(false);
+                  setActive(project);
+                }}
+              >
                 View Case Study
               </button>
             </div>
