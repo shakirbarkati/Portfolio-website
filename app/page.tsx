@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Facebook, Github, Instagram, Linkedin } from "lucide-react";
-import { SiteHeader } from "@/components/site-header";
+import { SiteHeader } from "@/src/components/site-header";
 
 const socialLinks = [
   { label: "LinkedIn", href: "https://linkedin.com/in/shakir-barkati-27331427b", icon: Linkedin },
