@@ -504,21 +504,20 @@ a {
   border-color: #20c7b7;
   background: #20c7b7;
   color: #14213d;
-  box-shadow: 0 5px 16px rgba(32, 199, 183, 0.24);
-  animation: category-button-arrive 680ms ease-out both;
+  box-shadow: 0 5px 16px rgba(32, 199, 183, 0.2);
+}
+.project-dialog-sticky-link.is-category-entering {
+  animation: category-button-arrive 620ms ease-out;
 }
 @keyframes category-button-arrive {
   0% {
-    box-shadow: 0 0 0 0 rgba(32, 199, 183, 0.34), 0 4px 14px rgba(20, 33, 61, 0.12);
-    transform: translateY(0);
+    box-shadow: 0 4px 14px rgba(20, 33, 61, 0.12);
   }
-  55% {
-    box-shadow: 0 0 0 5px rgba(32, 199, 183, 0.12), 0 5px 16px rgba(32, 199, 183, 0.24);
-    transform: translateY(-2px);
+  45% {
+    box-shadow: 0 0 0 5px rgba(32, 199, 183, 0.14), 0 5px 16px rgba(32, 199, 183, 0.22);
   }
   100% {
-    box-shadow: 0 5px 16px rgba(32, 199, 183, 0.24);
-    transform: translateY(-1px);
+    box-shadow: 0 5px 16px rgba(32, 199, 183, 0.2);
   }
 }
 .project-dialog-sticky-link span {
@@ -916,10 +915,8 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .project-dialog-sticky-link.is-category-visible {
+  .project-dialog-sticky-link.is-category-entering {
     animation: none;
-    transform: none;
-    box-shadow: 0 4px 14px rgba(20, 33, 61, 0.12);
   }
   *,
   *::before,
