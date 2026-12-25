@@ -118,6 +118,7 @@ export function ProjectShowcase() {
         }}>
           <section className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
             <button className="project-dialog-close" type="button" onClick={() => setActive(null)} aria-label="Close project details">×</button>
+            <a className="project-dialog-sticky-link" href={active.href} target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
             <p className="eyebrow">PROJECT CASE STUDY · DRAFT CONTENT</p>
             <h2 id="project-dialog-title">{active.name}</h2>
             <p className="project-dialog-summary">{active.description}</p>
@@ -153,7 +154,7 @@ export function ProjectShowcase() {
               <p className="project-dialog-label">TECHNOLOGIES</p>
               <div className="project-tags">{active.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </div>
-            <a className="project-dialog-live-link" href={active.href} target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
+
           </section>
         </div>,
         document.body
