@@ -46,12 +46,27 @@ export default function Home() {
                 HTML · CSS · JavaScript · TypeScript · React · Next.js · Tailwind CSS · PHP · WordPress · MongoDB
               </p>
             </div>
+            <a className="hero-about-link" href="#about">
+              Get to Know Me <span aria-hidden="true">↗</span>
+            </a>
           </section>
-          <section
-            className="content-section content-section-next"
-            aria-label="Future content section"
-          >
-            <span className="section-index">01 / NEXT SECTION</span>
+
+          <section id="about" className="content-section content-section-about">
+            <p className="eyebrow">A LITTLE ABOUT ME</p>
+            <h2>I build around the way your business works.</h2>
+            <p className="about-copy">
+              I’m Muhammad Shakir Barkati, an independent web developer and
+              business solutions partner. I believe good digital solutions
+              start with understanding the people, processes, and everyday
+              challenges behind a business.
+            </p>
+            <p className="about-copy">
+              From custom CRM systems and business dashboards to web
+              applications and e-commerce websites, my focus is on turning
+              business needs into practical, reliable digital tools — not just
+              writing code.
+            </p>
+            <p className="about-signature">Think. Design. Develop.</p>
           </section>
         </div>
       </section>
