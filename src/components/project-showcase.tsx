@@ -35,8 +35,9 @@ const projects = [
     description: "Web application",
     category: ["Web Application", "AI Tools"],
     href: "https://flashai-vert.vercel.app/",
-    image:
+    images: [
       "https://image.thum.io/get/width/1200/crop/800/noanimate/https://flashai-vert.vercel.app/",
+    ],
     overview:
       "A web application concept focused on providing users with a clear interface for working with AI-powered functionality.",
     challenge:
@@ -56,8 +57,9 @@ const projects = [
     description: "Website project",
     category: ["Website", "Business Website"],
     href: "https://nlc-website.vercel.app/",
-    image:
+    images: [
       "https://image.thum.io/get/width/1200/crop/800/noanimate/https://nlc-website.vercel.app/",
+    ],
     overview:
       "A business website concept that presents an organization, its information and its services through a structured online presence.",
     challenge:
@@ -77,8 +79,9 @@ const projects = [
     description: "Website project",
     category: ["Website", "Brand Presence"],
     href: "https://binzahra.pk/",
-    image:
+    images: [
       "https://image.thum.io/get/width/1200/crop/800/noanimate/https://binzahra.pk/",
+    ],
     overview:
       "A brand website concept designed to introduce the business, present its identity and make important information easy to explore.",
     challenge:
@@ -98,8 +101,9 @@ const projects = [
     description: "E-commerce website · Mobile phones & accessories",
     category: ["E-commerce", "Retail", "Mobile Phones & Accessories"],
     href: "https://getsmart.com.pk/",
-    image:
+    images: [
       "https://image.thum.io/get/width/1200/crop/800/noanimate/https://getsmart.com.pk/",
+    ],
     overview:
       "An e-commerce storefront concept for presenting mobile phones and accessories in an organized online shopping experience.",
     challenge:
@@ -196,11 +200,14 @@ export function ProjectShowcase() {
                 <h2 id="project-dialog-title">{active.name}</h2>
                 <p className="project-dialog-summary">{active.description}</p>
                 <div className="project-dialog-image">
-                  <img
-                    src={active.image}
-                    alt={`Website preview of ${active.name}`}
-                  />
-                  <span>Live CRM preview</span>
+                  {active.images.map((image, index) => (
+                    <img
+                      key={image}
+                      src={image}
+                      alt={`Screenshot ${index + 1} of ${active.name}`}
+                    />
+                  ))}
+                  <span>Project screenshots · {active.images.length} image(s)</span>
                 </div>
                 <div className="project-dialog-section">
                   <p className="project-dialog-label">PROJECT OVERVIEW</p>
