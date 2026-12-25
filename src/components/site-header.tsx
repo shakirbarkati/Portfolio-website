@@ -3,7 +3,9 @@
 import Link from "next/link";
 
 const navigation = [
-  { label: "Home", href: "#home" },
+  { label: "Services", href: "#what-i-do" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export function SiteHeader() {

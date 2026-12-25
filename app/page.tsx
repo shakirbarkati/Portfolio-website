@@ -6,6 +6,7 @@ import {
   FaLinkedinIn,
 } from "react-icons/fa6";
 import { SiteHeader } from "@/src/components/site-header";
+import { ProjectShowcase } from "@/src/components/project-showcase";
 
 const socialLinks = [
   {
@@ -33,23 +34,76 @@ export default function Home() {
         <SiteHeader />
         <div className="content-scroll">
           <section id="home" className="content-section">
-            <p className="eyebrow">THINK. DESIGN. DEVELOP.</p>
+            <p className="eyebrow hero-eyebrow">THINK. DESIGN. DEVELOP.</p>
             <h1>Muhammad Shakir Barkati</h1>
-            <p className="intro-role">
-              Independent Web Developer &amp; Business Solutions Partner
+            <p className="hero-tagline">
+              Your digital partner — understanding business workflows and
+              turning them into practical digital solutions.
             </p>
-            <div
-              className="section-placeholder"
-              aria-label="Content area reserved for future sections"
-            >
-              <span>Content sections will be added here.</span>
+            <div className="hero-divider" aria-hidden="true" />
+            <div className="technology-list" aria-label="Technologies I work with">
+              <p className="eyebrow">TECHNOLOGIES I WORK WITH</p>
+              <p className="technology-names">
+                HTML · CSS · JavaScript · TypeScript · React · Next.js · Tailwind CSS · PHP · WordPress · MongoDB
+              </p>
             </div>
+            <a className="hero-about-link" href="#about">
+              Get to Know Me
+            </a>
           </section>
-          <section
-            className="content-section content-section-next"
-            aria-label="Future content section"
-          >
-            <span className="section-index">01 / NEXT SECTION</span>
+
+          <section id="about" className="content-section content-section-about">
+            <p className="eyebrow">A LITTLE ABOUT ME</p>
+            <h2>I build around the way your business works.</h2>
+            <p className="about-copy">
+              I’m Muhammad Shakir Barkati, an independent web developer and
+              business solutions partner. I believe good digital solutions
+              start with understanding the people, processes, and everyday
+              challenges behind a business.
+            </p>
+            <p className="about-copy">
+              From custom CRM systems and business dashboards to web
+              applications and e-commerce websites, my focus is on turning
+              business needs into practical, reliable digital tools — not just
+              writing code.
+            </p>
+            <p className="about-copy">
+              My approach is simple: understand your business first, then shape
+              the right digital solution around its goals, workflows, and people.
+            </p>
+            <p className="about-signature">Think. Design. Develop.</p>
+            <a className="hero-about-link about-services-link" href="#what-i-do">
+              Explore What I Do
+            </a>
+          </section>
+
+          <section id="what-i-do" className="content-section content-section-services">
+            <p className="eyebrow">WHAT I DO</p>
+            <h2>Digital solutions built around your business needs.</h2>
+            <p className="about-copy">
+              Practical tools and websites designed to make everyday business
+              work clearer, easier, and more efficient.
+            </p>
+            <ul className="service-list">
+              <li><span className="service-number">01</span><span className="service-name">Custom CRM Systems</span></li>
+              <li><span className="service-number">02</span><span className="service-name">Business Dashboards</span></li>
+              <li><span className="service-number">03</span><span className="service-name">Custom Web Applications</span></li>
+              <li><span className="service-number">04</span><span className="service-name">Business Management Systems</span></li>
+              <li><span className="service-number">05</span><span className="service-name">E-commerce Websites</span></li>
+              <li><span className="service-number">06</span><span className="service-name">WordPress Development, Plugins & Themes</span></li>
+            </ul>
+            <a className="hero-about-link projects-cta" href="#projects">
+              View My Work
+            </a>
+          </section>
+
+          <section id="projects" className="content-section content-section-projects">
+            <p className="eyebrow">SELECTED WORK</p>
+            <h2>Projects built to solve real-world needs.</h2>
+            <p className="about-copy">
+              A selection of websites and applications I have worked on. Explore the live projects below.
+            </p>
+            <ProjectShowcase />
           </section>
         </div>
       </section>
