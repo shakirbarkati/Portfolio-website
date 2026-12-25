@@ -156,6 +156,12 @@ export function ProjectShowcase() {
             </div>
             </div>
             <div className="project-dialog-footer">
+              <nav className="project-dialog-socials" aria-label="Social media profiles">
+                <a href="https://linkedin.com/in/shakir-barkati-27331427b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><span aria-hidden="true">in</span></a>
+                <a href="https://github.com/shakirbarkati" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><span aria-hidden="true">GH</span></a>
+                <a href="https://www.instagram.com/shakirbarkati.dev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><span aria-hidden="true">◎</span></a>
+                <a href="https://www.facebook.com/shakirbarkati.dev313" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><span aria-hidden="true">f</span></a>
+              </nav>
               <a className="project-dialog-sticky-link" href={active.href} target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
             </div>
           </section>
