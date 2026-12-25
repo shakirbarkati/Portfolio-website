@@ -81,10 +81,8 @@ export function ImageCarousel({
       onPointerUp={() => setIsInteracting(false)}
       onPointerCancel={() => setIsInteracting(false)}
       onMouseLeave={() => setIsInteracting(false)}
-      onFocusCapture={() => setIsInteracting(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsInteracting(false);
-      }}
+      onKeyDown={() => setIsInteracting(true)}
+      onKeyUp={() => setIsInteracting(false)}
     >
       <div className="image-carousel-viewport" ref={viewportRef} onScroll={syncCurrentIndex} aria-live="off">
         {images.map((image, index) => (
