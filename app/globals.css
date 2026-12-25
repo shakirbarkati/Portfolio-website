@@ -311,8 +311,9 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 767px) {
   .image-carousel-control { width: 32px; height: 32px; font-size: 24px; }
 }
-.project-feature-list { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: #64748B; font-size: 13px; line-height: 1.6; text-align: left; }
-.project-feature-list li::marker { color: #FF6B4A; }
+.project-feature-list { display: grid; gap: 9px; margin: 0; padding: 0; color: #64748B; font-size: 13px; line-height: 1.65; text-align: left; list-style: none; }
+.project-feature-list li { position: relative; padding-left: 22px; }
+.project-feature-list li::before { content: "→"; position: absolute; left: 0; top: 0; color: #20C7B7; font-size: 16px; font-weight: 800; line-height: 1.35; }
 .project-dialog-section { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(20,33,61,.12); }
 .project-dialog-label { margin: 0 0 10px; color: #20AFA3; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
 .project-dialog-section > p:last-child { margin: 0; color: #64748B; font-size: 13px; line-height: 1.7; }
@@ -352,7 +353,7 @@ a { color: inherit; text-decoration: none; }
 .social-rail a:hover, .social-rail a:focus-visible { color: #14213D; background: #20C7B7; outline: none; }
 
 @media (max-width: 767px) {
-  .portfolio-shell { display: flex; height: auto; min-height: 100svh; flex-direction: column; overflow: visible; }
+    .portfolio-shell { display: flex; height: auto; min-height: 100svh; flex-direction: column; overflow: visible; }
   .content-panel { order: 2; height: auto; overflow: visible; }
   .content-scroll { height: auto; overflow: visible; }
   .visual-panel { position: relative; order: 1; height: 54svh; min-height: 340px; }
