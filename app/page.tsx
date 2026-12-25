@@ -47,7 +47,7 @@ export default function Home() {
               </p>
             </div>
             <a className="hero-about-link" href="#about">
-              Get to Know Me <span className="button-arrow" aria-hidden="true">↓</span>
+              Get to Know Me
             </a>
           </section>
 
@@ -72,7 +72,7 @@ export default function Home() {
             </p>
             <p className="about-signature">Think. Design. Develop.</p>
             <a className="hero-about-link about-services-link" href="#what-i-do">
-              Explore What I Do <span className="button-arrow" aria-hidden="true">↓</span>
+              Explore What I Do
             </a>
           </section>
 
