@@ -343,8 +343,13 @@ export function ProjectShowcase() {
                 {active.architecture && (
                   <div className="project-dialog-section">
                     <p className="project-dialog-label">SYSTEM ARCHITECTURE</p>
-                    <div className="project-tags">
-                      {active.architecture.map((item) => <span key={item}>{item}</span>)}
+                    <div className="project-architecture-grid">
+                      {active.architecture.map((item) => (
+                        <div className="project-architecture-item" key={item}>
+                          <span aria-hidden="true">→</span>
+                          <span>{item}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 )}
