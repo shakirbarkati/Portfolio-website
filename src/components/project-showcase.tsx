@@ -240,6 +240,7 @@ const projects: Project[] = [
 
 export function ProjectShowcase() {
   const [active, setActive] = useState<(typeof projects)[number] | null>(null);
+  const [categoryVisible, setCategoryVisible] = useState(false);
 
   useEffect(() => {
     if (!active) return;
@@ -263,6 +264,23 @@ export function ProjectShowcase() {
         contentScroll.style.overflow = previousContentOverflow ?? "";
       window.removeEventListener("keydown", onKeyDown);
     };
+  }, [active]);
+
+  useEffect(() => {
+    setCategoryVisible(false);
+    if (!active) return;
+
+    const dialogContent = document.querySelector<HTMLElement>(".project-dialog-content");
+    const categorySection = dialogContent?.querySelector<HTMLElement>(".project-category-section");
+    if (!dialogContent || !categorySection) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setCategoryVisible(entry.isIntersecting),
+      { root: dialogContent, threshold: 0.01 },
+    );
+
+    observer.observe(categorySection);
+    return () => observer.disconnect();
   }, [active]);
 
   return (
@@ -454,7 +472,7 @@ export function ProjectShowcase() {
                   </a>
                 </nav>
                 <a
-                  className="project-dialog-sticky-link"
+                  className={`project-dialog-sticky-link${categoryVisible ? " is-category-visible" : ""}`}
                   href={active.href}
                   target="_blank"
                   rel="noopener noreferrer"
