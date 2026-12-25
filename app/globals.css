@@ -356,6 +356,7 @@ a { color: inherit; text-decoration: none; }
 .social-rail a:hover, .social-rail a:focus-visible { color: #14213D; background: #20C7B7; outline: none; }
 
 @media (max-width: 767px) {
+  .project-architecture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portfolio-shell { display: flex; height: auto; min-height: 100svh; flex-direction: column; overflow: visible; }
   .content-panel { order: 2; height: auto; overflow: visible; }
   .content-scroll { height: auto; overflow: visible; }
