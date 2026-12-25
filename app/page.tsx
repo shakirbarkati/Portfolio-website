@@ -97,6 +97,16 @@ export default function Home() {
             </a>
           </section>
 
+          <section id="projects" className="content-section content-section-projects">
+            <p className="eyebrow">SELECTED WORK</p>
+            <h2>Projects built to solve real-world needs.</h2>
+            <p className="about-copy">
+              A selection of websites and applications I have worked on. Explore the live projects below.
+            </p>
+            <ProjectShowcase />
+          </section>
+
+
           <section id="skills" className="content-section content-section-skills">
             <p className="eyebrow">SKILLS & TECHNOLOGIES</p>
             <h2>Tools I use to turn ideas into working solutions.</h2>
@@ -147,17 +157,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </section>
-
-          <section id="projects" className="content-section content-section-projects">
-            <p className="eyebrow">SELECTED WORK</p>
-            <h2>Projects built to solve real-world needs.</h2>
-            <p className="about-copy">
-              A selection of websites and applications I have worked on. Explore the live projects below.
-            </p>
-            <ProjectShowcase />
-          </section>
-        </div>
+          </section>        </div>
       </section>
 
       <aside className="visual-panel" aria-label="Portrait and social links">
