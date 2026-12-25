@@ -97,6 +97,46 @@ export default function Home() {
             </a>
           </section>
 
+          <section id="skills" className="content-section content-section-skills">
+            <p className="eyebrow">SKILLS & TECHNOLOGIES</p>
+            <h2>Practical skills for building useful digital solutions.</h2>
+            <p className="about-copy">
+              A focused toolkit for designing, developing, and maintaining
+              business websites and applications.
+            </p>
+            <div className="skills-grid">
+              <div className="skill-group">
+                <h3>Frontend Development</h3>
+                <div className="skill-tags">
+                  <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                  <span>TypeScript</span><span>React</span><span>Next.js</span>
+                  <span>Tailwind CSS</span>
+                </div>
+              </div>
+              <div className="skill-group">
+                <h3>Backend & Databases</h3>
+                <div className="skill-tags">
+                  <span>Node.js</span><span>Express.js</span><span>PHP</span>
+                  <span>MongoDB</span><span>Mongoose</span><span>REST APIs</span>
+                </div>
+              </div>
+              <div className="skill-group">
+                <h3>CMS & E-commerce</h3>
+                <div className="skill-tags">
+                  <span>WordPress</span><span>Custom Themes</span>
+                  <span>Custom Plugins</span><span>WooCommerce</span>
+                </div>
+              </div>
+              <div className="skill-group">
+                <h3>Tools & Workflow</h3>
+                <div className="skill-tags">
+                  <span>Git</span><span>GitHub</span><span>Vercel</span>
+                  <span>Responsive UI</span><span>API Integration</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section id="projects" className="content-section content-section-projects">
             <p className="eyebrow">SELECTED WORK</p>
             <h2>Projects built to solve real-world needs.</h2>
