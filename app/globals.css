@@ -982,3 +982,144 @@ a {
     gap: 12px 16px;
   }
 }
+
+
+/* Skills section — restrained styling aligned with the portfolio system. */
+.content-section-skills {
+  min-height: calc(100svh - 88px);
+  justify-content: center;
+  background: #f5f7fa;
+}
+
+.content-section-skills h2 {
+  max-width: 590px;
+  margin: 0;
+  color: #14213d;
+  font-size: clamp(30px, 3.8vw, 48px);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.content-section-skills .about-copy {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 34px;
+  width: 100%;
+  max-width: 650px;
+  margin-top: 30px;
+}
+
+.skill-group {
+  min-width: 0;
+  padding-top: 13px;
+  border-top: 1px solid rgba(20, 33, 61, 0.16);
+}
+
+.skill-group-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.skill-group-number {
+  flex: 0 0 auto;
+  color: #20afa3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.skill-group h3 {
+  margin: 0;
+  color: #14213d;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skill-tags span {
+  display: inline-flex;
+  min-height: 29px;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid rgba(20, 33, 61, 0.12);
+  border-radius: 3px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease,
+    background 0.18s ease;
+}
+
+.skill-tags span:hover {
+  border-color: #20c7b7;
+  background: #ffffff;
+  color: #14213d;
+}
+
+@media (max-width: 767px) {
+  .content-section-skills {
+    min-height: 75svh;
+    padding: 54px 26px;
+  }
+
+  .content-section-skills h2 {
+    font-size: clamp(29px, 8vw, 40px);
+  }
+
+  .content-section-skills .about-copy {
+    margin-top: 14px;
+  }
+
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .skill-group {
+    padding-top: 11px;
+  }
+
+  .skill-group-heading {
+    margin-bottom: 10px;
+  }
+
+  .skill-group h3 {
+    font-size: 12px;
+  }
+
+  .skill-tags {
+    gap: 6px;
+  }
+
+  .skill-tags span {
+    min-height: 27px;
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-tags span {
+    transition: none;
+  }
+}

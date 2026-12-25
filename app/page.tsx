@@ -99,37 +99,49 @@ export default function Home() {
 
           <section id="skills" className="content-section content-section-skills">
             <p className="eyebrow">SKILLS & TECHNOLOGIES</p>
-            <h2>Practical skills for building useful digital solutions.</h2>
+            <h2>Tools I use to turn ideas into working solutions.</h2>
             <p className="about-copy">
-              A focused toolkit for designing, developing, and maintaining
-              business websites and applications.
+              A practical toolkit for building and supporting business-focused
+              websites and applications.
             </p>
             <div className="skills-grid">
               <div className="skill-group">
-                <h3>Frontend Development</h3>
-                <div className="skill-tags">
+                <div className="skill-group-heading">
+                  <span className="skill-group-number">01</span>
+                  <h3>Frontend Development</h3>
+                </div>
+                <div className="skill-tags" aria-label="Frontend development skills">
                   <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
                   <span>TypeScript</span><span>React</span><span>Next.js</span>
                   <span>Tailwind CSS</span>
                 </div>
               </div>
               <div className="skill-group">
-                <h3>Backend & Databases</h3>
-                <div className="skill-tags">
+                <div className="skill-group-heading">
+                  <span className="skill-group-number">02</span>
+                  <h3>Backend & Databases</h3>
+                </div>
+                <div className="skill-tags" aria-label="Backend and database skills">
                   <span>Node.js</span><span>Express.js</span><span>PHP</span>
                   <span>MongoDB</span><span>Mongoose</span><span>REST APIs</span>
                 </div>
               </div>
               <div className="skill-group">
-                <h3>CMS & E-commerce</h3>
-                <div className="skill-tags">
+                <div className="skill-group-heading">
+                  <span className="skill-group-number">03</span>
+                  <h3>CMS & E-commerce</h3>
+                </div>
+                <div className="skill-tags" aria-label="CMS and e-commerce skills">
                   <span>WordPress</span><span>Custom Themes</span>
                   <span>Custom Plugins</span><span>WooCommerce</span>
                 </div>
               </div>
               <div className="skill-group">
-                <h3>Tools & Workflow</h3>
-                <div className="skill-tags">
+                <div className="skill-group-heading">
+                  <span className="skill-group-number">04</span>
+                  <h3>Tools & Workflow</h3>
+                </div>
+                <div className="skill-tags" aria-label="Tools and workflow skills">
                   <span>Git</span><span>GitHub</span><span>Vercel</span>
                   <span>Responsive UI</span><span>API Integration</span>
                 </div>
