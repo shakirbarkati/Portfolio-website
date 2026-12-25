@@ -66,6 +66,10 @@ export default function Home() {
               business needs into practical, reliable digital tools — not just
               writing code.
             </p>
+            <p className="about-copy">
+              My approach is simple: understand your business first, then shape
+              the right digital solution around its goals, workflows, and people.
+            </p>
             <p className="about-signature">Think. Design. Develop.</p>
           </section>
         </div>
