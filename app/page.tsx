@@ -91,6 +91,54 @@ export default function Home() {
               <li><span className="service-number">05</span><span className="service-name">E-commerce Websites</span></li>
               <li><span className="service-number">06</span><span className="service-name">WordPress Development, Plugins & Themes</span></li>
             </ul>
+            <a className="hero-about-link projects-cta" href="#projects">
+              View My Work
+            </a>
+          </section>
+
+          <section id="projects" className="content-section content-section-projects">
+            <p className="eyebrow">SELECTED WORK</p>
+            <h2>Projects built to solve real-world needs.</h2>
+            <p className="about-copy">
+              A selection of websites and applications I have worked on. Explore the live projects below.
+            </p>
+            <div className="project-list">
+              <article className="project-item">
+                <div className="project-details">
+                  <span className="project-number">01</span>
+                  <div><h3>RxPilot CRM</h3><p>Pharmacy CRM system</p></div>
+                </div>
+                <a href="https://rxpilot-ochre.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
+              </article>
+              <article className="project-item">
+                <div className="project-details">
+                  <span className="project-number">02</span>
+                  <div><h3>FlashAI</h3><p>Web application</p></div>
+                </div>
+                <a href="https://flashai-vert.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
+              </article>
+              <article className="project-item">
+                <div className="project-details">
+                  <span className="project-number">03</span>
+                  <div><h3>NLC</h3><p>Website project</p></div>
+                </div>
+                <a href="https://nlc-website.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
+              </article>
+              <article className="project-item">
+                <div className="project-details">
+                  <span className="project-number">04</span>
+                  <div><h3>Bin Zahra</h3><p>Website project</p></div>
+                </div>
+                <a href="https://binzahra.pk/" target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
+              </article>
+              <article className="project-item">
+                <div className="project-details">
+                  <span className="project-number">05</span>
+                  <div><h3>Get Smart</h3><p>E-commerce website · Mobile phones & accessories</p></div>
+                </div>
+                <a href="https://getsmart.com.pk/" target="_blank" rel="noopener noreferrer">Visit Live Site <span aria-hidden="true">↗</span></a>
+              </article>
+            </div>
           </section>
         </div>
       </section>
