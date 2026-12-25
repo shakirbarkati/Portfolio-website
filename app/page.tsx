@@ -1,3 +1,51 @@
+import Image from "next/image";
+import { Facebook, Github, Instagram, Linkedin } from "lucide-react";
+import { SiteHeader } from "@/components/site-header";
+
+const socialLinks = [
+  { label: "LinkedIn", href: "https://linkedin.com/in/shakir-barkati-27331427b", icon: Linkedin },
+  { label: "GitHub", href: "https://github.com/shakirbarkati", icon: Github },
+  { label: "Instagram", href: "https://www.instagram.com/shakirbarkati.dev/", icon: Instagram },
+  { label: "Facebook", href: "https://www.facebook.com/shakirbarkati.dev313", icon: Facebook },
+];
+
 export default function Home() {
-  return <></>;
+  return (
+    <main className="portfolio-shell">
+      <section className="content-panel" aria-label="Portfolio content">
+        <SiteHeader />
+        <div className="content-scroll">
+          <section id="home" className="content-section">
+            <p className="eyebrow">THINK. DESIGN. DEVELOP.</p>
+            <h1>Muhammad Shakir Barkati</h1>
+            <p className="intro-role">Independent Web Developer &amp; Business Solutions Partner</p>
+            <div className="section-placeholder" aria-label="Content area reserved for future sections">
+              <span>Content sections will be added here.</span>
+            </div>
+          </section>
+          <section className="content-section content-section-next" aria-label="Future content section">
+            <span className="section-index">01 / NEXT SECTION</span>
+          </section>
+        </div>
+      </section>
+
+      <aside className="visual-panel" aria-label="Portrait and social links">
+        <Image
+          src="/images/shakirbarkati.jpg"
+          alt="Portrait of Muhammad Shakir Barkati"
+          fill
+          priority
+          sizes="(max-width: 767px) 100vw, 45vw"
+          className="portrait-image"
+        />
+        <div className="social-rail" aria-label="Social media links">
+          {socialLinks.map(({ label, href, icon: Icon }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+              <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
+            </a>
+          ))}
+        </div>
+      </aside>
+    </main>
+  );
 }
