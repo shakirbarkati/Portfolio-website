@@ -16,7 +16,13 @@ const projects = [
     description: "Pharmacy CRM system",
     category: ["CRM", "Pharmacy Management", "Business Software"],
     href: "https://rxpilot-ochre.vercel.app/",
-    images: ["/projects/rxpilot1.png", "/projects/rxpilot2.png"],
+    images: [
+      "/projects/rxpilot1.png",
+      "/projects/rxpilot2.png",
+      "/projects/rxpilot3.png",
+      "/projects/rxpilot4.png",
+      "/projects/rxpilot5.png",
+    ],
     overview:
       "A pharmacy-focused CRM concept for bringing everyday customer, product, inventory and order workflows into one organized workspace.",
     challenge:
