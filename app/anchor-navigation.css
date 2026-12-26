@@ -1,8 +1,34 @@
-/* Keep hash navigation aligned inside the portfolio's nested scroll container. */
+/* The header occupies its own row; only the content area scrolls. */
+.content-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.site-header {
+  position: relative;
+  top: auto;
+}
+
 .content-scroll {
+  height: auto;
+  min-height: 0;
   scroll-behavior: smooth;
+  scroll-padding-block: 12px;
 }
 
 .content-section {
-  scroll-margin-top: calc(var(--section-anchor-offset) + 12px);
+  scroll-margin-block: 0;
+}
+
+/* On mobile the page returns to normal document scrolling and the header
+   remains in the document flow, so it needs no fixed-header offset. */
+@media (max-width: 767px) {
+  .content-panel {
+    display: block;
+  }
+
+  .content-scroll {
+    min-height: auto;
+    scroll-padding-block: 0;
+  }
 }
