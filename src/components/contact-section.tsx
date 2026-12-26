@@ -50,9 +50,6 @@ export function ContactSection() {
     );
   }, [query]);
 
-  const hasExactOption = options.some(
-    (option) => option.label.toLowerCase() === query.trim().toLowerCase(),
-  );
   const showCustomOption = query.trim().length > 0 && options.length === 0;
 
   function chooseBusinessType(value: string) {
