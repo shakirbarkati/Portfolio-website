@@ -78,7 +78,7 @@
   --background: var(--surface-page);
   --foreground: var(--text-primary);
   --content-gutter: clamp(24px, 5vw, 76px);
-  --section-padding-block: clamp(36px, 7vw, 104px);
+  --section-padding-block: clamp(36px, 0vw, 104px);
   --section-anchor-offset: 88px;
 }
 
@@ -577,7 +577,9 @@ a {
     box-shadow: var(--shadow-control);
   }
   45% {
-    box-shadow: 0 0 0 5px rgba(32, 199, 183, 0.14), 0 5px 16px rgba(32, 199, 183, 0.22);
+    box-shadow:
+      0 0 0 5px rgba(32, 199, 183, 0.14),
+      0 5px 16px rgba(32, 199, 183, 0.22);
   }
   100% {
     box-shadow: var(--shadow-control-active);
@@ -1052,7 +1054,6 @@ a {
   }
 }
 
-
 /* Skills section — restrained styling aligned with the portfolio system. */
 .content-section-skills {
   min-height: calc(100svh - 88px);
@@ -1192,7 +1193,6 @@ a {
     transition: none;
   }
 }
-
 
 /* Experience section — compact timeline using the existing portfolio palette. */
 .content-section-experience {
