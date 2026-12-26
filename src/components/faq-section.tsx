@@ -34,7 +34,7 @@ const faqs = [
   {
     question: "Can I cancel a project after it has started?",
     answer:
-      "If you cancel on the same day or the day after paying the advance, before any work has been delivered, 70% of the advance is refunded. If you cancel one day before the planned delivery or on the delivery day, 40% of the advance is refunded. Once approximately 50–70% of the project is complete, payments already received are not refunded and completed work is handed over. If I cannot continue the project, payment for features not yet completed is refunded while payment for completed features is retained. The approved project agreement records the applicable terms and takes precedence.",
+      "If you cancel on the same day or the day after paying the advance, before any work has been delivered, 70% of the advance is refunded. If you cancel one day before the planned delivery or on the delivery day, 40% of the advance is refunded. Once approximately 50–70% of the project is complete, payments already received are not refunded and completed work is handed over. After completed work has been delivered and paid for, no refund is due. If I cannot continue the project, payment for features not yet completed is refunded while payment for completed features is retained. The approved project agreement records the applicable terms and takes precedence.",
   },
   {
     question: "Can we work together on an ongoing basis?",
