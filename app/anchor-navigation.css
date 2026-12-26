@@ -1,0 +1,8 @@
+/* Keep hash navigation aligned inside the portfolio's nested scroll container. */
+.content-scroll {
+  scroll-behavior: smooth;
+}
+
+.content-section {
+  scroll-margin-top: calc(var(--section-anchor-offset) + 12px);
+}
