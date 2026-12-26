@@ -9,6 +9,10 @@ import { SiteHeader } from "@/src/components/site-header";
 import { ProjectShowcase } from "@/src/components/project-showcase";
 import { ProcessSection } from "@/src/components/process-section";
 import { TestimonialsSection } from "@/src/components/testimonials-section";
+import { FaqSection } from "@/src/components/faq-section";
+import { ContactSection } from "@/src/components/contact-section";
+import { CtaSection } from "@/src/components/cta-section";
+import { Footer } from "@/src/components/footer";
 
 const socialLinks = [
   {
@@ -228,6 +232,10 @@ export default function Home() {
 
           <ProcessSection />
           <TestimonialsSection />
+          <FaqSection />
+          <ContactSection />
+          <CtaSection />
+          <Footer />
         </div>
       </section>
 
