@@ -180,7 +180,7 @@ export function ContactSection() {
               aria-autocomplete="list"
               aria-expanded={isOpen}
               aria-controls={listboxId}
-              aria-activedescendant={isOpen && options[activeIndex] ? listboxId + "-option-" + activeIndex : undefined}
+              aria-activedescendant={isOpen && options[activeIndex] ? listboxId + "-option-" + activeIndex : isOpen && showCustomOption ? listboxId + "-custom-option" : undefined}
               autoComplete="off"
               value={query}
               onFocus={() => setIsOpen(true)}
@@ -202,29 +202,24 @@ export function ContactSection() {
                     id={listboxId + "-option-" + index}
                     role="option"
                     aria-selected={activeIndex === index}
+                    className={activeIndex === index ? "business-option is-active" : "business-option"}
                     key={option.value}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => chooseBusinessType(option.value)}
                   >
-                    <button
-                      type="button"
-                      tabIndex={-1}
-                      className={activeIndex === index ? "business-option is-active" : "business-option"}
-                      onMouseDown={(event) => event.preventDefault()}
-                      onClick={() => chooseBusinessType(option.value)}
-                    >
-                      {option.label}
-                    </button>
+                    {option.label}
                   </li>
                 ))}
                 {showCustomOption && (
-                  <li role="option" aria-selected={true}>
-                    <button
-                      type="button"
-                      className="business-option business-option-custom"
-                      onMouseDown={(event) => event.preventDefault()}
-                      onClick={() => chooseBusinessType(query.trim())}
-                    >
-                      Use “{query.trim()}” as a custom business type
-                    </button>
+                  <li
+                    id={listboxId + "-custom-option"}
+                    role="option"
+                    aria-selected={true}
+                    className="business-option business-option-custom"
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => chooseBusinessType(query.trim())}
+                  >
+                    Use “{query.trim()}” as a custom business type
                   </li>
                 )}
               </ul>
