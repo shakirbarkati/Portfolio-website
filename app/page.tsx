@@ -157,7 +157,64 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </section>        </div>
+          </section>
+
+
+          <section id="experience" className="content-section content-section-experience">
+            <p className="eyebrow">PROFESSIONAL JOURNEY</p>
+            <h2>Experience shaped by real projects and people.</h2>
+            <p className="about-copy">
+              A path across web development, practical problem-solving, and teaching.
+            </p>
+            <div className="experience-list">
+              <article className="experience-item">
+                <div className="experience-meta">
+                  <span className="experience-number">01</span>
+                  <span className="experience-date">2023 – 2026</span>
+                </div>
+                <div className="experience-content">
+                  <h3>Junior Developer</h3>
+                  <p className="experience-company">Clouds Court</p>
+                  <ul>
+                    <li>Contributed to the development and improvement of web-based solutions.</li>
+                    <li>Worked on implementing interface features and practical application requirements.</li>
+                    <li>Collaborated with the team to turn project requirements into working features.</li>
+                  </ul>
+                </div>
+              </article>
+              <article className="experience-item">
+                <div className="experience-meta">
+                  <span className="experience-number">02</span>
+                  <span className="experience-date">Jan 2024 – Jun 2025</span>
+                </div>
+                <div className="experience-content">
+                  <h3>UI/UX & WordPress Developer</h3>
+                  <p className="experience-company">CreativeBird</p>
+                  <ul>
+                    <li>Worked on website interfaces and user-focused page layouts.</li>
+                    <li>Built and customized WordPress websites to match project requirements.</li>
+                    <li>Focused on responsive presentation and clear user experiences.</li>
+                  </ul>
+                </div>
+              </article>
+              <article className="experience-item">
+                <div className="experience-meta">
+                  <span className="experience-number">03</span>
+                  <span className="experience-date">2026 – Present</span>
+                </div>
+                <div className="experience-content">
+                  <h3>Web Development Teacher & Trainer</h3>
+                  <p className="experience-company">The Memon Institute of Future Learning</p>
+                  <ul>
+                    <li>Teach foundational and modern web development concepts.</li>
+                    <li>Guide learners through practical exercises and coding assignments.</li>
+                    <li>Encourage project-based learning and problem-solving skills.</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
       </section>
 
       <aside className="visual-panel" aria-label="Portrait and social links">
