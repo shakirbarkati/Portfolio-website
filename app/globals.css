@@ -5,13 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-navy: #14213d;
-  --color-teal: #20c7b7;
-  --color-coral: #ff6b4a;
-  --color-off-white: #f5f7fa;
-  --color-slate: #64748b;
-  --color-white: #ffffff;
-  --color-teal-hover: #20afa3;
+  --color-navy: var(--brand-navy);
+  --color-teal: var(--brand-teal);
+  --color-coral: var(--brand-coral);
+  --color-off-white: var(--brand-off-white);
+  --color-slate: var(--brand-slate);
+  --color-white: var(--brand-white);
+  --color-teal-hover: var(--brand-teal-hover);
   --text-portfolio-2xs: 9px;
   --text-portfolio-xs: 10px;
   --text-portfolio-sm: 11px;
@@ -26,24 +26,33 @@
 :root {
   color-scheme: light;
 
+  /* Primitive brand tokens */
+  --brand-navy: #14213d;
+  --brand-teal: #20c7b7;
+  --brand-coral: #ff6b4a;
+  --brand-off-white: #f5f7fa;
+  --brand-slate: #64748b;
+  --brand-white: #ffffff;
+  --brand-teal-hover: #20afa3;
+
   /* Semantic color tokens */
-  --surface-page: var(--color-off-white);
-  --surface-card: var(--color-white);
-  --text-primary: var(--color-navy);
-  --text-muted: var(--color-slate);
-  --accent-primary: var(--color-teal);
-  --accent-hover: var(--color-teal-hover);
-  --accent-secondary: var(--color-coral);
+  --surface-page: var(--brand-off-white);
+  --surface-card: var(--brand-white);
+  --text-primary: var(--brand-navy);
+  --text-muted: var(--brand-slate);
+  --accent-primary: var(--brand-teal);
+  --accent-hover: var(--brand-teal-hover);
+  --accent-secondary: var(--brand-coral);
   --border-subtle: rgba(20, 33, 61, 0.09);
 
   /* Typography tokens */
-  --type-2xs: var(--text-portfolio-2xs);
-  --type-xs: var(--text-portfolio-xs);
-  --type-sm: var(--text-portfolio-sm);
-  --type-base: var(--text-portfolio-base);
-  --type-md: var(--text-portfolio-md);
-  --type-lg: var(--text-portfolio-lg);
-  --type-brand: var(--text-portfolio-brand);
+  --type-2xs: 9px;
+  --type-xs: 10px;
+  --type-sm: 11px;
+  --type-base: 12px;
+  --type-md: 13px;
+  --type-lg: 14px;
+  --type-brand: 17px;
 
   /* Recurring spacing tokens (4px base scale) */
   --space-1: 4px;
