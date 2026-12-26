@@ -104,6 +104,9 @@ export default function Home() {
               A selection of websites and applications I have worked on. Explore the live projects below.
             </p>
             <ProjectShowcase />
+            <a className="hero-about-link projects-cta" href="#skills">
+              Skills
+            </a>
           </section>
 
 
@@ -157,6 +160,9 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            <a className="hero-about-link projects-cta" href="#experience">
+              Experience
+            </a>
           </section>
 
 
