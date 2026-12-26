@@ -173,7 +173,7 @@ a {
 }
 .content-section {
   display: flex;
-  min-height: calc(100svh - 88px);
+  min-height: calc(100svh - var(--section-anchor-offset));
   flex-direction: column;
   justify-content: center;
   padding: var(--section-padding-block) var(--content-gutter);
@@ -335,8 +335,8 @@ a {
   margin-top: var(--space-7);
 }
 .content-section-projects {
-  height: calc(100svh - 88px);
-  min-height: calc(100svh - 88px);
+  height: calc(100svh - var(--section-anchor-offset));
+  min-height: calc(100svh - var(--section-anchor-offset));
   justify-content: center;
   background: var(--surface-card);
   padding: var(--section-padding-block) var(--content-gutter);
@@ -1056,7 +1056,7 @@ a {
 
 /* Skills section — restrained styling aligned with the portfolio system. */
 .content-section-skills {
-  min-height: calc(100svh - 88px);
+  min-height: calc(100svh - var(--section-anchor-offset));
   justify-content: center;
   background: var(--surface-page);
 }
@@ -1196,7 +1196,7 @@ a {
 
 /* Experience section — compact timeline using the existing portfolio palette. */
 .content-section-experience {
-  min-height: calc(100svh - 88px);
+  min-height: calc(100svh - var(--section-anchor-offset));
   justify-content: center;
   background: var(--surface-card);
 }
@@ -1334,7 +1334,7 @@ a {
 /* Process section — clear, compact steps that reuse the portfolio tokens. */
 .content-section-process,
 .content-section-testimonials {
-  min-height: calc(100svh - 88px);
+  min-height: calc(100svh - var(--section-anchor-offset));
   justify-content: center;
 }
 
