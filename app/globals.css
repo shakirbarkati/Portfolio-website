@@ -1704,14 +1704,11 @@ a {
   display: block;
   width: 100%;
   padding: var(--space-3);
-  border: 0;
   border-radius: var(--radius-control);
-  background: transparent;
   color: var(--text-primary);
   cursor: pointer;
-  font: inherit;
   font-size: var(--type-sm);
-  text-align: left;
+  line-height: 1.5;
 }
 .business-option:hover,
 .business-option.is-active {
