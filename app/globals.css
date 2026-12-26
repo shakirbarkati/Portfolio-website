@@ -60,10 +60,10 @@
   /* Component geometry and elevation */
   --radius-control: 3px;
   --radius-pill: 999px;
-  --shadow-card-hover: var(--shadow-card-hover);
-  --shadow-dialog: var(--shadow-dialog);
-  --shadow-control: var(--shadow-control);
-  --shadow-control-active: var(--shadow-control-active);
+  --shadow-card-hover: 0 8px 22px rgba(20, 33, 61, 0.07);
+  --shadow-dialog: 0 18px 60px rgba(20, 33, 61, 0.18);
+  --shadow-control: 0 4px 14px rgba(20, 33, 61, 0.12);
+  --shadow-control-active: 0 5px 16px rgba(32, 199, 183, 0.2);
 
   /* Existing layout tokens */
   --background: var(--surface-page);
