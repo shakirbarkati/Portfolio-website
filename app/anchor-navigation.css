@@ -32,3 +32,9 @@
     scroll-padding-block: 0;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .content-scroll {
+    scroll-behavior: auto;
+  }
+}
