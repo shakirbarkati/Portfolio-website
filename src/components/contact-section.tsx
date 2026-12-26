@@ -166,7 +166,7 @@ export function ContactSection() {
 
           <div className="contact-field">
             <label htmlFor="contact-detail">Email or Phone</label>
-            <input id="contact-detail" name="contact" autoComplete="email" value={contact} onChange={(event) => setContact(event.target.value)} placeholder="you@example.com or +92..." aria-invalid={Boolean(errors.contact)} aria-describedby={errors.contact ? "contact-detail-error" : undefined} />
+            <input id="contact-detail" name="contact" autoComplete="off" value={contact} onChange={(event) => setContact(event.target.value)} placeholder="you@example.com or +92..." aria-invalid={Boolean(errors.contact)} aria-describedby={errors.contact ? "contact-detail-error" : undefined} />
             {errors.contact && <p className="field-error" id="contact-detail-error">{errors.contact}</p>}
           </div>
 
@@ -182,6 +182,7 @@ export function ContactSection() {
               aria-controls={listboxId}
               aria-activedescendant={isOpen && options[activeIndex] ? listboxId + "-option-" + activeIndex : isOpen && showCustomOption ? listboxId + "-custom-option" : undefined}
               autoComplete="off"
+              onBlur={() => setIsOpen(false)}
               value={query}
               onFocus={() => setIsOpen(true)}
               onChange={(event) => {
