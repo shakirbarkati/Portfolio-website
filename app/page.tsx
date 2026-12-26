@@ -7,6 +7,8 @@ import {
 } from "react-icons/fa6";
 import { SiteHeader } from "@/src/components/site-header";
 import { ProjectShowcase } from "@/src/components/project-showcase";
+import { ProcessSection } from "@/src/components/process-section";
+import { TestimonialsSection } from "@/src/components/testimonials-section";
 
 const socialLinks = [
   {
@@ -219,7 +221,13 @@ export default function Home() {
                 </div>
               </article>
             </div>
+            <a className="hero-about-link projects-cta" href="#process">
+              Process
+            </a>
           </section>
+
+          <ProcessSection />
+          <TestimonialsSection />
         </div>
       </section>
 
