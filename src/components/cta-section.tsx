@@ -44,13 +44,20 @@ export function CtaSection(): ReactNode {
             className="cta-arrow"
             viewBox="0 0 120 104"
             role="img"
-            aria-label="Arrow pointing towards Shakir’s portrait"
+            aria-label="Curved arrow pointing towards Shakir’s portrait"
           >
             <path
-              d="M12 18 C45 2 89 16 91 52 C92 69 82 79 68 83 M68 83 L86 83 M68 83 L76 66"
+              d="M105 13 C76 1 43 8 27 30 C10 54 20 79 48 85"
               fill="none"
               stroke="currentColor"
-              strokeWidth="4"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M48 85 L27 88 L34 67"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="5"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
