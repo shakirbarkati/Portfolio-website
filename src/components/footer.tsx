@@ -37,6 +37,9 @@ const footerLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
+// Keep the copyright year deterministic during static prerendering.
+const COPYRIGHT_YEAR = 2026;
+
 export function Footer() {
   return (
     <footer id="footer" className="site-footer" aria-label="Footer">
@@ -99,9 +102,7 @@ export function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <span>
-          © {new Date().getFullYear()} Shakir Barkati. All rights reserved.
-        </span>
+        <span>© {COPYRIGHT_YEAR} Shakir Barkati. All rights reserved.</span>
         <a href="#home">Back to top ↑</a>
       </div>
     </footer>
