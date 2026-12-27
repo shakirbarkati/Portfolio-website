@@ -20,11 +20,16 @@
   scroll-margin-block: 0;
 }
 
-/* On mobile the page returns to normal document scrolling and the header
-   remains in the document flow, so it needs no fixed-header offset. */
+/* On mobile, keep the header visible while the document scrolls to sections. */
 @media (max-width: 767px) {
   .content-panel {
     display: block;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
   }
 
   .content-scroll {
