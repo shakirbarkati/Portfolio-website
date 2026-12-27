@@ -41,7 +41,7 @@ export default function Home() {
         <div className="content-scroll">
           <section id="home" className="content-section">
             <p className="eyebrow hero-eyebrow">THINK. DESIGN. DEVELOP.</p>
-            <h1>Muhammad Shakir Barkati</h1>
+            <h1> Shakir Barkati</h1>
             <p className="hero-tagline">
               Your digital partner — understanding business workflows and
               turning them into practical digital solutions.
@@ -62,7 +62,7 @@ export default function Home() {
             <p className="eyebrow">A LITTLE ABOUT ME</p>
             <h2>I build around the way your business works.</h2>
             <p className="about-copy">
-              I’m Muhammad Shakir Barkati, an independent web developer and
+              I’m  Shakir Barkati, an independent web developer and
               business solutions partner. I believe good digital solutions
               start with understanding the people, processes, and everyday
               challenges behind a business.
@@ -242,7 +242,7 @@ export default function Home() {
       <aside className="visual-panel" aria-label="Portrait and social links">
         <Image
           src="/Professional LinkedIn Headshot.png"
-          alt="Portrait of Muhammad Shakir Barkati"
+          alt="Portrait of  Shakir Barkati"
           fill
           priority
           sizes="(max-width: 767px) 100vw, 45vw"

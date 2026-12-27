@@ -1785,7 +1785,7 @@ a {
 .content-section-cta h2 {
   max-width: 720px;
   color: var(--brand-white);
-  font-size: clamp(32px, 4.2vw, 54px);
+  font-size: clamp(32px, 4.2vw, 32px);
   line-height: 1.08;
 }
 .content-section-cta .cta-copy {
@@ -1833,10 +1833,10 @@ a {
 .cta-portrait-frame {
   width: 156px;
   overflow: hidden;
-  border: 2px solid var(--brand-teal);
-  border-radius: 48% 48% var(--radius-control) var(--radius-control);
-  background: color-mix(in srgb, var(--brand-white) 8%, transparent);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+  /* border: 2px solid var(--brand-teal); */
+  /* border-radius: 48% 48% var(--radius-control) var(--radius-control); */
+  /* background: color-mix(in srgb, var(--brand-white) 8%, transparent); */
+  /* box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22); */
 }
 .cta-portrait {
   display: block;
