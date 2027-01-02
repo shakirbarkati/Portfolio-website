@@ -1289,3 +1289,141 @@ a {
     font-size: 11px;
   }
 }
+
+
+/* Education section — formal study and technical learning timeline. */
+.content-section-education {
+  min-height: calc(100svh - 88px);
+  justify-content: center;
+  background: #f5f7fa;
+}
+
+.content-section-education h2 {
+  max-width: 590px;
+  margin: 0;
+  color: #14213d;
+  font-size: clamp(29px, 3.7vw, 46px);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.content-section-education .about-copy {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.education-list {
+  display: grid;
+  width: 100%;
+  max-width: 650px;
+  margin-top: 22px;
+  border-top: 1px solid rgba(20, 33, 61, 0.14);
+}
+
+.education-item {
+  display: grid;
+  grid-template-columns: 115px minmax(0, 1fr);
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(20, 33, 61, 0.14);
+}
+
+.education-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.education-number {
+  color: #20afa3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.education-date {
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.education-content {
+  min-width: 0;
+}
+
+.education-content h3 {
+  margin: 0;
+  color: #14213d;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.education-institute {
+  margin: 3px 0 6px;
+  color: #20afa3;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.education-content > p:last-child,
+.education-self-learning p {
+  margin: 0;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.education-self-learning {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 650px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-left: 3px solid #ff6b4a;
+  background: #ffffff;
+}
+
+.education-self-learning .education-number {
+  flex: 0 0 auto;
+  padding-top: 2px;
+}
+
+.education-self-learning strong {
+  color: #14213d;
+}
+
+@media (max-width: 767px) {
+  .content-section-education {
+    min-height: auto;
+    padding: var(--section-padding-block) var(--content-gutter);
+  }
+
+  .content-section-education h2 {
+    font-size: clamp(29px, 8vw, 40px);
+  }
+
+  .education-list {
+    margin-top: 20px;
+  }
+
+  .education-item {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 14px 0;
+  }
+
+  .education-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .education-self-learning {
+    gap: 10px;
+    padding: 12px;
+  }
+}
