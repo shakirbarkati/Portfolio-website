@@ -214,6 +214,55 @@ export default function Home() {
               </article>
             </div>
           </section>
+
+          <section id="education" className="content-section content-section-education">
+            <p className="eyebrow">EDUCATION & CONTINUOUS LEARNING</p>
+            <h2>Learning through formal study, training, and practice.</h2>
+            <p className="about-copy">
+              My learning journey combines formal education, focused technical training, and independent online study.
+            </p>
+
+            <div className="education-list">
+              <article className="education-item">
+                <div className="education-meta">
+                  <span className="education-number">01</span>
+                  <span className="education-date">2020 – 2026</span>
+                </div>
+                <div className="education-content">
+                  <h3>BA — Dars-e-Nizami</h3>
+                  <p className="education-institute">Tanzeem-ul-Madaris</p>
+                  <p>BA completed in 2026. Dars-e-Nizami studies are continuing; currently studying in 8th Darja. Any further degree equivalency remains subject to the relevant approval.</p>
+                </div>
+              </article>
+              <article className="education-item">
+                <div className="education-meta">
+                  <span className="education-number">02</span>
+                  <span className="education-date">2023</span>
+                </div>
+                <div className="education-content">
+                  <h3>AI Chatbot Training</h3>
+                  <p className="education-institute">Saylani Mass IT Training (SMIT)</p>
+                  <p>Completed AI chatbot training.</p>
+                </div>
+              </article>
+              <article className="education-item">
+                <div className="education-meta">
+                  <span className="education-number">03</span>
+                  <span className="education-date">2026</span>
+                </div>
+                <div className="education-content">
+                  <h3>Web Development Training</h3>
+                  <p className="education-institute">Saylani Mass IT Training (SMIT)</p>
+                  <p>Completed web development training.</p>
+                </div>
+              </article>
+            </div>
+
+            <div className="education-self-learning">
+              <span className="education-number">ONGOING</span>
+              <p><strong>Independent learning</strong> — I continue to develop my skills through online learning, YouTube tutorials, technical blogs, and hands-on self-study.</p>
+            </div>
+          </section>
         </div>
       </section>
 
