@@ -263,6 +263,52 @@ export default function Home() {
               <p><strong>Independent learning</strong> — I continue to develop my skills through online learning, YouTube tutorials, technical blogs, and hands-on self-study.</p>
             </div>
           </section>
+          
+
+          <section id="why-work-with-me" className="content-section content-section-why">
+            <div className="why-intro">
+              <p className="eyebrow">WHY WORK WITH ME</p>
+              <h2>More than development. A partner who understands the work behind it.</h2>
+              <p className="about-copy">
+                I bring practical project experience, a business-first mindset, and a clear approach to building digital solutions around your needs.
+              </p>
+            </div>
+            <div className="why-grid">
+              <article className="why-card why-card-featured">
+                <span className="why-number">01</span>
+                <h3>Business before code</h3>
+                <p>I take time to understand your goals, workflows, and everyday challenges before shaping a solution.</p>
+              </article>
+              <article className="why-card">
+                <span className="why-number">02</span>
+                <h3>Practical project experience</h3>
+                <p>Experience across web development, WordPress projects, user interfaces, and working with teams.</p>
+              </article>
+              <article className="why-card">
+                <span className="why-number">03</span>
+                <h3>Solutions shaped around you</h3>
+                <p>Your requirements guide the approach, features, and tools — not a one-size-fits-all template.</p>
+              </article>
+              <article className="why-card">
+                <span className="why-number">04</span>
+                <h3>Clear communication</h3>
+                <p>Understandable updates, practical discussions, and alignment on expectations throughout the project.</p>
+              </article>
+              <article className="why-card">
+                <span className="why-number">05</span>
+                <h3>Care for quality</h3>
+                <p>Attention to usability, responsive layouts, testing, and maintainable implementation.</p>
+              </article>
+              <article className="why-card">
+                <span className="why-number">06</span>
+                <h3>Support with clarity</h3>
+                <p>Handover and any ongoing support are discussed clearly, so you know what to expect.</p>
+              </article>
+            </div>
+            <a className="why-cta" href="mailto:shakirbarkati313@gmail.com?subject=Let%27s%20Discuss%20My%20Project">
+              Let’s discuss your project <span aria-hidden="true">↗</span>
+            </a>
+          </section>
         </div>
       </section>
 
