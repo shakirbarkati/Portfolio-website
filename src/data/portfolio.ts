@@ -1,6 +1,5 @@
 import {
   BarChart3,
-  Code2,
   Database,
   Layers3,
   MonitorSmartphone,
