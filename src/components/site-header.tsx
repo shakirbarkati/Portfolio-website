@@ -6,7 +6,7 @@ const navigation = [
   { label: "Services", href: "#what-i-do" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "mailto:shakirbarkati313@gmail.com?subject=Project%20Enquiry" },
 ];
 
 export function SiteHeader() {
