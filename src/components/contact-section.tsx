@@ -37,7 +37,7 @@ function getFieldError(field: FieldName, value: string) {
   if (field === "email") {
     if (!trimmedValue) return "Please enter your email address.";
     if (trimmedValue.length > 254) return "Email must be 254 characters or fewer.";
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(trimmedValue)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedValue)) {
       return "Enter a valid email address, such as name@example.com.";
     }
   }
