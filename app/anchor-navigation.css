@@ -28,6 +28,12 @@
     scroll-padding-block: 0;
   }
 
+  /* Let the closing CTA use its content height so it doesn't create a blank
+     viewport-sized block immediately before the footer. */
+  .content-section-cta {
+    min-height: auto;
+  }
+
   .content-section,
   .site-footer {
     scroll-margin-block: 0;
