@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Compass, Home } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
@@ -14,7 +13,7 @@ export default function NotFound() {
           <Link href="/" aria-label="Shakir Barkati home" className="flex items-center gap-3">
             <span className="relative size-11 overflow-hidden rounded-xl bg-white ring-1 ring-navy/10">
               <Image
-                src="/images/shakirbarkati.jpg"
+                src="/shakirbarkati.jpg"
                 alt="Shakir Barkati"
                 fill
                 sizes="44px"
@@ -58,24 +57,21 @@ export default function NotFound() {
               The link may be incorrect, or the page may have been moved or removed. You can head back to the homepage to explore my work and services.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="h-12 rounded-full px-6">
-                <Link href="/">
-                  <Home className="size-4" />
-                  Return to homepage
-                  <ArrowUpRight className="size-4" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="h-12 rounded-full border-navy/15 bg-white px-6"
+              <Link
+                href="/"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
-                <Link href="/#projects">
-                  <ArrowLeft className="size-4" />
-                  Explore projects
-                </Link>
-              </Button>
+                <Home className="size-4" />
+                Return to homepage
+                <ArrowUpRight className="size-4" />
+              </Link>
+              <Link
+                href="/#projects"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-navy/15 bg-white px-6 text-sm font-medium text-navy transition-colors hover:bg-off-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
+              >
+                <ArrowLeft className="size-4" />
+                Explore projects
+              </Link>
             </div>
           </div>
 
