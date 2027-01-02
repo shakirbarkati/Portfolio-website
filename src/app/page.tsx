@@ -104,7 +104,7 @@ export default function Home() {
               A selection of websites and applications I have worked on. Explore the live projects below.
             </p>
             <ProjectShowcase />
-            <a className="section-next-link" href="#skills">Explore Skills &amp; Technologies <span aria-hidden="true">→</span></a>
+            <a className="section-next-link" href="#skills">Explore Skills &amp; Technologies</a>
           </section>
 
 
@@ -158,7 +158,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <a className="section-next-link" href="#experience">Explore Professional Journey <span aria-hidden="true">→</span></a>
+            <a className="section-next-link" href="#experience">Explore Professional Journey</a>
           </section>
 
 
@@ -215,7 +215,7 @@ export default function Home() {
                 </div>
               </article>
             </div>
-            <a className="section-next-link" href="#education">Explore Education &amp; Continuous Learning <span aria-hidden="true">→</span></a>
+            <a className="section-next-link" href="#education">Explore Education &amp; Continuous Learning</a>
           </section>
 
           <section id="education" className="content-section content-section-education">
@@ -265,7 +265,7 @@ export default function Home() {
               <span className="education-number">ONGOING</span>
               <p><strong>Independent learning</strong> — I continue to develop my skills through online learning, YouTube tutorials, technical blogs, and hands-on self-study.</p>
             </div>
-            <a className="section-next-link" href="#why-work-with-me">Why Work With Me <span aria-hidden="true">→</span></a>
+            <a className="section-next-link" href="#why-work-with-me">Why Work With Me</a>
           </section>
           
 
