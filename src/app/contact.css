@@ -66,6 +66,27 @@
 .contact-field select:focus,
 .contact-field textarea:focus { border-color: #20afa3; box-shadow: 0 0 0 2px rgba(32, 199, 183, 0.13); }
 .contact-field-full { grid-column: 1 / -1; }
+.contact-error {
+  display: block;
+  min-height: 13px;
+  color: #c65345;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.contact-error:empty { visibility: hidden; }
+.contact-field input[aria-invalid="true"],
+.contact-field select[aria-invalid="true"],
+.contact-field textarea[aria-invalid="true"] {
+  border-color: #d96b5d;
+  box-shadow: 0 0 0 2px rgba(255, 107, 74, 0.12);
+}
+.contact-field input[aria-invalid="true"]:focus,
+.contact-field select[aria-invalid="true"]:focus,
+.contact-field textarea[aria-invalid="true"]:focus {
+  border-color: #d96b5d;
+  box-shadow: 0 0 0 2px rgba(255, 107, 74, 0.18);
+}
 .contact-submit {
   display: inline-flex;
   min-height: 43px;
