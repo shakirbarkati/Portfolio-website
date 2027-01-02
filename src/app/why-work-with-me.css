@@ -1,0 +1,71 @@
+/* Why Work With Me refinements: balanced heading and restrained card motion. */
+.content-section-why .why-heading {
+  display: grid;
+  gap: 0.08em;
+  max-width: 590px;
+  font-size: clamp(30px, 3.7vw, 46px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.content-section-why .why-heading span {
+  display: block;
+}
+
+.why-card {
+  box-shadow: 0 0 0 rgba(32, 199, 183, 0);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+  animation: why-card-enter 480ms both;
+}
+
+.why-card:nth-child(2) { animation-delay: 55ms; }
+.why-card:nth-child(3) { animation-delay: 110ms; }
+.why-card:nth-child(4) { animation-delay: 165ms; }
+.why-card:nth-child(5) { animation-delay: 220ms; }
+.why-card:nth-child(6) { animation-delay: 275ms; }
+
+.why-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(32, 199, 183, 0.62);
+  background-color: rgba(255, 255, 255, 0.075);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14), 0 0 14px rgba(32, 199, 183, 0.08);
+}
+
+.why-card-featured:hover {
+  background-color: rgba(32, 199, 183, 0.15);
+}
+
+@keyframes why-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .content-section-why .why-heading {
+    gap: 0.12em;
+    font-size: clamp(30px, 8vw, 40px);
+    line-height: 1.12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-card {
+    animation: none;
+    transition: none;
+  }
+
+  .why-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
