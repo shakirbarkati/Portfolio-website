@@ -1,7 +1,5 @@
 import nodemailer from "nodemailer";
 
-export const runtime = "nodejs";
-
 const businessTypes = new Set([
   "Other",
   "Fabric & Textiles",
