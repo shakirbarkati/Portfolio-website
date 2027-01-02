@@ -11,11 +11,7 @@ export default function NotFound() {
 
       <header className="relative z-10 border-b border-navy/10 bg-white/70">
         <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-          <Link
-            href="/"
-            aria-label="Shakir Barkati home"
-            className="flex items-center gap-3"
-          >
+          <Link href="/" aria-label="Shakir Barkati home" className="flex items-center gap-3">
             <span className="relative size-11 overflow-hidden rounded-xl bg-white ring-1 ring-navy/10">
               <Image
                 src="/images/shakirbarkati.jpg"
@@ -26,9 +22,7 @@ export default function NotFound() {
               />
             </span>
             <span>
-              <span className="block text-sm font-bold tracking-tight">
-                Shakir Barkati
-              </span>
+              <span className="block text-sm font-bold tracking-tight">Shakir Barkati</span>
               <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.16em] text-slate">
                 Think. Design. Develop.
               </span>
@@ -48,8 +42,7 @@ export default function NotFound() {
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:gap-16 lg:px-10">
           <div className="max-w-2xl">
             <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.2em] text-slate sm:text-xs">
-              Shakir Barkati <span className="mx-2 text-teal">/</span> Personal
-              Portfolio
+              Shakir Barkati <span className="mx-2 text-teal">/</span> Personal Portfolio
             </p>
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-coral/25 bg-coral/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-navy">
               <Compass className="size-4 text-coral" />
@@ -62,9 +55,7 @@ export default function NotFound() {
               This page isn&apos;t available.
             </h1>
             <p className="mt-5 max-w-lg text-sm leading-7 text-slate sm:text-base sm:leading-8">
-              The link may be incorrect, or the page may have been moved or
-              removed. You can head back to the homepage to explore my work and
-              services.
+              The link may be incorrect, or the page may have been moved or removed. You can head back to the homepage to explore my work and services.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-12 rounded-full px-6">
@@ -95,9 +86,7 @@ export default function NotFound() {
               <div className="flex items-center justify-between border-b border-navy/10 pb-5">
                 <div>
                   <p className="text-xs font-bold">Navigation check</p>
-                  <p className="mt-1 text-[10px] text-slate">
-                    A quick way back to the right place
-                  </p>
+                  <p className="mt-1 text-[10px] text-slate">A quick way back to the right place</p>
                 </div>
                 <span className="rounded-full bg-teal/10 px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide text-teal">
                   Route unavailable
@@ -117,12 +106,9 @@ export default function NotFound() {
                   <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate">
                     Where to next?
                   </p>
-                  <p className="mt-2 text-lg font-semibold">
-                    Explore Shakir Barkati&apos;s work.
-                  </p>
+                  <p className="mt-2 text-lg font-semibold">Explore Shakir Barkati&apos;s work.</p>
                   <p className="mt-2 text-xs leading-6 text-slate">
-                    Discover business solutions, selected projects, and services
-                    from the homepage.
+                    Discover business solutions, selected projects, and services from the homepage.
                   </p>
                 </div>
               </div>
@@ -136,9 +122,7 @@ export default function NotFound() {
 
       <footer className="relative z-10 border-t border-navy/10 bg-white/70">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[10px] text-slate sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-          <span>
-            © {new Date().getFullYear()} Shakir Barkati. All rights reserved.
-          </span>
+          <span>© {new Date().getFullYear()} Muhammad Shakir Barkati. All rights reserved.</span>
           <span>Think. Design. Develop. · @shakirbarkati</span>
         </div>
       </footer>
