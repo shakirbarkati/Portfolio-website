@@ -27,7 +27,9 @@
   max-width: 720px;
   margin-top: 25px;
 }
-.contact-form { min-width: 0; }
+.contact-form {
+  min-width: 0;
+}
 .contact-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -41,8 +43,13 @@
   font-size: 11px;
   font-weight: 700;
 }
-.contact-field > span > span:first-child:not(.contact-optional) { color: #20afa3; }
-.contact-optional { color: #94a3b8; font-weight: 500; }
+.contact-field > span > span:first-child:not(.contact-optional) {
+  color: #20afa3;
+}
+.contact-optional {
+  color: #94a3b8;
+  font-weight: 500;
+}
 .contact-field input,
 .contact-field select,
 .contact-field textarea {
@@ -58,14 +65,29 @@
   font-weight: 500;
 }
 .contact-field input,
-.contact-field select { min-height: 41px; padding: 0 11px; }
-.contact-field textarea { min-height: 112px; padding: 11px; resize: vertical; line-height: 1.6; }
+.contact-field select {
+  min-height: 41px;
+  padding: 0 11px;
+}
+.contact-field textarea {
+  min-height: 112px;
+  padding: 11px;
+  resize: vertical;
+  line-height: 1.6;
+}
 .contact-field input::placeholder,
-.contact-field textarea::placeholder { color: #94a3b8; }
+.contact-field textarea::placeholder {
+  color: #94a3b8;
+}
 .contact-field input:focus,
 .contact-field select:focus,
-.contact-field textarea:focus { border-color: #20afa3; box-shadow: 0 0 0 2px rgba(32, 199, 183, 0.13); }
-.contact-field-full { grid-column: 1 / -1; }
+.contact-field textarea:focus {
+  border-color: #20afa3;
+  box-shadow: 0 0 0 2px rgba(32, 199, 183, 0.13);
+}
+.contact-field-full {
+  grid-column: 1 / -1;
+}
 .contact-submit {
   display: inline-flex;
   min-height: 43px;
@@ -81,11 +103,24 @@
   font: inherit;
   font-size: 11px;
   font-weight: 800;
-  transition: background 180ms ease, border-color 180ms ease;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
 }
-.contact-submit:hover { border-color: #ff6b4a; background: #ff6b4a; }
-.contact-submit:focus-visible { outline: 2px solid #14213d; outline-offset: 4px; }
-.contact-form-note { margin: 10px 0 0; color: #64748b; font-size: 10px; line-height: 1.6; }
+.contact-submit:hover {
+  border-color: #ff6b4a;
+  background: #ff6b4a;
+}
+.contact-submit:focus-visible {
+  outline: 2px solid #14213d;
+  outline-offset: 4px;
+}
+.contact-form-note {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.6;
+}
 .contact-details {
   display: flex;
   flex-direction: column;
@@ -94,44 +129,105 @@
   padding: 17px 0 0 18px;
   border-left: 1px solid rgba(20, 33, 61, 0.14);
 }
-.contact-details > div { display: grid; gap: 7px; }
-.contact-detail-label { color: #20afa3; font-size: 9px; font-weight: 800; letter-spacing: 0.16em; }
-.contact-details a { color: #14213d; font-size: 11px; font-weight: 700; overflow-wrap: anywhere; }
-.contact-details a:hover { color: #20afa3; }
+.contact-details > div {
+  display: grid;
+  gap: 7px;
+}
+.contact-detail-label {
+  color: #20afa3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+.contact-details a {
+  color: #14213d;
+  font-size: 11px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.contact-details a:hover {
+  color: #20afa3;
+}
 .contact-quick-note {
   width: 100%;
   margin-top: 1px;
-  padding: 14px 13px;
+  padding: 10px;
   border: 1px solid rgba(32, 199, 183, 0.32);
   border-left: 3px solid #20c7b7;
   background: rgba(32, 199, 183, 0.075);
 }
-.contact-quick-label { color: #20afa3; font-size: 9px; font-weight: 800; letter-spacing: 0.13em; }
-.contact-quick-note p { margin: 8px 0 11px; color: #526176; font-size: 11px; line-height: 1.65; }
+.contact-quick-label {
+  color: #20afa3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+.contact-quick-note p {
+  margin: 8px 0 11px;
+  color: #526176;
+  font-size: 11px;
+  line-height: 1.65;
+}
 .contact-quick-note a {
   display: inline-flex;
   min-height: 31px;
   align-items: center;
   gap: 9px;
-  padding: 0 10px;
-  background: #20c7b7;
+  padding: 5px 10px;
+  background: #ff6b4a;
   color: #14213d;
   font-size: 10px;
   font-weight: 800;
 }
-.contact-quick-note a:hover { background: #ff6b4a; }
-.contact-quick-note a:focus-visible { outline: 2px solid #14213d; outline-offset: 3px; }
+.contact-quick-note a:hover {
+  background: #20afa3;
+  color: #14213d;
+}
+.contact-quick-note a:focus-visible {
+  outline: 2px solid #14213d;
+  outline-offset: 3px;
+}
 @media (max-width: 767px) {
-  .content-section-contact { min-height: auto; padding: var(--section-padding-block) var(--content-gutter); }
-  .content-section-contact h2 { font-size: clamp(29px, 8vw, 40px); }
-  .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 25px; margin-top: 22px; }
-  .contact-fields { gap: 13px 10px; }
-  .contact-field { font-size: 10px; }
-  .contact-field input, .contact-field select, .contact-field textarea { font-size: 11px; }
-  .contact-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 17px 0 0; border-top: 1px solid rgba(20, 33, 61, 0.14); border-left: 0; }
-  .contact-quick-note { grid-column: 1 / -1; }
+  .content-section-contact {
+    min-height: auto;
+    padding: var(--section-padding-block) var(--content-gutter);
+  }
+  .content-section-contact h2 {
+    font-size: clamp(29px, 8vw, 40px);
+  }
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+    margin-top: 22px;
+  }
+  .contact-fields {
+    gap: 13px 10px;
+  }
+  .contact-field {
+    font-size: 10px;
+  }
+  .contact-field input,
+  .contact-field select,
+  .contact-field textarea {
+    font-size: 11px;
+  }
+  .contact-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 17px 0 0;
+    border-top: 1px solid rgba(20, 33, 61, 0.14);
+    border-left: 0;
+  }
+  .contact-quick-note {
+    grid-column: 1 / -1;
+  }
 }
 @media (max-width: 380px) {
-  .contact-fields { grid-template-columns: minmax(0, 1fr); }
-  .contact-field-full { grid-column: auto; }
+  .contact-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-field-full {
+    grid-column: auto;
+  }
 }

@@ -17,8 +17,12 @@ export function ContactSection() {
       ["Project discussion", formData.get("discussion") || "Not provided"],
     ];
 
-    const body = fields.map(([label, value]) => `${label}:\n${value}`).join("\n\n");
-    const subject = encodeURIComponent("New Project Enquiry — Portfolio Website");
+    const body = fields
+      .map(([label, value]) => `${label}:\n${value}`)
+      .join("\n\n");
+    const subject = encodeURIComponent(
+      "New Project Enquiry — Portfolio Website",
+    );
     window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${encodeURIComponent(body)}`;
   }
 
@@ -38,15 +42,33 @@ export function ContactSection() {
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="contact-fields">
             <label className="contact-field">
-              <span>Your name <span aria-hidden="true">*</span></span>
-              <input name="name" type="text" autoComplete="name" placeholder="Full name" required />
+              <span>
+                Your name <span aria-hidden="true">*</span>
+              </span>
+              <input
+                name="name"
+                type="text"
+                autoComplete="name"
+                placeholder="Full name"
+                required
+              />
             </label>
             <label className="contact-field">
-              <span>Email address <span aria-hidden="true">*</span></span>
-              <input name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+              <span>
+                Email address <span aria-hidden="true">*</span>
+              </span>
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                required
+              />
             </label>
             <label className="contact-field contact-field-full">
-              <span>Business type <span aria-hidden="true">*</span></span>
+              <span>
+                Business type <span aria-hidden="true">*</span>
+              </span>
               <select name="businessType" defaultValue="Other" required>
                 <option>Other</option>
                 <option>Fabric & Textiles</option>
@@ -65,30 +87,49 @@ export function ContactSection() {
               </select>
             </label>
             <label className="contact-field contact-field-full">
-              <span>Project discussion <span className="contact-optional">(optional)</span></span>
-              <textarea name="discussion" rows={3} placeholder="Briefly describe what you need help with..." />
+              <span>
+                Project discussion{" "}
+                <span className="contact-optional">(optional)</span>
+              </span>
+              <textarea
+                name="discussion"
+                rows={3}
+                placeholder="Briefly describe what you need help with..."
+              />
             </label>
           </div>
-          <button className="contact-submit" type="submit">Prepare Email Enquiry <span aria-hidden="true">↗</span></button>
+          <button className="contact-submit" type="submit">
+            Prepare Email Enquiry <span aria-hidden="true">↗</span>
+          </button>
           <p className="contact-form-note">
-            This form prepares an email in your email application. Review it there
-            and press Send to submit your enquiry.
+            This form prepares an email in your email application. Review it
+            there and press Send to submit your enquiry.
           </p>
         </form>
 
-        <aside className="contact-details" aria-label="Other ways to get in touch">
+        <aside
+          className="contact-details"
+          aria-label="Other ways to get in touch"
+        >
           <div>
             <span className="contact-detail-label">EMAIL</span>
             <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
           </div>
           <div>
             <span className="contact-detail-label">WHATSAPP</span>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              Chat on WhatsApp
+            </a>
           </div>
           <div className="contact-quick-note">
             <span className="contact-quick-label">QUICK CONVERSATION</span>
-            <p>Prefer a quick conversation? Send a message and share what you have in mind. I’ll be happy to discuss your idea.</p>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Message me on WhatsApp <span aria-hidden="true">↗</span></a>
+            <p>
+              Prefer a quick conversation? Send a message and share what you
+              have in mind. I’ll be happy to discuss your idea.
+            </p>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              Message me on WhatsApp
+            </a>
           </div>
         </aside>
       </div>
