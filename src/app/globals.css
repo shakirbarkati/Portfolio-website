@@ -1427,3 +1427,51 @@ a {
     padding: 12px;
   }
 }
+
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .site-header {
+    gap: 12px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .main-navigation {
+    gap: 10px;
+  }
+
+  .main-navigation a {
+    font-size: 10px;
+  }
+
+  .header-signature {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-header {
+    gap: 10px;
+  }
+
+  .main-navigation {
+    max-width: 58%;
+    min-width: 0;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .main-navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  .main-navigation a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
