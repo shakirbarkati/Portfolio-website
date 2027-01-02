@@ -272,7 +272,7 @@ export default function Home() {
           <section id="why-work-with-me" className="content-section content-section-why">
             <div className="why-intro">
               <p className="eyebrow">WHY WORK WITH ME</p>
-              <h2>More than development. A partner who understands the work behind it.</h2>
+              <h2 className="why-heading"><span>More than development.</span><span>A partner for your business.</span></h2>
               <p className="about-copy">
                 I bring practical project experience, a business-first mindset, and a clear approach to building digital solutions around your needs.
               </p>
