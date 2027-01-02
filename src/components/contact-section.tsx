@@ -166,7 +166,6 @@ export function ContactSection() {
           scalar: 0.85,
           origin: { x: 0.5, y: 0.58 },
           colors: ["#14213D", "#20C7B7", "#FF6B4A", "#F5F7FA"],
-          resize: true,
           useWorker: true,
           disableForReducedMotion: true,
           zIndex: 9999,
