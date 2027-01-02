@@ -12,7 +12,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {\n  metadataBase: new URL("https://shakirbarkati.vercel.app"),
+export const metadata: Metadata = {
+  metadataBase: new URL("https://shakirbarkati.vercel.app"),
   title: "Shakir Barkati",
   description: "Web Developer & Designer",
 };
