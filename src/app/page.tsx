@@ -7,6 +7,7 @@ import {
 } from "react-icons/fa6";
 import { SiteHeader } from "@/components/site-header";
 import { ProjectShowcase } from "@/components/project-showcase";
+import { ContactSection } from "@/components/contact-section";
 
 const socialLinks = [
   {
@@ -517,6 +518,8 @@ export default function Home() {
               Discuss Your Project
             </a>
           </section>
+
+          <ContactSection />
         </div>
       </section>
 
