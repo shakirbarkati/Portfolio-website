@@ -460,6 +460,63 @@ export default function Home() {
               Let’s discuss your project <span aria-hidden="true">↗</span>
             </a>
           </section>
+
+          <section id="faq" className="content-section content-section-faq">
+            <p className="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+            <h2>Clear answers before we get started.</h2>
+            <p className="about-copy">
+              A few useful details about working together, project planning, payments, and support.
+            </p>
+
+            <div className="faq-list">
+              <details className="faq-item">
+                <summary className="faq-question">What types of projects do you work on?</summary>
+                <div className="faq-answer">
+                  I build custom CRM systems, business dashboards, web applications, business management tools, e-commerce websites, and WordPress websites, themes, and plugins. We can discuss your requirements to identify the right solution.
+                </div>
+              </details>
+              <details className="faq-item">
+                <summary className="faq-question">How do you calculate project pricing?</summary>
+                <div className="faq-answer">
+                  Pricing is project-based. I first understand your business needs, required features, scope, and expected timeline. After that, I share a proposed scope and estimate before any work begins.
+                </div>
+              </details>
+              <details className="faq-item">
+                <summary className="faq-question">How are project payments handled?</summary>
+                <div className="faq-answer">
+                  Payments are arranged in agreed milestones: 30% to begin, followed by 20%, 20%, 20%, and the final 10% before handover. The milestone plan and deliverables are confirmed with you before the project starts.
+                </div>
+              </details>
+              <details className="faq-item">
+                <summary className="faq-question">Do you work with clients outside Pakistan?</summary>
+                <div className="faq-answer">
+                  Yes. I can collaborate remotely with businesses and teams in Pakistan and internationally. Project communication, updates, and meetings can be arranged online.
+                </div>
+              </details>
+              <details className="faq-item">
+                <summary className="faq-question">Will I receive training after the project is completed?</summary>
+                <div className="faq-answer">
+                  Yes, when the solution requires it, I provide a recorded walkthrough and live training to help you understand the main features and day-to-day use of your system.
+                </div>
+              </details>
+              <details className="faq-item">
+                <summary className="faq-question">What support is included after delivery?</summary>
+                <div className="faq-answer">
+                  The project includes 15 days of post-delivery support for issues related to the delivered work. Further maintenance, new features, or ongoing support can be arranged separately.
+                </div>
+              </details>
+              <details className="faq-item">
+                <summary className="faq-question">How can I discuss my project or request a quote?</summary>
+                <div className="faq-answer">
+                  Send a short description of your business, the problem you want to solve, and the features you have in mind. I’ll review the details and get back to you to discuss the next steps.
+                </div>
+              </details>
+            </div>
+
+            <a className="faq-contact-link" href="mailto:shakirbarkati313@gmail.com?subject=Project%20Enquiry">
+              Discuss Your Project
+            </a>
+          </section>
         </div>
       </section>
 
