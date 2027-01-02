@@ -218,14 +218,16 @@ export default function Home() {
       </section>
 
       <aside className="visual-panel" aria-label="Portrait and social links">
-        <Image
-          src="/Professional LinkedIn Headshot.png"
-          alt="Portrait of Muhammad Shakir Barkati"
-          fill
-          priority
-          sizes="(max-width: 767px) 100vw, 45vw"
-          className="portrait-image"
-        />
+        <div className="portrait-frame">
+          <Image
+            src="/Professional LinkedIn Headshot.png"
+            alt="Portrait of Muhammad Shakir Barkati"
+            fill
+            priority
+            sizes="(max-width: 767px) 100vw, 45vw"
+            className="portrait-image"
+          />
+        </div>
         <div className="social-rail" aria-label="Social media links">
           {socialLinks.map(({ label, href, icon: Icon }) => (
             <a
