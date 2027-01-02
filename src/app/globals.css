@@ -778,6 +778,10 @@ a {
   overflow: hidden;
   background: #14213d;
 }
+.portrait-frame {
+  position: absolute;
+  inset: 0;
+}
 .portrait-image {
   object-fit: cover;
   object-position: center;
