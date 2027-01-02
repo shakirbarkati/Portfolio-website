@@ -1637,3 +1637,51 @@ a {
     min-height: 0;
   }
 }
+
+
+/* In-page navigation links connecting the main portfolio sections. */
+.section-next-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 10px 0;
+  border-bottom: 1px solid #20c7b7;
+  color: #14213d;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.5;
+  transition: color 0.18s ease, gap 0.18s ease;
+}
+
+.section-next-link span {
+  color: #20afa3;
+  font-size: 16px;
+  transition: transform 0.18s ease;
+}
+
+.section-next-link:hover {
+  gap: 19px;
+  color: #20afa3;
+}
+
+.section-next-link:hover span {
+  transform: translateX(3px);
+}
+
+.section-next-link:focus-visible {
+  outline: 2px solid #20c7b7;
+  outline-offset: 4px;
+}
+
+.content-section-why .section-next-link {
+  color: #f5f7fa;
+}
+
+@media (max-width: 767px) {
+  .section-next-link {
+    margin-top: 18px;
+    font-size: 11px;
+  }
+}
