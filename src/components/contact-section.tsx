@@ -13,11 +13,8 @@ export function ContactSection() {
     const fields = [
       ["Name", formData.get("name")],
       ["Email", formData.get("email")],
-      ["Company", formData.get("company") || "Not provided"],
-      ["Country", formData.get("country")],
-      ["Service", formData.get("service")],
-      ["Estimated budget", formData.get("budget") || "Not specified"],
-      ["Project details", formData.get("details")],
+      ["Business type", formData.get("businessType")],
+      ["Project discussion", formData.get("discussion") || "Not provided"],
     ];
 
     const body = fields.map(([label, value]) => `${label}:\n${value}`).join("\n\n");
@@ -48,42 +45,28 @@ export function ContactSection() {
               <span>Email address <span aria-hidden="true">*</span></span>
               <input name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
             </label>
-            <label className="contact-field">
-              <span>Company <span className="contact-optional">(optional)</span></span>
-              <input name="company" type="text" autoComplete="organization" placeholder="Company or business name" />
-            </label>
-            <label className="contact-field">
-              <span>Country <span aria-hidden="true">*</span></span>
-              <input name="country" type="text" autoComplete="country-name" placeholder="Your country" required />
-            </label>
-            <label className="contact-field">
-              <span>Service required <span aria-hidden="true">*</span></span>
-              <select name="service" defaultValue="" required>
-                <option value="" disabled>Select a service</option>
-                <option>Custom CRM System</option>
-                <option>Business Dashboard</option>
-                <option>Custom Web Application</option>
-                <option>Business Management System</option>
-                <option>E-commerce Website</option>
-                <option>WordPress Development</option>
-                <option>Other / Not sure yet</option>
-              </select>
-            </label>
-            <label className="contact-field">
-              <span>Estimated budget <span className="contact-optional">(optional)</span></span>
-              <select name="budget" defaultValue="">
-                <option value="">Select a range (optional)</option>
-                <option>Under $250</option>
-                <option>$250–$500</option>
-                <option>$500–$1,000</option>
-                <option>$1,000–$3,000</option>
-                <option>$3,000+</option>
-                <option>Not sure yet</option>
+            <label className="contact-field contact-field-full">
+              <span>Business type <span aria-hidden="true">*</span></span>
+              <select name="businessType" defaultValue="Other" required>
+                <option>Other</option>
+                <option>Fabric & Textiles</option>
+                <option>Fashion & Apparel</option>
+                <option>Jewelry</option>
+                <option>Electronics</option>
+                <option>Food & Beverage</option>
+                <option>Health & Beauty</option>
+                <option>Home & Furniture</option>
+                <option>Automotive</option>
+                <option>Construction & Real Estate</option>
+                <option>Education & Training</option>
+                <option>Retail & Wholesale</option>
+                <option>Professional Services</option>
+                <option>Technology & Software</option>
               </select>
             </label>
             <label className="contact-field contact-field-full">
-              <span>Project details <span aria-hidden="true">*</span></span>
-              <textarea name="details" rows={5} placeholder="What are you looking to build, and what problem should it solve?" required />
+              <span>Project discussion <span className="contact-optional">(optional)</span></span>
+              <textarea name="discussion" rows={3} placeholder="Briefly describe what you need help with..." />
             </label>
           </div>
           <button className="contact-submit" type="submit">Prepare Email Enquiry <span aria-hidden="true">↗</span></button>
@@ -102,7 +85,11 @@ export function ContactSection() {
             <span className="contact-detail-label">WHATSAPP</span>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
           </div>
-          <p>Prefer a quick conversation? Send a message and share what you have in mind.</p>
+          <div className="contact-quick-note">
+            <span className="contact-quick-label">QUICK CONVERSATION</span>
+            <p>Prefer a quick conversation? Send a message and share what you have in mind. I’ll be happy to discuss your idea.</p>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Message me on WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
         </aside>
       </div>
     </section>
