@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type ImageCarouselProps = {
@@ -10,7 +11,11 @@ type ImageCarouselProps = {
   intervalMs?: number;
 };
 
-export function ImageCarousel({
+export function ImageCarousel(props: ImageCarouselProps) {
+  return <ImageCarouselContent key={JSON.stringify(props.images)} {...props} />;
+}
+
+function ImageCarouselContent({
   images,
   alt,
   className = "",
@@ -51,11 +56,6 @@ export function ImageCarousel({
   }, [hasMultipleImages]);
 
   useEffect(() => {
-    setCurrentIndex(0);
-    if (viewportRef.current) viewportRef.current.scrollTo({ left: 0 });
-  }, [images]);
-
-  useEffect(() => {
     if (!autoPlay || !hasMultipleImages || isInteracting) return;
     intervalRef.current = setInterval(() => {
       setCurrentIndex((index) => {
@@ -87,10 +87,13 @@ export function ImageCarousel({
       <div className="image-carousel-viewport" ref={viewportRef} onScroll={syncCurrentIndex} aria-live="off">
         {images.map((image, index) => (
           <div className="image-carousel-slide" key={image + index}>
-            <img
+            <Image
               className={index === currentIndex ? "image-carousel-image is-active" : "image-carousel-image"}
               src={image}
               alt={alt + " — image " + (index + 1)}
+              width={1200}
+              height={800}
+              sizes="(max-width: 768px) 100vw, 50vw"
             />
           </div>
         ))}

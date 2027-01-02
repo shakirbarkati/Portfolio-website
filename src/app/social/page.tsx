@@ -1,15 +1,8 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Facebook,
-  Github,
-  Instagram,
-  Linkedin,
-  Twitter,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
+import { FaFacebookF, FaGithub, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 
 const profiles = [
   {
@@ -17,7 +10,7 @@ const profiles = [
     handle: "shakir-barkati-27331427b",
     detail: "Professional network",
     href: "https://linkedin.com/in/shakir-barkati-27331427b",
-    icon: Linkedin,
+    icon: FaLinkedinIn,
     accent: "bg-[#0A66C2]/10 text-[#0A66C2]",
   },
   {
@@ -25,7 +18,7 @@ const profiles = [
     handle: "@shakirbarkati",
     detail: "Code & projects",
     href: "https://github.com/shakirbarkati",
-    icon: Github,
+    icon: FaGithub,
     accent: "bg-navy/5 text-navy",
   },
   {
@@ -33,7 +26,7 @@ const profiles = [
     handle: "@shakirbarkati.dev",
     detail: "Social updates",
     href: "https://www.instagram.com/shakirbarkati.dev/",
-    icon: Instagram,
+    icon: FaInstagram,
     accent: "bg-[#C13584]/10 text-[#C13584]",
   },
   {
@@ -41,7 +34,7 @@ const profiles = [
     handle: "shakirbarkati.dev313",
     detail: "Community",
     href: "https://www.facebook.com/shakirbarkati.dev313",
-    icon: Facebook,
+    icon: FaFacebookF,
     accent: "bg-[#1877F2]/10 text-[#1877F2]",
   },
   {
@@ -49,12 +42,12 @@ const profiles = [
     handle: "@sh69441",
     detail: "Thoughts & conversations",
     href: "https://x.com/sh69441",
-    icon: Twitter,
+    icon: FaXTwitter,
     accent: "bg-navy/5 text-navy",
   },
 ];
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Social Media | Shakir Barkati",
   description:
     "Connect with Shakir Barkati across LinkedIn, GitHub, Instagram, Facebook and X.",
@@ -64,7 +57,7 @@ export const metadata = {
     description: "All official social profiles of Shakir Barkati in one place.",
     url: "/social",
     type: "profile",
-    images: [{ url: "/images/shakirbarkati.jpg", alt: "Shakir Barkati" }],
+    images: [{ url: "/shakirbarkati.jpg", alt: "Shakir Barkati" }],
   },
 };
 
@@ -75,7 +68,7 @@ export default function SocialPage() {
         <div className="mx-auto flex min-h-[68px] w-full max-w-7xl items-center justify-between gap-5 px-5 sm:px-8 lg:px-10">
           <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Shakir Barkati home">
             <span className="relative size-10 overflow-hidden rounded-xl bg-white ring-1 ring-navy/10">
-              <Image src="/images/shakirbarkati.jpg" alt="Shakir Barkati" fill priority sizes="40px" className="object-cover" />
+              <Image src="/shakirbarkati.jpg" alt="Shakir Barkati" fill priority sizes="40px" className="object-cover" />
             </span>
             <span className="leading-tight">
               <span className="block text-sm font-bold tracking-tight">Shakir Barkati</span>
@@ -83,13 +76,16 @@ export default function SocialPage() {
             </span>
           </Link>
           <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
-            <Link className="text-sm text-slate transition-colors hover:text-navy" href="/#services">Services</Link>
-            <Link className="text-sm text-slate transition-colors hover:text-navy" href="/#approach">How I work</Link>
+            <Link className="text-sm text-slate transition-colors hover:text-navy" href="/#what-i-do">Services</Link>
+            <Link className="text-sm text-slate transition-colors hover:text-navy" href="/#experience">How I work</Link>
             <Link className="text-sm text-slate transition-colors hover:text-navy" href="/#about">About</Link>
           </nav>
-          <Button asChild size="sm" className="rounded-full px-5">
-            <Link href="/#contact">Let&apos;s talk <ArrowUpRight className="size-4" /></Link>
-          </Button>
+          <Link
+            href="mailto:shakirbarkati313@gmail.com?subject=Project%20Enquiry"
+            className="inline-flex h-7 items-center justify-center gap-1 rounded-full bg-primary px-5 text-[0.8rem] font-medium text-primary-foreground transition-colors hover:bg-primary/80"
+          >
+            Let&apos;s talk <ArrowUpRight className="size-4" />
+          </Link>
         </div>
       </header>
 
@@ -103,7 +99,7 @@ export default function SocialPage() {
             </div>
             <div className="flex items-center gap-5 sm:gap-6">
               <div className="relative size-24 shrink-0 overflow-hidden rounded-2xl border-4 border-white shadow-lg shadow-navy/10 sm:size-32 lg:size-36">
-                <Image src="/images/shakirbarkati.jpg" alt="Shakir Barkati" fill priority sizes="(max-width: 640px) 96px, 144px" className="object-cover" />
+                <Image src="/shakirbarkati.jpg" alt="Shakir Barkati" fill priority sizes="(max-width: 640px) 96px, 144px" className="object-cover" />
               </div>
               <div className="min-w-0">
                 <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-teal sm:text-xs">Think. Design. Develop.</p>
@@ -129,7 +125,7 @@ export default function SocialPage() {
               <span className="rounded-full bg-teal/10 px-3 py-1.5 text-[10px] font-semibold text-teal">Social links</span>
             </div>
             <div className="pt-1">
-              {profiles.map(({ name, handle, detail, href, icon: Icon, accent }, index) => (
+              {profiles.map(({ name, handle, detail, href, icon: Icon, accent }) => (
                 <Link
                   key={name}
                   href={href}
@@ -138,7 +134,7 @@ export default function SocialPage() {
                   className="group flex min-h-[66px] items-center gap-3 border-b border-navy/8 px-2 py-2 transition-colors last:border-b-0 hover:bg-teal/5 sm:min-h-[75px] sm:gap-4 sm:px-3"
                 >
                   <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${accent}`}>
-                    <Icon className="size-5" strokeWidth={1.8} />
+                    <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold">{name}</span>
@@ -154,7 +150,7 @@ export default function SocialPage() {
                 <p className="text-xs font-semibold">Have a project in mind?</p>
                 <p className="mt-1 text-[10px] text-white/60">Let&apos;s discuss what you need.</p>
               </div>
-              <Link href="/#contact" className="inline-flex items-center gap-2 text-xs font-semibold text-teal hover:text-white">
+              <Link href="mailto:shakirbarkati313@gmail.com?subject=Project%20Enquiry" className="inline-flex items-center gap-2 text-xs font-semibold text-teal hover:text-white">
                 Let&apos;s talk <ArrowUpRight className="size-4" />
               </Link>
             </div>
@@ -165,7 +161,7 @@ export default function SocialPage() {
       <footer className="shrink-0 border-t border-navy/10 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-3 text-[10px] text-slate sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
           <span className="font-medium text-navy">Shakir Barkati <span className="px-1 text-coral">·</span> Think. Design. Develop.</span>
-          <span>© {new Date().getFullYear()} Shakir Barkati. All rights reserved.</span>
+          <span>© 2027 Shakir Barkati. All rights reserved.</span>
         </div>
       </footer>
     </main>

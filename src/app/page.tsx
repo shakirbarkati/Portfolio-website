@@ -1,266 +1,551 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  BarChart3,
-  Check,
-  Code2,
-  Database,
-  Github,
-  Linkedin,
-  MessageCircle,
-  PackageCheck,
-  Workflow,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+  FaFacebookF,
+  FaGithub,
+  FaInstagram,
+  FaLinkedinIn,
+} from "react-icons/fa6";
 import { SiteHeader } from "@/components/site-header";
-import { faqs, process, projects, serviceHighlights, services, technologies, workingPrinciples } from "@/data/portfolio";
+import { ProjectShowcase } from "@/components/project-showcase";
 
-function SectionEyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="mb-4 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-slate">
-      <span className="h-px w-8 bg-coral" />
-      {children}
-    </p>
-  );
-}
+const socialLinks = [
+  {
+    label: "LinkedIn",
+    href: "https://linkedin.com/in/shakir-barkati-27331427b",
+    icon: FaLinkedinIn,
+  },
+  { label: "GitHub", href: "https://github.com/shakirbarkati", icon: FaGithub },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/shakirbarkati.dev/",
+    icon: FaInstagram,
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/shakirbarkati.dev313",
+    icon: FaFacebookF,
+  },
+];
 
 export default function Home() {
   return (
-    <main id="home" className="overflow-hidden bg-off-white text-navy">
-      <SiteHeader />
-
-      <section className="relative isolate">
-        <div className="pointer-events-none absolute -right-40 top-0 -z-10 size-[560px] rounded-full bg-teal/10 blur-3xl" />
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-10 lg:py-28">
-          <div className="relative z-10">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-teal/40 bg-white/80 px-4 py-2 text-[11px] font-semibold text-navy shadow-sm shadow-navy/5">
-              <span className="size-2 rounded-full bg-teal" />
-              Independent Web Developer & Business Solutions Partner
-            </div>
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-teal">Think. Design. Develop.</p>
-            <h1 className="max-w-3xl text-[clamp(2.8rem,6.2vw,5.5rem)] font-semibold leading-[1.04] tracking-[-0.06em]">
-              Better systems for <span className="text-slate">better business.</span>
-            </h1>
-            <p className="mt-7 max-w-xl text-base leading-8 text-slate sm:text-lg">
-              I help businesses simplify daily operations and solve practical problems through custom CRM systems, business dashboards and web applications.
+    <main className="portfolio-shell">
+      <section className="content-panel" aria-label="Portfolio content">
+        <SiteHeader />
+        <div className="content-scroll">
+          <section id="home" className="content-section">
+            <p className="eyebrow hero-eyebrow">THINK. DESIGN. DEVELOP.</p>
+            <h1>Muhammad Shakir Barkati</h1>
+            <p className="hero-tagline">
+              Your digital partner — understanding business workflows and
+              turning them into practical digital solutions.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="h-12 rounded-full px-6">
-                <Link href="#contact">Let&apos;s discuss your project <ArrowUpRight className="size-4" /></Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-navy/15 bg-white/70 px-6">
-                <Link href="#projects">Explore my work <ArrowRight className="size-4" /></Link>
-              </Button>
+            <div className="hero-divider" aria-hidden="true" />
+            <div
+              className="technology-list"
+              aria-label="Technologies I work with"
+            >
+              <p className="eyebrow">TECHNOLOGIES I WORK WITH</p>
+              <p className="technology-names">
+                HTML · CSS · JavaScript · TypeScript · React · Next.js ·
+                Tailwind CSS · PHP · WordPress · MongoDB
+              </p>
             </div>
-            <div className="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t border-navy/10 pt-6 text-xs font-medium text-slate">
-              <span className="flex items-center gap-2"><Check className="size-4 text-teal" /> Business-first thinking</span>
-              <span className="flex items-center gap-2"><Check className="size-4 text-teal" /> Clear communication</span>
-              <span className="flex items-center gap-2"><Check className="size-4 text-teal" /> Practical solutions</span>
-            </div>
-          </div>
+            <a className="hero-about-link" href="#about">
+              Get to Know Me
+            </a>
+          </section>
 
-          <div className="relative mx-auto w-full max-w-[560px] lg:ml-auto">
-            <div className="absolute -left-7 top-12 size-24 rounded-full border border-coral/35" />
-            <div className="absolute -bottom-8 -right-5 size-40 rounded-full bg-teal/15 blur-2xl" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-navy/10 bg-white p-3 shadow-[0_35px_100px_-48px_rgba(20,33,61,0.38)] sm:p-5">
-              <div className="flex items-center justify-between border-b border-navy/10 px-3 pb-4 pt-2">
-                <div>
-                  <p className="text-xs font-bold">A clearer way to work</p>
-                  <p className="mt-1 text-[10px] text-slate">Digital tools shaped around your business</p>
+          <section id="about" className="content-section content-section-about">
+            <p className="eyebrow">A LITTLE ABOUT ME</p>
+            <h2>I build around the way your business works.</h2>
+            <p className="about-copy">
+              I’m Muhammad Shakir Barkati, an independent web developer and
+              business solutions partner. I believe good digital solutions start
+              with understanding the people, processes, and everyday challenges
+              behind a business.
+            </p>
+            <p className="about-copy">
+              From custom CRM systems and business dashboards to web
+              applications and e-commerce websites, my focus is on turning
+              business needs into practical, reliable digital tools — not just
+              writing code.
+            </p>
+            <p className="about-copy">
+              My approach is simple: understand your business first, then shape
+              the right digital solution around its goals, workflows, and
+              people.
+            </p>
+            <p className="about-signature">Think. Design. Develop.</p>
+            <a
+              className="hero-about-link about-services-link"
+              href="#what-i-do"
+            >
+              Explore What I Do
+            </a>
+          </section>
+
+          <section
+            id="what-i-do"
+            className="content-section content-section-services"
+          >
+            <p className="eyebrow">WHAT I DO</p>
+            <h2>Digital solutions built around your business needs.</h2>
+            <p className="about-copy">
+              Practical tools and websites designed to make everyday business
+              work clearer, easier, and more efficient.
+            </p>
+            <ul className="service-list">
+              <li>
+                <span className="service-number">01</span>
+                <span className="service-name">Custom CRM Systems</span>
+              </li>
+              <li>
+                <span className="service-number">02</span>
+                <span className="service-name">Business Dashboards</span>
+              </li>
+              <li>
+                <span className="service-number">03</span>
+                <span className="service-name">Custom Web Applications</span>
+              </li>
+              <li>
+                <span className="service-number">04</span>
+                <span className="service-name">
+                  Business Management Systems
+                </span>
+              </li>
+              <li>
+                <span className="service-number">05</span>
+                <span className="service-name">E-commerce Websites</span>
+              </li>
+              <li>
+                <span className="service-number">06</span>
+                <span className="service-name">
+                  WordPress Development, Plugins & Themes
+                </span>
+              </li>
+            </ul>
+            <a className="hero-about-link projects-cta" href="#projects">
+              View My Work
+            </a>
+          </section>
+
+          <section
+            id="projects"
+            className="content-section content-section-projects"
+          >
+            <p className="eyebrow">SELECTED WORK</p>
+            <h2>Projects built to solve real-world needs.</h2>
+            <p className="about-copy">
+              A selection of websites and applications I have worked on. Explore
+              the live projects below.
+            </p>
+            <ProjectShowcase />
+            <a className="section-next-link" href="#skills">
+              Explore Skills &amp; Technologies
+            </a>
+          </section>
+
+          <section
+            id="skills"
+            className="content-section content-section-skills"
+          >
+            <p className="eyebrow">SKILLS & TECHNOLOGIES</p>
+            <h2>Tools I use to turn ideas into working solutions.</h2>
+            <p className="about-copy">
+              A practical toolkit for building and supporting business-focused
+              websites and applications.
+            </p>
+            <div className="skills-grid">
+              <div className="skill-group">
+                <div className="skill-group-heading">
+                  <span className="skill-group-number">01</span>
+                  <h3>Frontend Development</h3>
                 </div>
-                <span className="rounded-full bg-teal/10 px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide text-teal">Workflow preview</span>
+                <div
+                  className="skill-tags"
+                  aria-label="Frontend development skills"
+                >
+                  <span>HTML5</span>
+                  <span>CSS3</span>
+                  <span>JavaScript</span>
+                  <span>TypeScript</span>
+                  <span>React</span>
+                  <span>Next.js</span>
+                  <span>Tailwind CSS</span>
+                </div>
               </div>
-              <div className="grid grid-cols-2 gap-3 p-2 pt-5 sm:gap-4 sm:p-3">
-                <div className="rounded-2xl bg-off-white p-4">
-                  <div className="flex items-center justify-between"><span className="text-[11px] font-medium text-slate">Customers</span><span className="flex size-8 items-center justify-center rounded-xl bg-teal/15 text-teal"><Database className="size-4" /></span></div>
-                  <div className="mt-5 h-2 w-3/4 rounded-full bg-navy/15" /><div className="mt-2 h-2 w-1/2 rounded-full bg-navy/8" />
+              <div className="skill-group">
+                <div className="skill-group-heading">
+                  <span className="skill-group-number">02</span>
+                  <h3>Backend & Databases</h3>
                 </div>
-                <div className="rounded-2xl bg-off-white p-4">
-                  <div className="flex items-center justify-between"><span className="text-[11px] font-medium text-slate">Operations</span><span className="flex size-8 items-center justify-center rounded-xl bg-coral/15 text-coral"><Workflow className="size-4" /></span></div>
-                  <div className="mt-5 h-2 w-2/3 rounded-full bg-navy/15" /><div className="mt-2 h-2 w-1/2 rounded-full bg-navy/8" />
-                </div>
-                <div className="col-span-2 rounded-2xl border border-navy/10 p-4 sm:p-5">
-                  <div className="flex items-center justify-between">
-                    <div><p className="text-xs font-bold">Business overview</p><p className="mt-1 text-[10px] text-slate">Information organised for useful decisions</p></div>
-                    <BarChart3 className="size-5 text-teal" />
-                  </div>
-                  <div className="mt-7 flex h-28 items-end gap-2 sm:gap-3">
-                    {[34, 52, 43, 68, 56, 82, 65, 92, 73, 100, 78, 88].map((height, index) => (
-                      <div key={index} className="flex h-full flex-1 items-end"><div className={`w-full rounded-t-md ${index === 9 ? "bg-coral" : index % 3 === 0 ? "bg-teal" : "bg-navy/15"}`} style={{ height: `${height}%` }} /></div>
-                    ))}
-                  </div>
-                  <div className="mt-3 flex justify-between text-[9px] text-slate"><span>Connected workflows</span><span>Clearer insights</span></div>
-                </div>
-                <div className="col-span-2 flex items-center gap-3 rounded-2xl bg-navy p-4 text-white sm:p-5">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-teal text-navy"><PackageCheck className="size-5" /></span>
-                  <div className="min-w-0 flex-1"><p className="text-xs font-bold">Built for the way you work</p><p className="mt-1 text-[10px] leading-5 text-white/60">Less friction in everyday business operations.</p></div>
-                  <ArrowUpRight className="size-5 shrink-0 text-teal" />
+                <div
+                  className="skill-tags"
+                  aria-label="Backend and database skills"
+                >
+                  <span>Node.js</span>
+                  <span>Express.js</span>
+                  <span>PHP</span>
+                  <span>MongoDB</span>
+                  <span>Mongoose</span>
+                  <span>REST APIs</span>
                 </div>
               </div>
-              <p className="px-3 pb-2 pt-1 text-center text-[9px] tracking-wide text-slate/75">Illustrative interface · not a live product dashboard</p>
+              <div className="skill-group">
+                <div className="skill-group-heading">
+                  <span className="skill-group-number">03</span>
+                  <h3>CMS & E-commerce</h3>
+                </div>
+                <div
+                  className="skill-tags"
+                  aria-label="CMS and e-commerce skills"
+                >
+                  <span>WordPress</span>
+                  <span>Custom Themes</span>
+                  <span>Custom Plugins</span>
+                  <span>WooCommerce</span>
+                </div>
+              </div>
+              <div className="skill-group">
+                <div className="skill-group-heading">
+                  <span className="skill-group-number">04</span>
+                  <h3>Tools & Workflow</h3>
+                </div>
+                <div
+                  className="skill-tags"
+                  aria-label="Tools and workflow skills"
+                >
+                  <span>Git</span>
+                  <span>GitHub</span>
+                  <span>Vercel</span>
+                  <span>Responsive UI</span>
+                  <span>API Integration</span>
+                </div>
+              </div>
             </div>
-          </div>
+            <a className="section-next-link" href="#experience">
+              Explore Professional Journey
+            </a>
+          </section>
+
+          <section
+            id="experience"
+            className="content-section content-section-experience"
+          >
+            <p className="eyebrow">PROFESSIONAL JOURNEY</p>
+            <h2>Experience shaped by real projects and people.</h2>
+            <p className="about-copy">
+              A path across web development, practical problem-solving, and
+              teaching.
+            </p>
+            <div className="experience-list">
+              <article className="experience-item">
+                <div className="experience-meta">
+                  <span className="experience-number">01</span>
+                  <span className="experience-date">2023 – 2026</span>
+                </div>
+                <div className="experience-content">
+                  <h3>Junior Developer</h3>
+                  <p className="experience-company">Clouds Court</p>
+                  <ul>
+                    <li>
+                      Contributed to the development and improvement of
+                      web-based solutions.
+                    </li>
+                    <li>
+                      Worked on implementing interface features and practical
+                      application requirements.
+                    </li>
+                    <li>
+                      Collaborated with the team to turn project requirements
+                      into working features.
+                    </li>
+                  </ul>
+                </div>
+              </article>
+              <article className="experience-item">
+                <div className="experience-meta">
+                  <span className="experience-number">02</span>
+                  <span className="experience-date">Jan 2024 – Jun 2025</span>
+                </div>
+                <div className="experience-content">
+                  <h3>UI/UX & WordPress Developer</h3>
+                  <p className="experience-company">CreativeBird</p>
+                  <ul>
+                    <li>
+                      Worked on website interfaces and user-focused page
+                      layouts.
+                    </li>
+                    <li>
+                      Built and customized WordPress websites to match project
+                      requirements.
+                    </li>
+                    <li>
+                      Focused on responsive presentation and clear user
+                      experiences.
+                    </li>
+                  </ul>
+                </div>
+              </article>
+              <article className="experience-item">
+                <div className="experience-meta">
+                  <span className="experience-number">03</span>
+                  <span className="experience-date">2026 – Present</span>
+                </div>
+                <div className="experience-content">
+                  <h3>Web Development Teacher & Trainer</h3>
+                  <p className="experience-company">
+                    The Memon Institute of Future Learning
+                  </p>
+                  <ul>
+                    <li>
+                      Teach foundational and modern web development concepts.
+                    </li>
+                    <li>
+                      Guide learners through practical exercises and coding
+                      assignments.
+                    </li>
+                    <li>
+                      Encourage project-based learning and problem-solving
+                      skills.
+                    </li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+            <a className="section-next-link" href="#education">
+              Explore Education &amp; Continuous Learning
+            </a>
+          </section>
+
+          <section
+            id="education"
+            className="content-section content-section-education"
+          >
+            <p className="eyebrow">EDUCATION & CONTINUOUS LEARNING</p>
+            <h2>Learning through formal study, training, and practice.</h2>
+            <p className="about-copy">
+              My learning journey combines formal education, focused technical
+              training, and independent online study.
+            </p>
+
+            <div className="education-list">
+              <article className="education-item">
+                <div className="education-meta">
+                  <span className="education-number">01</span>
+                  <span className="education-date">2020 – 2026</span>
+                </div>
+                <div className="education-content">
+                  <h3>BA — Dars-e-Nizami</h3>
+                  <p className="education-institute">Tanzeem-ul-Madaris</p>
+                  <p>
+                    BA completed in 2026. Dars-e-Nizami studies are continuing;
+                    currently studying in 8th Darja. Any further degree
+                    equivalency remains subject to the relevant approval.
+                  </p>
+                </div>
+              </article>
+              <article className="education-item">
+                <div className="education-meta">
+                  <span className="education-number">02</span>
+                  <span className="education-date">2023</span>
+                </div>
+                <div className="education-content">
+                  <h3>AI Chatbot Training</h3>
+                  <p className="education-institute">
+                    Saylani Mass IT Training (SMIT)
+                  </p>
+                  <p>Completed AI chatbot training.</p>
+                </div>
+              </article>
+              <article className="education-item">
+                <div className="education-meta">
+                  <span className="education-number">03</span>
+                  <span className="education-date">2026</span>
+                </div>
+                <div className="education-content">
+                  <h3>Web Development Training</h3>
+                  <p className="education-institute">
+                    Saylani Mass IT Training (SMIT)
+                  </p>
+                  <p>Completed web development training.</p>
+                </div>
+              </article>
+            </div>
+
+            <div className="education-self-learning">
+              <span className="education-number">ONGOING</span>
+              <p>
+                <strong>Independent learning</strong> — I continue to develop my
+                skills through online learning, YouTube tutorials, technical
+                blogs, and hands-on self-study.
+              </p>
+            </div>
+            <a className="section-next-link" href="#why-work-with-me">
+              Why Work With Me
+            </a>
+          </section>
+
+          <section
+            id="why-work-with-me"
+            className="content-section content-section-why"
+          >
+            <div className="why-intro">
+              <p className="eyebrow">WHY WORK WITH ME</p>
+              <h2 className="why-heading">
+                <span>More than development.</span>
+                <span>A partner for your business.</span>
+              </h2>
+              <p className="about-copy">
+                I bring practical project experience, a business-first mindset,
+                and a clear approach to building digital solutions around your
+                needs.
+              </p>
+            </div>
+            <div className="why-grid">
+              <article className="why-card why-card-featured">
+                <span className="why-number">01</span>
+                <h3>Business before code</h3>
+                <p>
+                  I take time to understand your goals, workflows, and everyday
+                  challenges before shaping a solution.
+                </p>
+              </article>
+              <article className="why-card">
+                <span className="why-number">02</span>
+                <h3>Practical project experience</h3>
+                <p>
+                  Experience across web development, WordPress projects, user
+                  interfaces, and working with teams.
+                </p>
+              </article>
+              <article className="why-card">
+                <span className="why-number">03</span>
+                <h3>Solutions shaped around you</h3>
+                <p>
+                  Your requirements guide the approach, features, and tools —
+                  not a one-size-fits-all template.
+                </p>
+              </article>
+              <article className="why-card">
+                <span className="why-number">04</span>
+                <h3>Clear communication</h3>
+                <p>
+                  Understandable updates, practical discussions, and alignment
+                  on expectations throughout the project.
+                </p>
+              </article>
+              <article className="why-card">
+                <span className="why-number">05</span>
+                <h3>Care for quality</h3>
+                <p>
+                  Attention to usability, responsive layouts, testing, and
+                  maintainable implementation.
+                </p>
+              </article>
+              <article className="why-card">
+                <span className="why-number">06</span>
+                <h3>Support with clarity</h3>
+                <p>
+                  Handover and any ongoing support are discussed clearly, so you
+                  know what to expect.
+                </p>
+              </article>
+            </div>
+            <a
+              className="why-cta"
+              href="mailto:shakirbarkati313@gmail.com?subject=Let%27s%20Discuss%20My%20Project"
+            >
+              Let’s discuss your project <span aria-hidden="true">↗</span>
+            </a>
+          </section>
+
+          <section id="faq" className="content-section content-section-faq">
+            <p className="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+            <h2>Clear answers before we get started.</h2>
+            <p className="about-copy">
+              A few useful details about working together, project planning, payments, and support.
+            </p>
+
+            <div className="faq-list">
+              <details className="faq-item">
+                <summary className="faq-question">What types of projects do you work on?</summary>
+                <div className="faq-answer">
+                  I build custom CRM systems, business dashboards, web applications, business management tools, e-commerce websites, and WordPress websites, themes, and plugins. We can discuss your requirements to identify the right solution.
+                </div>
+              </details>
+              <details className="faq-item">
+                <summary className="faq-question">How do you calculate project pricing?</summary>
+                <div className="faq-answer">
+                  Pricing is project-based. I first understand your business needs, required features, scope, and expected timeline. After that, I share a proposed scope and estimate before any work begins.
+                </div>
+              </details>
+              <details className="faq-item">
+                <summary className="faq-question">How are project payments handled?</summary>
+                <div className="faq-answer">
+                  Payments are arranged in agreed milestones: 30% to begin, followed by 20%, 20%, 20%, and the final 10% before handover. The milestone plan and deliverables are confirmed with you before the project starts.
+                </div>
+              </details>
+              <details className="faq-item">
+                <summary className="faq-question">Do you work with clients outside Pakistan?</summary>
+                <div className="faq-answer">
+                  Yes. I can collaborate remotely with businesses and teams in Pakistan and internationally. Project communication, updates, and meetings can be arranged online.
+                </div>
+              </details>
+              <details className="faq-item">
+                <summary className="faq-question">Will I receive training after the project is completed?</summary>
+                <div className="faq-answer">
+                  Yes, when the solution requires it, I provide a recorded walkthrough and live training to help you understand the main features and day-to-day use of your system.
+                </div>
+              </details>
+              <details className="faq-item">
+                <summary className="faq-question">What support is included after delivery?</summary>
+                <div className="faq-answer">
+                  The project includes 15 days of post-delivery support for issues related to the delivered work. Further maintenance, new features, or ongoing support can be arranged separately.
+                </div>
+              </details>
+              <details className="faq-item">
+                <summary className="faq-question">How can I discuss my project or request a quote?</summary>
+                <div className="faq-answer">
+                  Send a short description of your business, the problem you want to solve, and the features you have in mind. I’ll review the details and get back to you to discuss the next steps.
+                </div>
+              </details>
+            </div>
+
+            <a className="faq-contact-link" href="mailto:shakirbarkati313@gmail.com?subject=Project%20Enquiry">
+              Discuss Your Project
+            </a>
+          </section>
         </div>
       </section>
 
-      <section className="border-y border-navy/8 bg-white py-7">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-5 text-center sm:px-8 lg:justify-between lg:px-10">
-          {serviceHighlights.map((item) => (
-            <span key={item} className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate">{item}</span>
+      <aside className="visual-panel" aria-label="Portrait and social links">
+        <div className="portrait-frame">
+          <Image
+            src="/Professional LinkedIn Headshot.png"
+            alt="Portrait of Muhammad Shakir Barkati"
+            fill
+            priority
+            sizes="(max-width: 767px) 100vw, 45vw"
+            className="portrait-image"
+          />
+        </div>
+        <div className="social-rail" aria-label="Social media links">
+          {socialLinks.map(({ label, href, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              title={label}
+            >
+              <Icon aria-hidden="true" size={18} />
+            </a>
           ))}
         </div>
-      </section>
-
-      <section id="services" className="scroll-mt-24 bg-white py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-            <div><SectionEyebrow>Services</SectionEyebrow><h2 className="max-w-xl text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">Technology that solves real business problems.</h2></div>
-            <p className="max-w-xl text-sm leading-7 text-slate lg:justify-self-end">You do not need software for the sake of software. You need a reliable solution that makes work clearer, simpler or more manageable. We start with that outcome.</p>
-          </div>
-          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, index) => {
-              const Icon = service.icon;
-              return (
-                <article key={service.number} className={`group rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/5 sm:p-7 ${index === 0 || index === 1 ? "border-teal/30 bg-[#F4FCFA]" : "border-navy/10 bg-off-white"}`}>
-                  <div className="flex items-start justify-between"><span className="flex size-12 items-center justify-center rounded-2xl bg-white text-navy shadow-sm shadow-navy/5"><Icon className="size-5" /></span><span className="text-[10px] font-bold tracking-[0.18em] text-slate/60">{service.number}</span></div>
-                  <h3 className="mt-7 text-xl font-semibold tracking-tight">{service.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate">{service.description}</p>
-                  <ul className="mt-6 space-y-2.5 border-t border-navy/10 pt-5">
-                    {service.outcomes.map((outcome) => <li key={outcome} className="flex items-start gap-2 text-xs leading-5 text-slate"><Check className="mt-0.5 size-3.5 shrink-0 text-teal" />{outcome}</li>)}
-                  </ul>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" className="scroll-mt-24 bg-off-white py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl"><SectionEyebrow>Featured work</SectionEyebrow><h2 className="text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">Selected work across business systems and websites.</h2></div>
-            <p className="max-w-sm text-sm leading-7 text-slate">A selection of websites and business software projects. Some client dashboards are shown through screenshots because their live systems are private.</p>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {projects.map((project) => {
-              const Icon = project.icon;
-              return (
-                <article key={project.id} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/5">
-                  <div className="relative flex min-h-52 items-center justify-center overflow-hidden bg-navy p-6 text-white">
-                    {project.images?.length ? (
-                      <div className="grid w-full grid-cols-2 gap-2">
-                        {project.images.slice(0, 2).map((imagePath) => (
-                          <div key={imagePath} className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white/10">
-                            <Image src={imagePath} alt={`${project.title} dashboard screenshot`} fill sizes="(max-width: 768px) 90vw, 30vw" className="object-cover" />
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center gap-4 text-center">
-                        <span className="flex size-16 items-center justify-center rounded-2xl bg-teal text-navy"><Icon className="size-8" /></span>
-                        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">{project.category}</span>
-                        {project.previewNote ? <span className="max-w-xs text-xs leading-5 text-white/55">{project.previewNote}</span> : null}
-                      </div>
-                    )}
-                    <span className="absolute right-4 top-4 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-semibold text-white/80">{project.category}</span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
-                    <p className="mt-3 flex-1 text-sm leading-7 text-slate">{project.description}</p>
-                    {project.technologies?.length ? (
-                      <div className="mt-5 flex flex-wrap gap-2">
-                        {project.technologies.map((technology) => <span key={technology} className="rounded-full bg-off-white px-3 py-1.5 text-[10px] font-medium text-slate">{technology}</span>)}
-                      </div>
-                    ) : null}
-                    <div className="mt-6 flex flex-wrap gap-3 border-t border-navy/10 pt-5">
-                      {project.url ? <Link href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors hover:text-teal">Visit project <ArrowUpRight className="size-3.5" /></Link> : null}
-                      {project.sourceUrl ? <Link href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate transition-colors hover:text-teal"><Github className="size-3.5" /> Source code</Link> : null}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-          <p className="mt-6 text-xs leading-6 text-slate">Dashboard screenshots can be added in <code>public/images/projects/</code>, then their paths can be entered in <code>src/data/portfolio.ts</code>. Do not add confidential client information to public screenshots.</p>
-        </div>
-      </section>
-
-      <section id="about" className="scroll-mt-24 bg-white py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20 lg:px-10">
-          <div>
-            <SectionEyebrow>About Shakir</SectionEyebrow>
-            <h2 className="max-w-md text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">Your technology partner, not just a developer.</h2>
-            <div className="mt-8 flex items-center gap-4">
-              <div className="relative size-16 overflow-hidden rounded-2xl ring-2 ring-teal/20"><Image src="/images/shakirbarkati.jpg" alt="Portrait of Shakir Barkati" fill sizes="64px" className="object-cover" /></div>
-              <div><p className="text-sm font-bold">Muhammad Shakir Barkati</p><p className="mt-1 text-xs text-slate">Independent Web Developer</p></div>
-            </div>
-          </div>
-          <div className="max-w-3xl">
-            <p className="text-lg leading-9 text-navy/85">I help business owners turn operational challenges into useful digital tools. My focus is to understand the work behind the request, then build a solution that is practical for the people who will use it.</p>
-            <p className="mt-5 text-sm leading-8 text-slate">Whether the need is a customer management system, an internal dashboard, a business website or a custom workflow, I believe good development begins with listening, clear planning and honest communication. I aim to be a dependable partner throughout the project — from understanding the requirement to testing and handover.</p>
-            <div className="mt-9">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate">Technologies I work with</p>
-              <div className="mt-4 flex flex-wrap gap-2">{["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "MUI", "Node.js", "MongoDB", "WordPress"].map((tech) => <span key={tech} className="rounded-full border border-navy/10 bg-off-white px-4 py-2 text-xs font-medium text-slate">{tech}</span>)}</div>
-            </div>
-            <div className="mt-9 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl bg-off-white p-5"><Code2 className="size-5 text-teal" /><p className="mt-4 text-sm font-semibold">Practical development</p><p className="mt-2 text-xs leading-6 text-slate">Build around the actual requirement, not unnecessary complexity.</p></div>
-              <div className="rounded-2xl bg-off-white p-5"><MessageCircle className="size-5 text-coral" /><p className="mt-4 text-sm font-semibold">Clear collaboration</p><p className="mt-2 text-xs leading-6 text-slate">Keep expectations, progress and decisions understandable.</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-navy py-20 text-white sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="max-w-2xl"><SectionEyebrow>Why work with me</SectionEyebrow><h2 className="text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">A thoughtful approach to your business needs.</h2><p className="mt-5 text-sm leading-7 text-white/60">The goal is not to add more technology. It is to make the right work easier to manage.</p></div>
-          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {workingPrinciples.map((principle, index) => <div key={principle.title} className="border-t border-white/20 pt-6"><span className="text-xs font-bold tracking-[0.18em] text-teal">0{index + 1}</span><h3 className="mt-6 text-lg font-semibold">{principle.title}</h3><p className="mt-3 text-sm leading-7 text-white/60">{principle.description}</p></div>)}
-          </div>
-        </div>
-      </section>
-
-      <section id="process" className="scroll-mt-24 bg-off-white py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="max-w-2xl"><SectionEyebrow>Development process</SectionEyebrow><h2 className="text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">From first conversation to a useful solution.</h2><p className="mt-5 text-sm leading-7 text-slate">A structured process helps keep the project clear, collaborative and focused on the agreed outcome.</p></div>
-          <div className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {process.map((step) => <div key={step.number} className="relative border-t border-navy/15 pt-6"><span className="text-xs font-bold tracking-[0.18em] text-teal">{step.number}</span><h3 className="mt-5 text-lg font-semibold">{step.title}</h3><p className="mt-2 text-sm leading-7 text-slate">{step.description}</p></div>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:px-10">
-          <div><SectionEyebrow>FAQs</SectionEyebrow><h2 className="text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-4xl">A few things you may want to know.</h2><p className="mt-5 text-sm leading-7 text-slate">Still have a question? Get in touch and tell me a little about your project.</p></div>
-          <div className="divide-y divide-navy/10 border-y border-navy/10">
-            {faqs.map((faq) => <details key={faq.question} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-sm font-semibold marker:hidden [&::-webkit-details-marker]:hidden">{faq.question}<span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-off-white text-teal transition-transform group-open:rotate-45"><span className="text-lg leading-none">+</span></span></summary><p className="max-w-2xl pt-4 pr-10 text-sm leading-7 text-slate">{faq.answer}</p></details>)}
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-28 lg:px-10">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-teal px-6 py-14 text-navy sm:px-12 sm:py-16 lg:px-16">
-          <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div className="max-w-2xl"><p className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-navy/65">Have a business challenge?</p><h2 className="text-3xl font-semibold leading-tight tracking-[-0.05em] sm:text-5xl">Let&apos;s make your next idea useful.</h2><p className="mt-5 max-w-xl text-sm leading-7 text-navy/75">Tell me what you are trying to improve, what is getting in the way and what a better outcome would look like. We can start with a conversation.</p></div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <Button asChild size="lg" className="h-12 rounded-full bg-navy px-6 text-white hover:bg-navy/90"><Link href="https://linkedin.com/in/shakir-barkati-27331427b" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <ArrowUpRight className="size-4" /></Link></Button>
-              <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-navy/25 bg-white/40 px-6"><Link href="https://github.com/shakirbarkati" target="_blank" rel="noopener noreferrer">Explore GitHub <Github className="size-4" /></Link></Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <footer className="border-t border-navy/10 bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-9 sm:px-8 lg:px-10">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
-            <div><Link href="#home" className="inline-flex items-center gap-3"><span className="relative size-10 overflow-hidden rounded-xl"><Image src="/images/shakirbarkati.jpg" alt="" fill sizes="40px" className="object-cover" /></span><span className="text-sm font-bold">Shakir Barkati</span></Link><p className="mt-4 text-xs font-semibold text-teal">Think. Design. Develop.</p><p className="mt-2 max-w-xs text-xs leading-6 text-slate">Custom CRM | Business Dashboards | Web Applications</p></div>
-            <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-navy">Explore</p><div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 text-xs text-slate"><Link href="#services" className="hover:text-teal">Services</Link><Link href="#projects" className="hover:text-teal">Projects</Link><Link href="#about" className="hover:text-teal">About</Link><Link href="#process" className="hover:text-teal">Process</Link></div></div>
-            <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-navy">Connect</p><div className="mt-4 flex flex-wrap gap-3"><Link aria-label="LinkedIn" href="https://linkedin.com/in/shakir-barkati-27331427b" target="_blank" rel="noopener noreferrer" className="flex size-9 items-center justify-center rounded-full bg-off-white text-slate transition-colors hover:bg-teal/15 hover:text-navy"><Linkedin className="size-4" /></Link><Link aria-label="GitHub" href="https://github.com/shakirbarkati" target="_blank" rel="noopener noreferrer" className="flex size-9 items-center justify-center rounded-full bg-off-white text-slate transition-colors hover:bg-teal/15 hover:text-navy"><Github className="size-4" /></Link></div></div>
-          </div>
-          <div className="mt-8 flex flex-col gap-2 border-t border-navy/10 pt-5 text-[10px] text-slate sm:flex-row sm:items-center sm:justify-between"><span>© {new Date().getFullYear()} Muhammad Shakir Barkati. All rights reserved.</span><span>Independent Web Developer & Business Solutions Partner</span></div>
-        </div>
-      </footer>
+      </aside>
     </main>
   );
 }

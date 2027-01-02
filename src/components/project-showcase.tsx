@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ImageCarousel } from "@/src/components/image-carousel";
+import { ImageCarousel } from "@/components/image-carousel";
 import {
   FaFacebookF,
   FaGithub,
