@@ -1,4 +1,4 @@
-import { Resend } from "resend";
+import nodemailer from "nodemailer";
 
 export const runtime = "nodejs";
 
@@ -61,7 +61,6 @@ function isRateLimited(ip: string, now = Date.now()) {
   recentRequests.push(now);
   requestLog.set(ip, recentRequests);
 
-  // Keep this best-effort in-memory limiter bounded on long-lived instances.
   if (requestLog.size > 5_000) {
     for (const [key, timestamps] of requestLog) {
       if (timestamps.every((timestamp) => now - timestamp >= RATE_LIMIT_WINDOW_MS)) {
@@ -138,12 +137,15 @@ export async function POST(request: Request) {
       return jsonError("Please check the highlighted fields.", 422, errors);
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    const from = process.env.CONTACT_FROM_EMAIL;
+    const smtpHost = process.env.SMTP_HOST;
+    const smtpPort = Number(process.env.SMTP_PORT || 465);
+    const smtpSecure = process.env.SMTP_SECURE === "true";
+    const smtpUser = process.env.SMTP_USER;
+    const smtpPass = process.env.SMTP_PASS;
     const to = process.env.CONTACT_TO_EMAIL;
 
-    if (!apiKey || !from || !to) {
-      console.error("Contact form email configuration is incomplete.");
+    if (!smtpHost || !smtpUser || !smtpPass || !to || ![465, 587].includes(smtpPort)) {
+      console.error("Contact form SMTP configuration is incomplete or invalid.");
       return jsonError("The contact service is temporarily unavailable. Please try again later or contact me directly.", 503);
     }
 
@@ -179,24 +181,28 @@ export async function POST(request: Request) {
       </div>
     `;
 
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from,
-      to: [to],
+    const transporter = nodemailer.createTransport({
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpSecure,
+      auth: { user: smtpUser, pass: smtpPass },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
+    });
+
+    await transporter.sendMail({
+      from: { name: "Shakir Barkati", address: smtpUser },
+      to,
       replyTo: email,
       subject: `New project enquiry from ${safeName}`,
       text,
       html,
     });
 
-    if (error) {
-      console.error("Resend rejected a portfolio contact email:", error);
-      return jsonError("Your message could not be delivered right now. Please try again in a moment.", 502);
-    }
-
     return Response.json({ success: true });
   } catch (error) {
-    console.error("Unexpected contact API error:", error);
-    return jsonError("An unexpected error occurred. Please try again later.", 500);
+    console.error("Unexpected contact email delivery error:", error);
+    return jsonError("Your message could not be delivered right now. Please try again later.", 502);
   }
 }
