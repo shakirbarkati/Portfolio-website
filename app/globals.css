@@ -1140,9 +1140,10 @@ a {
 }
 
 .skill-tags span:hover {
-  border-color: var(--accent-primary);
-  background: var(--surface-card);
-  color: var(--text-primary);
+  border-color: #20c7b7;
+  background: #ffffff;
+  color: #14213d;
+  cursor: default;
 }
 
 @media (max-width: 767px) {
